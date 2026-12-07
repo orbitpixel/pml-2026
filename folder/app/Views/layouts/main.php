@@ -1,0 +1,225 @@
+<?php
+use App\Core\Auth;
+$u = Auth::user();
+$biz = setting('business_name', 'Paper Mug Lab');
+$nav = $nav ?? '';
+$pageTitle = ($title ?? 'Home') . ' | ' . $biz;
+$pageDescription = $metaDescription ?? 'Digital product engineering, design, hosting, and support from Paper Mug Lab.';
+$pageUrl = url(\App\Core\Request::path());
+$socialImage = asset('pml-social.png');
+$brandLogo = asset('pml-logo.svg');
+$ogType = ($ogType ?? 'website') === 'article' ? 'article' : 'website';
+$path = \App\Core\Request::path();
+$isCustomerDashboard = $u && $u['role'] === 'user' && str_starts_with($path, '/account');
+$isPrivatePage = preg_match('#^/(admin|account|checkout|pay|payment)(/|$)#', $path)
+    || in_array($path, ['/login', '/register', '/forgot-password'], true)
+    || str_starts_with($path, '/reset-password/');
+$robots = $robots ?? ($isPrivatePage ? 'noindex, nofollow' : 'index, follow');
+$analyticsId = (string) \App\Core\Config::get('app.analytics_id', '');
+$analyticsId = preg_match('/^G-[A-Z0-9]+$/i', $analyticsId) ? $analyticsId : '';
+$analyticsId = $isPrivatePage ? '' : $analyticsId;
+$organizationId = url('/') . '#organization';
+$websiteSchema = [
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        [
+            '@type' => 'Organization',
+            '@id' => $organizationId,
+            'name' => $biz,
+            'url' => url('/'),
+            'logo' => $brandLogo,
+        ],
+        [
+            '@type' => 'WebSite',
+            '@id' => url('/') . '#website',
+            'url' => url('/'),
+            'name' => $biz,
+            'publisher' => ['@id' => $organizationId],
+            'inLanguage' => 'en',
+        ],
+        [
+            '@type' => 'WebPage',
+            '@id' => $pageUrl . '#webpage',
+            'url' => $pageUrl,
+            'name' => $pageTitle,
+            'description' => $pageDescription,
+            'isPartOf' => ['@id' => url('/') . '#website'],
+            'inLanguage' => 'en',
+        ],
+    ],
+];
+if (!empty($serviceSchema) && is_array($serviceSchema)) {
+    $websiteSchema['@graph'][] = [
+        '@type' => 'Service',
+        '@id' => $pageUrl . '#service',
+        'name' => (string) ($serviceSchema['name'] ?? $pageTitle),
+        'serviceType' => (string) ($serviceSchema['serviceType'] ?? $serviceSchema['name'] ?? $pageTitle),
+        'description' => $pageDescription,
+        'url' => $pageUrl,
+        'provider' => ['@id' => $organizationId],
+        'areaServed' => ['@type' => 'Country', 'name' => 'India'],
+        ...(!empty($serviceSchema['offers']) ? ['offers' => $serviceSchema['offers']] : []),
+    ];
+}
+if ($ogType === 'article') {
+    $websiteSchema['@graph'][] = [
+        '@type' => 'Article',
+        'headline' => (string) ($title ?? 'Home'),
+        'description' => $pageDescription,
+        'image' => $socialImage,
+        'mainEntityOfPage' => ['@id' => $pageUrl . '#webpage'],
+        'author' => ['@id' => $organizationId],
+        'publisher' => ['@id' => $organizationId],
+    ];
+}
+?>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?= e($pageTitle) ?></title>
+<meta name="description" content="<?= e($pageDescription) ?>">
+<meta name="robots" content="<?= e($robots) ?>">
+<link rel="canonical" href="<?= e($pageUrl) ?>">
+<meta property="og:locale" content="en_IN">
+<meta property="og:type" content="<?= e($ogType) ?>">
+<meta property="og:site_name" content="<?= e($biz) ?>">
+<meta property="og:title" content="<?= e($pageTitle) ?>">
+<meta property="og:description" content="<?= e($pageDescription) ?>">
+<meta property="og:url" content="<?= e($pageUrl) ?>">
+<meta property="og:image" content="<?= e($socialImage) ?>">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="<?= e($biz) ?> — web application development, AI, and digital product engineering">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?= e($pageTitle) ?>">
+<meta name="twitter:description" content="<?= e($pageDescription) ?>">
+<meta name="twitter:image" content="<?= e($socialImage) ?>">
+<script type="application/ld+json"><?= json_encode($websiteSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+<link rel="icon" type="image/svg+xml" href="<?= e($socialImage) ?>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<?php if ($isCustomerDashboard): ?><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet"><?php endif; ?>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="<?= e(asset('app.css')) ?>?v=20261123-dropdown" rel="stylesheet">
+</head><body class="site-theme d-flex flex-column min-vh-100 <?= $path === '/' ? 'site-home' : '' ?> <?= $isCustomerDashboard ? 'customer-dashboard-theme' : '' ?>">
+<nav class="navbar navbar-expand-xxl site-navbar">
+  <div class="container site-navbar-inner">
+    <a class="navbar-brand site-brand" href="<?= e(url('/')) ?>"><img class="site-brand-logo" src="<?= e(asset('pml-logo.svg')) ?>" alt=""><span class="site-brand-copy"><?= e($biz) ?><small>DIGITAL PRODUCT ENGINEERING</small></span></a>
+    <ul class="navbar-nav ms-auto site-primary-nav site-header-menu">
+      <li class="nav-item dropdown">
+        <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">What we do</button>
+        <ul class="dropdown-menu site-header-dropdown">
+          <li><a class="dropdown-item <?= $nav === 'ai-development' ? 'active' : '' ?>" href="<?= e(url('/ai-development')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/><circle cx="12" cy="12" r="4"/></svg></span><span>AI Development</span></a></li>
+          <li><a class="dropdown-item <?= $nav === 'website-deployment' ? 'active' : '' ?>" href="<?= e(url('/website-deployment')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18h18M5 15l7-7 7 7"/><path d="M12 8V3m0 0L9 6m3-3 3 3"/></svg></span><span>Website Deployment</span></a></li>
+          <li><a class="dropdown-item <?= $nav === 'design' ? 'active' : '' ?>" href="<?= e(url('/design')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-1.1-.9-2-2-2h-2.2c-1.1 0-2-.9-2-2V6c0-1.7-1.3-3-3-3Z"/><circle cx="7.5" cy="11.5" r=".8"/><circle cx="10" cy="7.5" r=".8"/><circle cx="15" cy="8.5" r=".8"/></svg></span><span>Design</span></a></li>
+          <li><a class="dropdown-item <?= $nav === 'website-maintenance-support' ? 'active' : '' ?>" href="<?= e(url('/website-maintenance-support')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Support</span></a></li>
+          <li><a class="dropdown-item <?= $nav === 'web-hosting' ? 'active' : '' ?>" href="<?= e(url('/web-hosting')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r=".8"/><circle cx="7" cy="17" r=".8"/></svg></span><span>Web Hosting</span></a></li>
+        </ul>
+      </li>
+      <li class="nav-item dropdown">
+        <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Industries we serve</button>
+        <ul class="dropdown-menu site-header-dropdown">
+          <li><a class="dropdown-item <?= $nav === 'saas' ? 'active' : '' ?>" href="<?= e(url('/saas')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V6l8-3 8 3v12l-8 3-8-3Z"/><path d="m4 6 8 3 8-3M12 9v12"/></svg></span><span>SAAS</span></a></li>
+          <li><a class="dropdown-item <?= $nav === 'mobility' ? 'active' : '' ?>" href="<?= e(url('/mobility')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><span>Mobility</span></a></li>
+          <li><a class="dropdown-item <?= $nav === 'business-communication' ? 'active' : '' ?>" href="<?= e(url('/business-communication')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4v8Z"/><path d="M8 10h8M8 14h5"/></svg></span><span>Business Communication</span></a></li>
+          <li><a class="dropdown-item <?= $nav === 'crm' ? 'active' : '' ?>" href="<?= e(url('/crm')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 8h4M19 6v4"/></svg></span><span>CRM</span></a></li>
+          <li><a class="dropdown-item <?= $nav === 'ecommerce' ? 'active' : '' ?>" href="<?= e(url('/ecommerce')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h2l2 11h10l2-8H7"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg></span><span>eCommerce</span></a></li>
+          <li><a class="dropdown-item <?= $nav === 'blogs' ? 'active' : '' ?>" href="<?= e(url('/blogs')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg></span><span>Blogs</span></a></li>
+        </ul>
+      </li>
+      <li class="nav-item"><a class="nav-link" href="#">Packages</a></li>
+      <li class="nav-item dropdown">
+        <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">About us</button>
+        <ul class="dropdown-menu site-header-dropdown">
+          <li><a class="dropdown-item <?= $nav === 'about' ? 'active' : '' ?>" href="<?= e(url('/about')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16M8 21v-6h8v6M8 9h2M14 9h2M8 13h2M14 13h2"/></svg></span><span>Company</span></a></li>
+          <li><a class="dropdown-item <?= $nav === 'partner' ? 'active' : '' ?>" href="<?= e(url('/partner')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M2 20a6 6 0 0 1 12 0M14 15a5 5 0 0 1 8 4"/></svg></span><span>Partner</span></a></li>
+        </ul>
+      </li>
+      <li class="nav-item"><a class="btn btn-sm btn-primary site-discuss-link <?= $nav === 'discuss' ? 'active' : '' ?>" href="<?= e(url('/lets-discuss')) ?>">Let's Discuss</a></li>
+      <li class="nav-item">
+      <?php if ($u): ?>
+        <a class="nav-link site-header-login" href="<?= e(url($u['role'] === 'admin' ? '/admin' : '/account')) ?>"><?= $u['role'] === 'admin' ? 'Admin' : 'Account' ?></a>
+      <?php else: ?>
+        <a class="nav-link site-header-login" href="<?= e(url('/login')) ?>">Login</a>
+      <?php endif; ?>
+      </li>
+    </ul>
+  </div>
+</nav>
+<main class="site-main container flex-grow-1">
+  <?php if ($u && $u['role'] === 'user' && str_starts_with(\App\Core\Request::path(), '/account') && !str_starts_with(\App\Core\Request::path(), '/account/renew')): ?>
+    <ul class="nav nav-pills site-account-nav mb-4">
+      <?php foreach (['dashboard' => ['/account', 'My subscriptions'], 'history' => ['/account/purchases', 'Purchase history'], 'profile' => ['/account/profile', 'Profile'], 'password' => ['/account/password', 'Password']] as $k => [$href, $label]): ?>
+        <li class="nav-item"><a class="nav-link <?= $nav === $k ? 'active' : '' ?>" href="<?= e(url($href)) ?>"><?= e($label) ?></a></li>
+      <?php endforeach; ?>
+    </ul>
+  <?php endif; ?>
+  <?php require BASE_PATH . '/app/Views/partials/flash.php'; ?>
+  <?= $content ?>
+</main>
+<footer class="site-footer mt-auto"><div class="container d-flex flex-wrap justify-content-between gap-3">
+  <span>&copy; <?= date('Y') ?> <?= e($biz) ?> <small>BUILD / FIX / GO LIVE</small></span>
+  <nav class="site-footer-links" aria-label="Site, customer, and legal information">
+    <a href="<?= e(url('/about')) ?>">About</a>
+    <a href="<?= e(url('/insights')) ?>">Insights</a>
+    <a href="<?= e(url('/support')) ?>">Customer support</a>
+    <a href="<?= e(url('/report-issue')) ?>">Report an issue</a>
+    <a href="<?= e(url('/terms-and-conditions')) ?>">Terms &amp; Conditions</a>
+    <a href="<?= e(url('/refund-policy')) ?>">Refund Policy</a>
+    <a href="<?= e(url('/privacy-policy')) ?>">Privacy Policy</a>
+    <a href="<?= e(url('/cookie-policy')) ?>">Cookie Policy</a>
+    <button class="cookie-settings-trigger" type="button" data-cookie-settings>Cookie settings</button>
+  </nav>
+</div></footer>
+<?php require BASE_PATH . '/app/Views/partials/cookie-consent.php'; ?>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/68d7eac38155481949a44876/1j65mq3mh';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+<script>
+(function () {
+  if (typeof bootstrap !== 'undefined' && bootstrap.Dropdown) return;
+  var toggles = document.querySelectorAll('[data-bs-toggle="dropdown"]');
+  toggles.forEach(function (toggle) {
+    toggle.addEventListener('click', function (event) {
+      event.preventDefault();
+      var menu = toggle.parentElement ? toggle.parentElement.querySelector('.dropdown-menu') : null;
+      if (!menu) return;
+      var isOpen = menu.classList.contains('show');
+      document.querySelectorAll('.site-header-menu .dropdown-menu.show').forEach(function (openMenu) {
+        openMenu.classList.remove('show');
+        if (openMenu.parentElement) openMenu.parentElement.querySelector('[data-bs-toggle="dropdown"]')?.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        menu.classList.add('show');
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+  document.addEventListener('click', function (event) {
+    if (!event.target.closest('.site-header-menu .dropdown')) {
+      document.querySelectorAll('.site-header-menu .dropdown-menu.show').forEach(function (menu) {
+        menu.classList.remove('show');
+      });
+      document.querySelectorAll('.site-header-menu [data-bs-toggle="dropdown"][aria-expanded="true"]').forEach(function (toggle) {
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+})();
+</script>
+
+</body></html>

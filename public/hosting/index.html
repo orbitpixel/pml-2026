@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en-IN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Professional website hosting for ₹500 a year, GST extra. Lifetime free SSL, 30,000 monthly visitors, and 24x7x365 support.">
+  <meta name="theme-color" content="#fff7e8">
+  <title>Professional Website Hosting for ₹500 a Year | Paper Mug Lab</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/pml-logo.svg">
+  <script>document.documentElement.className = 'js';</script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff7e8;
+      --ink: #252a31;
+      --muted: #65676b;
+      --green: #14251e;
+      --green-soft: #1d352b;
+      --orange: #ff8a32;
+      --line: #e6ddce;
+      --white: #fffdf8;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { min-width: 320px; margin: 0; color: var(--ink); background: var(--paper); }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { border-bottom: 1px solid var(--line); }
+    .topbar-inner { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; }
+    .brand img { width: 42px; height: 42px; }
+    .brand-copy { display: grid; gap: 4px; font-size: .98rem; font-weight: 750; letter-spacing: -.03em; }
+    .brand-copy small { color: var(--muted); font-size: .56rem; font-weight: 650; letter-spacing: .14em; }
+    .top-link { color: var(--ink); font-size: .88rem; font-weight: 650; text-decoration: none; }
+    .top-link:hover { color: #a74b0a; }
+
+    .eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 20px; color: #52635a; font-size: .68rem; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow::before { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); content: ""; }
+
+    .hero-banner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr); align-items: stretch; gap: clamp(22px, 4vw, 46px); margin-block: 36px 68px; padding: clamp(20px, 4vw, 42px); color: #f7f3e9; background: radial-gradient(ellipse at 18% 0%, rgba(80,185,167,.13), transparent 38%), #101e18; border: 1px solid #304239; border-radius: 12px; }
+    .hero-slider { display: flex; min-width: 0; min-height: 350px; flex-direction: column; justify-content: space-between; padding: clamp(12px, 2vw, 22px) 0; }
+    .slider-kicker { margin: 0; color: #b6c7bd; font-size: .68rem; font-weight: 650; letter-spacing: .15em; text-transform: uppercase; }
+    .slider-stage { display: grid; min-height: 190px; align-content: center; padding-block: 22px; }
+    .hero-slide { display: none; margin: 0; color: #fff7e8; font-size: clamp(2.45rem, 5.3vw, 4.7rem); font-weight: 750; letter-spacing: -.065em; line-height: 1.04; }
+    .hero-slide.is-active { display: block; animation: slide-arrive .35s ease both; }
+    .no-js .slider-stage { gap: 18px; }
+    .no-js .hero-slide { display: block; font-size: clamp(1.7rem, 4vw, 2.8rem); }
+    .no-js .slider-controls { display: none; }
+    @keyframes slide-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .slider-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .slider-nav { display: flex; align-items: center; gap: 10px; }
+    .slider-arrow { display: grid; width: 38px; height: 38px; place-items: center; color: #f7f3e9; background: #1d352b; border: 1px solid #496052; border-radius: 50%; font-size: 1rem; cursor: pointer; }
+    .slider-arrow:hover, .slider-arrow:focus-visible { color: var(--ink); background: var(--orange); }
+    .slider-dots { display: flex; align-items: center; gap: 7px; }
+    .slider-dot { width: 9px; height: 9px; padding: 0; background: #71847a; border: 0; border-radius: 50%; cursor: pointer; }
+    .slider-dot[aria-current="true"] { width: 23px; background: var(--orange); border-radius: 6px; }
+    .slider-toggle { padding: 7px 10px; color: #d7e1dc; background: transparent; border: 1px solid #496052; border-radius: 4px; font: inherit; font-size: .72rem; cursor: pointer; }
+    .slider-toggle:hover, .slider-toggle:focus-visible { color: #fff7e8; border-color: var(--orange); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+    .hero-plan { display: flex; flex-direction: column; padding: clamp(23px, 3.5vw, 36px); color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 8px; }
+    .plan-label { margin: 0; color: #52635a; font-size: .68rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .plan-price { margin: 17px 0 0; color: var(--ink); font-size: clamp(2.7rem, 5vw, 4.1rem); font-weight: 800; letter-spacing: -.075em; line-height: 1; }
+    .plan-price span { color: #65676b; font-size: clamp(1rem, 1.7vw, 1.25rem); font-weight: 600; letter-spacing: -.025em; }
+    .tax-note { margin: 8px 0 0; color: var(--muted); font-size: .82rem; }
+    .plan-features { display: grid; gap: 13px; margin: 23px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); list-style: none; }
+    .plan-features li { display: flex; align-items: flex-start; gap: 9px; color: #3b4146; font-size: .86rem; line-height: 1.5; }
+    .build-copy { margin: auto 0 0; padding-top: 24px; color: var(--green); font-size: .99rem; font-weight: 750; letter-spacing: -.02em; }
+    .plan-cta { align-self: flex-start; margin-top: 17px; }
+
+    .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 12px; padding: 0 19px; border: 1px solid transparent; border-radius: 5px; font-size: .9rem; font-weight: 700; text-decoration: none; transition: transform .15s ease, background-color .15s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #171d19; background: var(--orange); }
+    .button-primary:hover { background: #ffa65f; }
+    .button-secondary { color: var(--ink); border-color: #cfc5b5; background: transparent; }
+    .button-secondary:hover { background: #f5ecdd; }
+    .button:focus-visible, a:focus-visible { outline: 3px solid #296d59; outline-offset: 3px; }
+
+    .enquiry { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 7vw, 84px); padding-block: 34px 78px; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+    .enquiry-heading .eyebrow { margin-bottom: 12px; }
+    .enquiry-heading h2 { max-width: 360px; margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.45rem); font-weight: 700; letter-spacing: -.055em; line-height: 1.1; }
+    .enquiry-heading > p:last-child { max-width: 340px; margin: 15px 0 0; color: var(--muted); font-size: .91rem; line-height: 1.75; }
+    .enquiry-form { padding: clamp(20px, 3.5vw, 32px); background: var(--white); border: 1px solid var(--line); border-radius: 8px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+    .form-field { min-width: 0; }
+    .form-field-wide { grid-column: 1 / -1; }
+    .form-field label { display: block; margin-bottom: 7px; color: var(--ink); font-size: .79rem; font-weight: 650; }
+    .form-field label > span:not(.optional) { color: #a74b0a; }
+    .form-field .optional { color: var(--muted); font-size: .72rem; font-weight: 400; }
+    .form-field input, .form-field textarea { display: block; width: 100%; padding: 11px 12px; color: var(--ink); background: #fff; border: 1px solid #cfc5b5; border-radius: 4px; font: inherit; font-size: .88rem; }
+    .form-field textarea { min-height: 116px; resize: vertical; }
+    .form-field input:focus, .form-field textarea:focus { border-color: #296d59; outline: 3px solid rgba(41,109,89,.16); }
+    .form-field input::placeholder { color: #85827c; }
+    .form-submit { margin-top: 20px; cursor: pointer; }
+    .form-note { margin: 12px 0 0; color: var(--muted); font-size: .73rem; line-height: 1.6; }
+    .form-trap { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+    .details { padding: 0 0 78px; }
+    .details-inner { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 7vw, 84px); padding-top: 28px; border-top: 1px solid var(--line); }
+    .details h2 { max-width: 360px; margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.45rem); font-weight: 700; letter-spacing: -.055em; line-height: 1.1; }
+    .details-copy p { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.8; }
+    .details-copy p + p { margin-top: 13px; }
+    .details-copy a { color: #9c4a12; font-weight: 650; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .site-footer { padding-block: 22px; color: #c6d1ca; background: var(--green); font-size: .76rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+    .site-footer a { color: #ffe0c1; text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 760px) {
+      .hero-banner { grid-template-columns: 1fr; gap: 18px; }
+      .hero-slider { min-height: 300px; }
+      .hero-plan { min-height: 0; }
+      .enquiry { grid-template-columns: 1fr; gap: 18px; padding-bottom: 58px; }
+      .details-inner { grid-template-columns: 1fr; gap: 18px; }
+      .details { padding-bottom: 58px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      .topbar-inner { min-height: 66px; }
+      .brand img { width: 36px; height: 36px; }
+      .brand-copy { font-size: .9rem; }
+      .top-link { font-size: .78rem; }
+      .hero-banner { margin-top: 20px; padding: 18px; }
+      .hero-slider { min-height: 265px; }
+      .slider-controls { align-items: flex-start; flex-direction: column; }
+      .slider-toggle { align-self: flex-start; }
+      .plan-cta { align-self: stretch; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-field-wide { grid-column: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .hero-slide.is-active { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../" aria-label="Paper Mug Lab home">
+        <img src="../assets/pml-logo.svg" alt="">
+        <span class="brand-copy">Paper Mug Lab<small>DIGITAL PRODUCT ENGINEERING</small></span>
+      </a>
+      <a class="top-link" href="../web-hosting">Explore hosting plans <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero-banner" aria-label="Professional website hosting offer">
+      <div class="hero-slider" data-carousel role="region" aria-roledescription="carousel" aria-label="Who can use our website hosting">
+        <p class="slider-kicker">Your next idea deserves a home online</p>
+        <div class="slider-stage" data-slides>
+          <p class="hero-slide is-active" data-slide aria-hidden="false">Are you a singer? <span aria-hidden="true">🎤</span></p>
+          <p class="hero-slide" data-slide>Are you a maths teacher? <span aria-hidden="true">📐</span></p>
+          <p class="hero-slide" data-slide>Are you a photographer? <span aria-hidden="true">📷</span></p>
+          <p class="hero-slide" data-slide>Do you bake at home? <span aria-hidden="true">🧁</span></p>
+          <p class="hero-slide" data-slide>Are you a fitness coach? <span aria-hidden="true">💪</span></p>
+          <p class="hero-slide" data-slide>Do you run a local shop? <span aria-hidden="true">🏪</span></p>
+        </div>
+        <div class="slider-controls">
+          <div class="slider-nav" aria-label="Choose a slide">
+            <button class="slider-arrow" type="button" data-previous aria-label="Previous slide">&larr;</button>
+            <div class="slider-dots">
+              <button class="slider-dot" type="button" data-go-to="0" aria-label="Show slide 1: singer" aria-current="true"></button>
+              <button class="slider-dot" type="button" data-go-to="1" aria-label="Show slide 2: maths teacher"></button>
+              <button class="slider-dot" type="button" data-go-to="2" aria-label="Show slide 3: photographer"></button>
+              <button class="slider-dot" type="button" data-go-to="3" aria-label="Show slide 4: home baker"></button>
+              <button class="slider-dot" type="button" data-go-to="4" aria-label="Show slide 5: fitness coach"></button>
+              <button class="slider-dot" type="button" data-go-to="5" aria-label="Show slide 6: local shop"></button>
+            </div>
+            <button class="slider-arrow" type="button" data-next aria-label="Next slide">&rarr;</button>
+          </div>
+          <button class="slider-toggle" type="button" data-rotation-toggle>Pause slide rotation</button>
+        </div>
+        <p class="sr-only" data-slide-status role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+
+      <div class="hero-plan">
+        <p class="plan-label">Our Professional hosting plan</p>
+        <h1 class="plan-price">₹500 <span>a year</span></h1>
+        <p class="tax-note">GST extra</p>
+        <ul class="plan-features">
+          <li><span aria-hidden="true">✅</span><span>Lifetime free SSL</span></li>
+          <li><span aria-hidden="true">✅</span><span>30,000 monthly visitors</span></li>
+          <li><span aria-hidden="true">✅</span><span>24x7x365 support</span></li>
+        </ul>
+        <p class="build-copy">We build it. We make it go live. <span aria-hidden="true">✨</span></p>
+        <a class="button button-primary plan-cta" href="#enquiry"><span aria-hidden="true">👉</span> Get yours</a>
+      </div>
+    </section>
+
+    <section class="wrap enquiry" id="enquiry" aria-labelledby="enquiry-title">
+      <div class="enquiry-heading">
+        <p class="eyebrow">LET'S GET YOU ONLINE</p>
+        <h2 id="enquiry-title">Tell us about your website.</h2>
+        <p>Share a few details and our team will follow up about the ₹500 a year hosting plan, plus GST.</p>
+      </div>
+      <form class="enquiry-form" method="post" action="enquiry.php">
+        <div class="form-trap" aria-hidden="true">
+          <label for="enquiry-company">Leave this field empty</label>
+          <input id="enquiry-company" name="company" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="enquiry-name">Your name <span aria-hidden="true">*</span></label>
+            <input id="enquiry-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+          </div>
+          <div class="form-field">
+            <label for="enquiry-email">Email address <span aria-hidden="true">*</span></label>
+            <input id="enquiry-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <div class="form-field">
+            <label for="enquiry-phone">Phone number <span class="optional">(optional)</span></label>
+            <input id="enquiry-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+          </div>
+          <div class="form-field">
+            <label for="enquiry-website">Website address <span class="optional">(optional)</span></label>
+            <input id="enquiry-website" name="website" type="url" autocomplete="url" maxlength="2048" placeholder="https://">
+          </div>
+          <div class="form-field form-field-wide">
+            <label for="enquiry-message">What would you like to host? <span aria-hidden="true">*</span></label>
+            <textarea id="enquiry-message" name="message" rows="4" maxlength="5000" required></textarea>
+          </div>
+        </div>
+        <button class="button button-primary form-submit" type="submit">Send enquiry <span aria-hidden="true">&rarr;</span></button>
+        <p class="form-note">Your details will be used to respond to this hosting enquiry.</p>
+      </form>
+    </section>
+
+    <section class="wrap details" id="details" aria-labelledby="details-title">
+      <div class="details-inner">
+        <h2 id="details-title">Clear details. No guesswork.</h2>
+        <div class="details-copy">
+          <p>Our professional hosting plan is ₹500 a year, with GST extra. Contact us with your requirements and our team will help you get started.</p>
+          <p>Ready to compare? Visit our <a href="../web-hosting">other hosting plans</a>, or <a href="#enquiry">send us an enquiry</a> about this offer.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; Paper Mug Lab</span>
+      <a href="../">Visit Paper Mug Lab <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const carousel = document.querySelector('[data-carousel]');
+      if (!carousel) return;
+
+      const slides = Array.from(carousel.querySelectorAll('[data-slide]'));
+      const dots = Array.from(carousel.querySelectorAll('[data-go-to]'));
+      const status = carousel.querySelector('[data-slide-status]');
+      const rotationToggle = carousel.querySelector('[data-rotation-toggle]');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let activeIndex = 0;
+      let paused = reducedMotion;
+      let pointerInside = false;
+      let focusInside = false;
+      let timer = null;
+
+      const clearTimer = () => {
+        window.clearTimeout(timer);
+        timer = null;
+      };
+
+      const updateRotationToggle = () => {
+        rotationToggle.textContent = paused ? 'Start slide rotation' : 'Pause slide rotation';
+      };
+
+      const scheduleNext = () => {
+        clearTimer();
+        if (paused || pointerInside || focusInside || document.hidden) return;
+        timer = window.setTimeout(() => {
+          showSlide(activeIndex + 1, false);
+        }, 5000);
+      };
+
+      const showSlide = (requestedIndex, announce) => {
+        activeIndex = (requestedIndex + slides.length) % slides.length;
+        slides.forEach((slide, index) => {
+          const active = index === activeIndex;
+          slide.classList.toggle('is-active', active);
+          slide.setAttribute('aria-hidden', String(!active));
+          dots[index].setAttribute('aria-current', String(active));
+        });
+        if (announce) {
+          status.textContent = `Slide ${activeIndex + 1} of ${slides.length}: ${slides[activeIndex].textContent.trim()}`;
+        }
+        scheduleNext();
+      };
+
+      carousel.querySelector('[data-previous]').addEventListener('click', () => showSlide(activeIndex - 1, true));
+      carousel.querySelector('[data-next]').addEventListener('click', () => showSlide(activeIndex + 1, true));
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => showSlide(Number(dot.dataset.goTo), true));
+      });
+      rotationToggle.addEventListener('click', () => {
+        paused = !paused;
+        updateRotationToggle();
+        scheduleNext();
+      });
+      carousel.addEventListener('pointerenter', () => {
+        pointerInside = true;
+        clearTimer();
+      });
+      carousel.addEventListener('pointerleave', () => {
+        pointerInside = false;
+        scheduleNext();
+      });
+      carousel.addEventListener('focusin', () => {
+        focusInside = true;
+        clearTimer();
+      });
+      carousel.addEventListener('focusout', (event) => {
+        if (!carousel.contains(event.relatedTarget)) {
+          focusInside = false;
+          scheduleNext();
+        }
+      });
+      document.addEventListener('visibilitychange', scheduleNext);
+
+      updateRotationToggle();
+      showSlide(0, false);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+.env
+/vendor/
+/storage/logs/*
+/storage/invoices/*
+/storage/enquiries/*.csv
+/public/uploads/*
+!.gitkeep
+!public/uploads/.htaccess

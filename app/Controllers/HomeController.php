@@ -1,0 +1,761 @@
+<?php
+declare(strict_types=1);
+namespace App\Controllers;
+
+use App\Core\Controller;
+use App\Core\Logger;
+use App\Core\Validator;
+use App\Models\Plan;
+use App\Services\EmailService;
+use App\Services\InsightsRepository;
+use App\Services\ProjectEnquiryRepository;
+use App\Services\PartnershipEnquiryRepository;
+use App\Services\Recaptcha;
+use App\Services\SettingsService;
+
+final class HomeController extends Controller
+{
+    public function index(): void
+    {
+        $this->view('store/marketing-home', [
+            'title' => 'Web Application Development Company in India',
+            'nav' => 'home',
+            'metaDescription' => 'Paper Mug Lab is a web application development company in India building digital products, AI applications, and custom software for businesses.',
+            'serviceSchema' => [
+                'name' => 'Web application and software development',
+                'serviceType' => 'Web application development, AI engineering, and digital product engineering',
+            ],
+        ]);
+    }
+
+    public function legacyAiStop(): never { $this->redirectPermanent('/ai-development'); }
+    public function legacyGoLive(): never { $this->redirectPermanent('/website-deployment'); }
+    public function legacyFixSupport(): never { $this->redirectPermanent('/website-maintenance-support'); }
+    public function legacyDiscuss(): never { $this->redirectPermanent('/lets-discuss'); }
+    public function legacyPlans(): never { $this->redirectPermanent('/web-hosting'); }
+    public function legacyWorks(): never { $this->redirectPermanent('/clients'); }
+
+    private function redirectPermanent(string $path): never
+    {
+        http_response_code(301);
+        header('Location: ' . url($path));
+        exit;
+    }
+
+    public function robots(): void
+    {
+        header('Content-Type: text/plain; charset=utf-8');
+        header('X-Robots-Tag: noindex');
+        echo "User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: " . url('/sitemap.xml') . "\n";
+    }
+
+    public function sitemap(): void
+    {
+        $paths = [
+            '/', '/web-hosting', '/ai-development', '/website-deployment', '/design', '/saas', '/mobility', '/business-communication', '/crm', '/ecommerce', '/blogs', '/partner', '/website-maintenance-support', '/clients', '/work',
+            '/about', '/insights', '/lets-discuss', '/report-issue', '/support', '/terms-and-conditions',
+            '/refund-policy', '/privacy-policy', '/cookie-policy',
+        ];
+        foreach (InsightsRepository::all() as $article) {
+            $paths[] = '/insights/' . rawurlencode($article['slug']);
+        }
+
+        header('Content-Type: application/xml; charset=utf-8');
+        header('X-Robots-Tag: noindex');
+        echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+        echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+        foreach ($paths as $path) {
+            echo '  <url><loc>' . htmlspecialchars(url($path), ENT_XML1 | ENT_QUOTES, 'UTF-8') . '</loc></url>' . "\n";
+        }
+        echo "</urlset>\n";
+    }
+
+    public function plans(): void
+    {
+        $plans = array_map(fn($p) => $p + ['feature_list' => Plan::featureList($p['features'])], Plan::active());
+        $this->view('store/index', [
+            'title' => 'Subscription Plans', 'nav' => 'plans',
+            'metaDescription' => 'Explore Paper Mug Lab subscription plans for managed digital services, hosting, and ongoing product support.',
+            'plans' => $plans,
+            'taxNote' => SettingsService::taxEnabled() ? (SettingsService::taxMode() === 'inclusive' ? 'Prices include GST' : 'GST extra, shown at checkout') : null,
+        ]);
+    }
+
+    public function webHosting(): void
+    {
+        $plans = array_map(fn($p) => $p + ['feature_list' => Plan::featureList($p['features'])], Plan::active());
+        $offers = array_map(static fn(array $plan): array => [
+            '@type' => 'Offer',
+            'name' => $plan['name'],
+            'description' => $plan['description'] ?: $plan['name'] . ' web hosting plan',
+            'url' => url('/checkout/' . $plan['id']),
+            'price' => (string) $plan['price'],
+            'priceCurrency' => 'INR',
+            'availability' => 'https://schema.org/InStock',
+            'priceSpecification' => [
+                '@type' => 'UnitPriceSpecification',
+                'price' => (string) $plan['price'],
+                'priceCurrency' => 'INR',
+                'unitText' => duration_label($plan['duration_value'], $plan['duration_unit']),
+            ],
+        ], $plans);
+        $this->view('store/web-hosting', [
+            'title' => 'Affordable Web Hosting Plans in India',
+            'nav' => 'web-hosting',
+            'metaDescription' => 'Compare Paper Mug Lab web hosting plans in India, including current prices, billing periods, and included features.',
+            'plans' => $plans,
+            'taxNote' => SettingsService::taxEnabled() ? (SettingsService::taxMode() === 'inclusive' ? 'Prices include GST.' : 'GST is calculated and shown at checkout.') : null,
+            'serviceSchema' => [
+                'name' => 'Web hosting in India',
+                'serviceType' => 'Web hosting',
+                'offers' => $offers,
+            ],
+        ]);
+    }
+
+    public function about(): void
+    {
+        $this->view('store/about', [
+            'title' => 'About Paper Mug Lab',
+            'nav' => 'about',
+            'metaDescription' => 'Learn about Paper Mug Lab, a digital product engineering studio working across web applications, AI, product design, deployment, and support.',
+            'aboutDetails' => [
+                'businessName' => setting('business_name', 'Paper Mug Lab'),
+                'businessAddress' => setting('business_address', ''),
+                'supportEmail' => setting('support_email') ?: 'info@papermuglab.com',
+                'supportPhone' => setting('support_phone', ''),
+            ],
+        ]);
+    }
+
+    public function aiStop(): void
+    {
+        $this->view('store/ai-stop', [
+            'title' => 'AI Application Development Company', 'nav' => 'ai-development',
+            'metaDescription' => 'Build, improve, and support AI applications with Paper Mug Lab, from code review and integrations to production readiness.',
+            'serviceSchema' => ['name' => 'AI application development', 'serviceType' => 'AI application development and engineering'],
+        ]);
+    }
+
+    public function goLive(): void
+    {
+        $this->view('store/go-live', [
+            'title' => 'Website Deployment Services',
+            'nav' => 'website-deployment',
+            'metaDescription' => 'Launch websites and web applications with deployment, production setup, server configuration, and technical support from Paper Mug Lab.',
+            'serviceSchema' => ['name' => 'Website deployment', 'serviceType' => 'Website and web application deployment'],
+        ]);
+    }
+
+    public function design(): void
+    {
+        $this->view('store/design', [
+            'title' => 'Graphic, Web & Engineering Design', 'nav' => 'design',
+            'metaDescription' => 'Explore graphic, web, application, CAD, CATIA, mechanical, civil, automotive, and industrial design services.',
+            'serviceSchema' => ['name' => 'Digital and engineering design', 'serviceType' => 'Graphic, web, product, and engineering design'],
+        ]);
+    }
+
+    public function saas(): void
+    {
+        $this->view('store/saas', [
+            'title' => 'SaaS Product Development Services',
+            'nav' => 'saas',
+            'metaDescription' => 'Build, modernize, and scale SaaS products with custom web applications, subscriptions, dashboards, APIs, and secure cloud-ready platforms.',
+            'serviceSchema' => [
+                'name' => 'SaaS product development',
+                'serviceType' => 'SaaS application design, development, integration, and scaling',
+            ],
+        ]);
+    }
+
+    public function mobility(): void
+    {
+        $this->view('store/mobility', [
+            'title' => 'Mobility and Transportation App Development',
+            'nav' => 'mobility',
+            'metaDescription' => 'Build mobility platforms, ride applications, fleet systems, booking apps, delivery tracking, and transportation management software.',
+            'serviceSchema' => [
+                'name' => 'Mobility app development',
+                'serviceType' => 'Transportation, logistics, ride, fleet, and mobility software development',
+            ],
+        ]);
+    }
+
+    public function businessCommunication(): void
+    {
+        $this->view('store/business-communication', [
+            'title' => 'Business Communication Software Development',
+            'nav' => 'business-communication',
+            'metaDescription' => 'Build business communication platforms with team chat, VoIP, video meetings, notifications, collaboration tools, and secure integrations.',
+            'serviceSchema' => [
+                'name' => 'Business communication software development',
+                'serviceType' => 'Team messaging, VoIP, video conferencing, collaboration, and communication platform development',
+            ],
+        ]);
+    }
+
+    public function crm(): void
+    {
+        $this->view('store/crm', [
+            'title' => 'CRM Software Development Services',
+            'nav' => 'crm',
+            'metaDescription' => 'Build custom CRM software for sales, customer management, lead tracking, pipeline automation, support workflows, reporting, and integrations.',
+            'serviceSchema' => [
+                'name' => 'CRM software development',
+                'serviceType' => 'Custom CRM, sales pipeline, customer management, automation, and integration development',
+            ],
+        ]);
+    }
+
+    public function ecommerce(): void
+    {
+        $this->view('store/ecommerce', [
+            'title' => 'eCommerce Development Services',
+            'nav' => 'ecommerce',
+            'metaDescription' => 'Build custom eCommerce websites and applications with product catalogs, payments, shipping, inventory, orders, customer accounts, and integrations.',
+            'serviceSchema' => [
+                'name' => 'eCommerce development',
+                'serviceType' => 'Custom eCommerce website, store, marketplace, payment, inventory, and order management development',
+            ],
+        ]);
+    }
+
+    public function blogs(): void
+    {
+        $this->view('store/blogs', [
+            'title' => 'Blog and Content Platform Development',
+            'nav' => 'blogs',
+            'metaDescription' => 'Build custom blog and content platforms with publishing workflows, SEO, newsletters, subscriptions, analytics, and audience management.',
+            'serviceSchema' => [
+                'name' => 'Blog and content platform development',
+                'serviceType' => 'Custom blogging, publishing, content management, newsletter, subscription, and SEO platform development',
+            ],
+        ]);
+    }
+
+    public function partner(): void
+    {
+        $this->view('store/partner', [
+            'title' => 'Partner with Paper Mug Lab',
+            'nav' => 'partner',
+            'metaDescription' => 'Explore partnership and collaboration opportunities with Paper Mug Lab across technology, agencies, consulting, marketing, talent, and business growth.',
+        ]);
+    }
+
+    public function submitPartner(): void
+    {
+        $data = [
+            'name' => $this->post('name'),
+            'email' => strtolower($this->post('email')),
+            'phone' => $this->post('phone'),
+            'company' => $this->post('company'),
+            'website' => $this->post('website'),
+            'partner_type' => $this->post('partner_type'),
+            'company_size' => $this->post('company_size'),
+            'proposal' => $this->post('proposal'),
+        ];
+        $partnerTypes = [
+            'technology' => 'Technology Partner',
+            'agency' => 'Agency or Consulting Partner',
+            'marketing' => 'Marketing Partner',
+            'referral' => 'Referral Partner',
+            'talent' => 'Freelance or Talent Partner',
+            'joint-venture' => 'Joint Venture',
+            'other' => 'Other Collaboration',
+        ];
+        $companySizes = [
+            '' => 'Not specified',
+            'solo' => 'Solo / Individual',
+            '2-10' => '2–10 people',
+            '11-50' => '11–50 people',
+            '51-200' => '51–200 people',
+            '201-plus' => '201+ people',
+        ];
+        $errors = [];
+
+        if ($data['name'] === '' || mb_strlen($data['name']) > 100) { $errors['name'] = 'Enter your name (max 100 characters).'; }
+        if (!Validator::email($data['email'])) { $errors['email'] = 'Enter a valid email address.'; }
+        if ($data['phone'] !== '' && (!preg_match('/^[0-9+().\-\s]{7,25}$/', $data['phone']) || preg_match_all('/[0-9]/', $data['phone']) < 7)) { $errors['phone'] = 'Enter a valid phone number.'; }
+        if ($data['company'] === '' || mb_strlen($data['company']) > 150) { $errors['company'] = 'Enter the company or organisation name (max 150 characters).'; }
+        if ($data['website'] !== '' && filter_var($data['website'], FILTER_VALIDATE_URL) === false) { $errors['website'] = 'Enter a complete website URL, including https://.'; }
+        if (!isset($partnerTypes[$data['partner_type']])) { $errors['partner_type'] = 'Choose a partnership type.'; }
+        if (!array_key_exists($data['company_size'], $companySizes)) { $errors['company_size'] = 'Choose a company size or leave it unspecified.'; }
+        if (mb_strlen($data['proposal']) < 20 || mb_strlen($data['proposal']) > 5000) { $errors['proposal'] = 'Describe the collaboration (20 to 5,000 characters).'; }
+        if ($this->post('company_address') !== '') { $errors['form'] = 'We could not submit this enquiry. Please try again.'; }
+        if (!Recaptcha::verify($_POST['g-recaptcha-response'] ?? null)) { $errors['captcha'] = Recaptcha::errorMessage(); }
+
+        if ($errors) {
+            set_errors($errors);
+            $this->remember(['password', 'password_confirmation', 'current_password', '_csrf', 'company_address', 'g-recaptcha-response']);
+            redirect('/partner');
+        }
+
+        try {
+            PartnershipEnquiryRepository::append($data);
+        } catch (\Throwable $e) {
+            Logger::error('partnership enquiry could not be saved', ['error' => $e->getMessage()]);
+            set_errors(['form' => 'We could not save your partnership enquiry. Please try again.']);
+            $this->remember(['password', 'password_confirmation', 'current_password', '_csrf', 'company_address', 'g-recaptcha-response']);
+            redirect('/partner');
+        }
+
+        $subjectName = str_replace(["\r", "\n"], ' ', $data['name']);
+        $body = '<p><strong>Name:</strong> ' . e($data['name']) . '</p>'
+            . '<p><strong>Email:</strong> ' . e($data['email']) . '</p>'
+            . '<p><strong>Phone:</strong> ' . e($data['phone'] ?: 'Not provided') . '</p>'
+            . '<p><strong>Company:</strong> ' . e($data['company']) . '</p>'
+            . '<p><strong>Website:</strong> ' . e($data['website'] ?: 'Not provided') . '</p>'
+            . '<p><strong>Partnership type:</strong> ' . e($partnerTypes[$data['partner_type']]) . '</p>'
+            . '<p><strong>Company size:</strong> ' . e($companySizes[$data['company_size']]) . '</p>'
+            . '<p><strong>Proposal:</strong><br>' . nl2br(e($data['proposal']), false) . '</p>';
+        $recipients = ['atulyaaa.bhalerao@gmail.com', 'sales@papermuglab.com'];
+        $sent = EmailService::sendToMany(null, $recipients, 'partnership_enquiry', 'New partnership enquiry from ' . mb_substr($subjectName, 0, 100), EmailService::compose('New partnership enquiry', $body));
+
+        if (!$sent) {
+            Logger::error('partnership enquiry saved but email notification failed', ['recipients' => $recipients]);
+            flash('warning', 'Your partnership enquiry was saved, but email notification could not be confirmed.');
+            redirect('/partner');
+        }
+
+        flash('success', 'Thank you. Your partnership enquiry has been saved and sent to our team.');
+        redirect('/partner');
+    }
+
+    public function fixSupport(): void
+    {
+        $this->view('store/fix-support', [
+            'title' => 'Website Maintenance and Technical Support',
+            'nav' => 'website-maintenance-support',
+            'metaDescription' => 'Diagnose and fix website or application issues, improve reliability, and get technical support from Paper Mug Lab.',
+            'serviceSchema' => ['name' => 'Website maintenance and support', 'serviceType' => 'Website maintenance and application technical support'],
+        ]);
+    }
+
+    public function work(): void
+    {
+        $this->view('store/work', [
+            'title' => 'Our Work & Projects', 'nav' => 'work',
+            'metaDescription' => 'See digital products and design projects by Paper Mug Lab, including SupSub subscription management software.',
+        ]);
+    }
+
+    public function clients(): void
+    {
+        $clientLogos = [
+            ['file' => 'Craftolite.png', 'name' => 'Craftolite'],
+            ['file' => 'RV_Infra_Solutions.png', 'name' => 'RV Infra Solutions'],
+            ['file' => 'ankuram-Logo.png', 'name' => 'Ankuram'],
+            ['file' => 'bimbull.png', 'name' => 'Bimbull'],
+            ['file' => 'digiprintkey.png', 'name' => 'DigiPrintKey'],
+            ['file' => 'dmf-logo.png', 'name' => 'DMF'],
+            ['file' => 'excello.png', 'name' => 'Excello'],
+            ['file' => 'greenwavefoodingredients.svg', 'name' => 'Greenwave Food Ingredients'],
+            ['file' => 'precisionfreewheels.png', 'name' => 'Precision Freewheels'],
+            ['file' => 'sambright.png', 'name' => 'Sambright'],
+        ];
+        $digitalPartners = [
+            ['name' => 'skephicdesigns.com', 'url' => 'https://skephicdesigns.com'],
+            ['name' => 'raydhara.in', 'url' => 'https://raydhara.in'],
+            ['name' => 'zearchdigital.com', 'url' => 'https://zearchdigital.com'],
+        ];
+        $this->view('store/clients', [
+            'title' => 'Our Clients',
+            'nav' => 'clients',
+            'metaDescription' => 'Explore client collaborations and selected work from Paper Mug Lab.',
+            'clientLogos' => $clientLogos,
+            'digitalPartners' => $digitalPartners,
+        ]);
+    }
+
+    public function insights(): void
+    {
+        $this->view('store/insights', [
+            'title' => 'Insights',
+            'nav' => 'insights',
+            'metaDescription' => 'Read practical insights on software development, AI applications, product design, hosting, and digital services.',
+            'featured' => InsightsRepository::featured(),
+            'groups' => InsightsRepository::grouped(),
+        ]);
+    }
+
+    public function insight(string $slug): void
+    {
+        $insight = InsightsRepository::findBySlug($slug);
+        if ($insight === null) {
+            abort(404);
+        }
+        $this->view('store/insight', [
+            'title' => $insight['title'],
+            'nav' => 'insights',
+            'metaDescription' => $insight['summary'],
+            'ogType' => 'article',
+            'canonicalUrl' => '/insights/' . rawurlencode($insight['slug']),
+            'insight' => $insight,
+        ]);
+    }
+
+    public function discuss(): void
+    {
+        $this->view('store/discuss', [
+            'title' => "Let's Discuss", 'nav' => 'discuss',
+            'metaDescription' => 'Tell Paper Mug Lab about your website, application, design, hosting, or support project and discuss the next steps.',
+            'email' => setting('support_email'), 'phone' => setting('support_phone'),
+            'hours' => setting('support_hours'),
+        ]);
+    }
+
+    public function submitDiscuss(): void
+    {
+        $data = [
+            'name' => $this->post('name'),
+            'email' => strtolower($this->post('email')),
+            'phone' => $this->post('phone'),
+            'company' => $this->post('company'),
+            'service' => $this->post('service'),
+            'budget' => $this->post('budget'),
+            'details' => $this->post('details'),
+        ];
+        $services = [
+            'ai-stop' => 'AI Stop',
+            'go-live' => 'Go Live',
+            'fix-support' => 'Fix Support',
+            'website-development' => 'Website Development',
+            'application-development' => 'Application Development',
+            'ui-ux' => 'UI / UX',
+            'technical-support' => 'Technical Support',
+            'something-else' => 'Something Else',
+        ];
+        $budgets = [
+            '' => 'Not specified',
+            'under-25000' => 'Under ₹25,000',
+            '25000-50000' => '₹25,000 - ₹50,000',
+            '50000-100000' => '₹50,000 - ₹1,00,000',
+            '100000-plus' => '₹1,00,000+',
+            'not-sure' => 'Not sure yet',
+        ];
+        $errors = [];
+
+        if ($data['name'] === '' || mb_strlen($data['name']) > 100) { $errors['name'] = 'Enter your name (max 100 characters).'; }
+        if (!Validator::email($data['email'])) { $errors['email'] = 'Enter a valid email address.'; }
+        if ($data['phone'] !== '' && (!preg_match('/^[0-9+().\-\s]{7,25}$/', $data['phone']) || preg_match_all('/[0-9]/', $data['phone']) < 7)) { $errors['phone'] = 'Enter a valid phone number.'; }
+        if (mb_strlen($data['company']) > 150) { $errors['company'] = 'Company name must be 150 characters or fewer.'; }
+        if (!isset($services[$data['service']])) { $errors['service'] = 'Choose what you need help with.'; }
+        if (!array_key_exists($data['budget'], $budgets)) { $errors['budget'] = 'Choose a budget range or leave it unspecified.'; }
+        if (mb_strlen($data['details']) < 20 || mb_strlen($data['details']) > 5000) { $errors['details'] = 'Tell us a little more (20 to 5,000 characters).'; }
+        if ($this->post('website') !== '') { $errors['form'] = 'We could not submit this enquiry. Please try again.'; }
+        if (!Recaptcha::verify($_POST['g-recaptcha-response'] ?? null)) { $errors['captcha'] = Recaptcha::errorMessage(); }
+
+        if ($errors) {
+            set_errors($errors);
+            $this->remember(['password', 'password_confirmation', 'current_password', '_csrf', 'website', 'g-recaptcha-response']);
+            redirect('/lets-discuss');
+        }
+
+        try {
+            ProjectEnquiryRepository::append($data);
+        } catch (\Throwable $e) {
+            Logger::error('project enquiry could not be saved', ['error' => $e->getMessage()]);
+            set_errors(['form' => 'We could not save your enquiry. Please try again or contact us by phone.']);
+            $this->remember(['password', 'password_confirmation', 'current_password', '_csrf', 'website', 'g-recaptcha-response']);
+            redirect('/lets-discuss');
+        }
+
+        $subjectName = str_replace(["\r", "\n"], ' ', $data['name']);
+        $body = '<p><strong>Name:</strong> ' . e($data['name']) . '</p>'
+            . '<p><strong>Email:</strong> ' . e($data['email']) . '</p>'
+            . '<p><strong>Phone:</strong> ' . e($data['phone'] ?: 'Not provided') . '</p>'
+            . '<p><strong>Company:</strong> ' . e($data['company'] ?: 'Not provided') . '</p>'
+            . '<p><strong>Service:</strong> ' . e($services[$data['service']]) . '</p>'
+            . '<p><strong>Approximate budget:</strong> ' . e($budgets[$data['budget']]) . '</p>'
+            . '<p><strong>What they need:</strong><br>' . nl2br(e($data['details']), false) . '</p>';
+        $recipients = ['atulyaaa.bhalerao@gmail.com', 'sales@papermuglab.com'];
+        $sent = EmailService::sendToMany(null, $recipients, 'project_enquiry', 'New project enquiry from ' . mb_substr($subjectName, 0, 100), EmailService::compose('New project enquiry', $body));
+        $mailReady = EmailService::isTransportConfigured();
+
+        if (!$sent || !$mailReady) {
+            Logger::error('project enquiry saved but email notification failed', ['recipients' => $recipients]);
+            flash('warning', $mailReady
+                ? 'Your enquiry was saved, but email notification could not be confirmed. Please contact us by phone if you need a response soon.'
+                : 'Your enquiry was saved, but email delivery is not configured on this server yet. Please contact us by phone if you need a response soon.');
+            redirect('/lets-discuss');
+        }
+
+        flash('success', 'Thanks for getting in touch. Your enquiry has been saved and sent to our team.');
+        redirect('/lets-discuss');
+    }
+
+    public function support(): void
+    {
+        $this->view('store/support', [
+            'title' => 'Customer Support', 'nav' => 'support',
+            'metaDescription' => 'Contact Paper Mug Lab customer support for help with subscriptions, billing, hosting, and digital services.',
+        ]);
+    }
+
+    public function reportIssue(): void
+    {
+        $this->view('store/report-issue', [
+            'title' => 'Report an Issue', 'nav' => 'report-issue',
+            'metaDescription' => 'Report a website or service issue to Paper Mug Lab and attach up to five screenshots or photos.',
+        ]);
+    }
+
+    public function submitIssueReport(): void
+    {
+        $data = [
+            'name' => $this->post('name'),
+            'email' => strtolower($this->post('email')),
+            'phone' => $this->post('phone'),
+            'details' => $this->post('details'),
+        ];
+        $errors = [];
+
+        if ($data['name'] === '' || mb_strlen($data['name']) > 100) { $errors['name'] = 'Enter your name (max 100 characters).'; }
+        if (!Validator::email($data['email'])) { $errors['email'] = 'Enter a valid email address.'; }
+        if (!preg_match('/^[0-9+().\-\s]{7,25}$/', $data['phone']) || preg_match_all('/[0-9]/', $data['phone']) < 7) { $errors['phone'] = 'Enter a valid phone number.'; }
+        if (mb_strlen($data['details']) < 10 || mb_strlen($data['details']) > 5000) { $errors['details'] = 'Describe the issue in 10 to 5,000 characters.'; }
+        if ($this->post('website') !== '') { $errors['form'] = 'We could not submit this report. Please try again.'; }
+
+        $uploads = $this->validateIssueReportImages($errors);
+        if (!Recaptcha::verify($_POST['g-recaptcha-response'] ?? null)) { $errors['captcha'] = Recaptcha::errorMessage(); }
+        if ($errors) {
+            set_errors($errors);
+            $this->remember(['_csrf', 'website', 'g-recaptcha-response']);
+            redirect('/report-issue');
+        }
+
+        $attachments = [];
+        $stageError = $this->stageIssueReportImages($uploads, $attachments);
+        if ($stageError !== null) {
+            $this->removeIssueReportAttachments($attachments);
+            Logger::error('issue report images could not be staged');
+            flash('warning', 'We could not prepare the attached images. Please try again or email info@papermuglab.com.');
+            redirect('/report-issue');
+        }
+
+        $subjectName = str_replace(["\r", "\n"], ' ', $data['name']);
+        $body = '<p><strong>Name:</strong> ' . e($data['name']) . '</p>'
+            . '<p><strong>Email:</strong> ' . e($data['email']) . '</p>'
+            . '<p><strong>Phone:</strong> ' . e($data['phone']) . '</p>'
+            . '<p><strong>Issue description:</strong><br>' . nl2br(e($data['details']), false) . '</p>'
+            . '<p><strong>Attached images:</strong> ' . count($attachments) . '</p>';
+        $plainTextBody = "New website issue report\n\n"
+            . 'Name: ' . $data['name'] . "\n"
+            . 'Email: ' . $data['email'] . "\n"
+            . 'Phone: ' . $data['phone'] . "\n\n"
+            . "Issue description:\n" . $data['details'] . "\n\n"
+            . 'Attached images: ' . count($attachments);
+        $sent = false;
+        try {
+            $sent = EmailService::send(
+                null,
+                'info@papermuglab.com',
+                'issue_report',
+                'Website issue report from ' . mb_substr($subjectName, 0, 100),
+                EmailService::compose('New website issue report', $body),
+                null,
+                $attachments,
+                driver: 'php_mail',
+                replyTo: $data['email'],
+                plainTextBody: $plainTextBody
+            );
+        } finally {
+            $this->removeIssueReportAttachments($attachments);
+        }
+
+        if (!$sent) {
+            Logger::error('issue report email delivery failed', ['recipient' => 'info@papermuglab.com']);
+            flash('warning', 'We could not email your report. Please try again or email info@papermuglab.com directly.');
+            redirect('/report-issue');
+        }
+
+        flash('success', 'Your issue report has been sent to our team. Thank you.');
+        redirect('/report-issue');
+    }
+
+    private function validateIssueReportImages(array &$errors): array
+    {
+        $files = $_FILES['images'] ?? null;
+        if (!is_array($files)) {
+            $errors['images'] = 'Attach at least one image and no more than five.';
+            return [];
+        }
+        foreach (['name', 'tmp_name', 'error', 'size'] as $key) {
+            if (!isset($files[$key]) || !is_array($files[$key])) {
+                $errors['images'] = 'The image upload was not valid. Please select your images again.';
+                return [];
+            }
+        }
+        if (count($files['name']) > 5) {
+            $errors['images'] = 'You can attach up to five images.';
+            return [];
+        }
+
+        $extensions = [
+            'image/jpeg' => 'jpg',
+            'image/png' => 'png',
+            'image/gif' => 'gif',
+            'image/webp' => 'webp',
+        ];
+        $uploads = [];
+        $totalBytes = 0;
+        foreach ($files['name'] as $index => $_name) {
+            $error = $files['error'][$index] ?? UPLOAD_ERR_NO_FILE;
+            if ($error === UPLOAD_ERR_NO_FILE) { continue; }
+            if ($error !== UPLOAD_ERR_OK) {
+                $errors['images'] = in_array($error, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)
+                    ? 'An image exceeds the upload limit. Each image must be 1.5 MB or smaller.'
+                    : 'An image could not be uploaded. Please select your images again.';
+                return [];
+            }
+
+            $temporaryPath = $files['tmp_name'][$index] ?? '';
+            $size = is_string($temporaryPath) && is_file($temporaryPath) ? filesize($temporaryPath) : false;
+            if (!is_string($temporaryPath) || !is_uploaded_file($temporaryPath) || !is_int($size) || $size < 1 || $size > 1572864) {
+                $errors['images'] = 'Each image must be 1.5 MB or smaller. Please select valid image files.';
+                return [];
+            }
+
+            $mime = (new \finfo(FILEINFO_MIME_TYPE))->file($temporaryPath);
+            $imageInfo = @getimagesize($temporaryPath);
+            if (!is_string($mime) || !isset($extensions[$mime]) || !is_array($imageInfo) || ($imageInfo['mime'] ?? '') !== $mime
+                || ($imageInfo[0] ?? 0) > 10000 || ($imageInfo[1] ?? 0) > 10000
+                || ($imageInfo[0] ?? 0) * ($imageInfo[1] ?? 0) > 25000000) {
+                $errors['images'] = 'Only valid JPEG, PNG, GIF, or WebP images can be attached.';
+                return [];
+            }
+
+            $totalBytes += $size;
+            if ($totalBytes > 6291456) {
+                $errors['images'] = 'The combined image size must be 6 MB or less.';
+                return [];
+            }
+            $uploads[] = ['tmp_name' => $temporaryPath, 'extension' => $extensions[$mime]];
+        }
+
+        if ($uploads === []) {
+            $errors['images'] = 'Attach at least one image and no more than five.';
+        }
+        return $uploads;
+    }
+
+    private function stageIssueReportImages(array $uploads, array &$attachments): ?string
+    {
+        $directory = BASE_PATH . '/storage/tmp/issue-reports';
+        if (!is_dir($directory) && !@mkdir($directory, 0700, true) && !is_dir($directory)) {
+            return 'Could not create the private temporary directory.';
+        }
+        if (!is_writable($directory)) {
+            return 'The private temporary directory is not writable.';
+        }
+
+        $realDirectory = realpath($directory);
+        foreach ($uploads as $upload) {
+            $temporaryPath = tempnam($directory, 'issue-');
+            if ($temporaryPath === false || $realDirectory === false || realpath(dirname($temporaryPath)) !== $realDirectory) {
+                if (is_string($temporaryPath) && is_file($temporaryPath)) { @unlink($temporaryPath); }
+                return 'Could not create a private temporary attachment.';
+            }
+            $targetPath = $temporaryPath . '.' . $upload['extension'];
+            if (!rename($temporaryPath, $targetPath)) {
+                @unlink($temporaryPath);
+                return 'Could not prepare an image attachment.';
+            }
+            if (!move_uploaded_file($upload['tmp_name'], $targetPath)) {
+                @unlink($targetPath);
+                return 'Could not prepare an image attachment.';
+            }
+            $attachments[] = $targetPath;
+        }
+        return null;
+    }
+
+    private function removeIssueReportAttachments(array $attachments): void
+    {
+        foreach ($attachments as $path) {
+            if (is_file($path) && !@unlink($path)) {
+                Logger::error('temporary issue report attachment could not be removed');
+            }
+        }
+    }
+
+    public function terms(): void
+    {
+        $this->legalPolicy('terms-and-conditions', 'Terms & Conditions', 'These terms apply to Paper Mug Lab’s hosting, subscription, design, development, and related services, together with any more specific written order or service agreement.', [
+            ['title' => 'Business and scope', 'body' => 'Paper Mug Lab provides the services described on this website and in the applicable order or written service agreement. The business and grievance contact details are shown below. If a signed service agreement conflicts with these general terms, that agreement governs only to the extent of the conflict.'],
+            ['title' => 'Accounts and customer responsibilities', 'body' => 'Provide accurate account, billing, and contact information; keep your login credentials secure; and ensure that people using your account are authorized. You are responsible for activity carried out through your account and for keeping copies of content and data you need. Do not submit content unless you have the rights and permissions needed to use it.'],
+            ['title' => 'Orders, pricing, GST, and payment', 'body' => 'The plan or order page shows the service, billing period, price, and included features. Applicable taxes, including GST where charged, are shown before payment. Payment is processed through the payment provider shown at checkout. An order requiring payment is confirmed after payment is verified. Paper Mug Lab does not automatically charge recurring subscription renewals; a customer must place and pay for a renewal order.'],
+            ['title' => 'Acceptable use', 'body' => 'You may not use our services to break the law, infringe another person’s rights, distribute malicious code, interfere with other users or systems, or attempt unauthorized access. We may restrict or suspend services where reasonably necessary to investigate abuse, protect systems or users, comply with law, or address non-payment. Where practicable, we will provide notice and an opportunity to resolve the issue.'],
+            ['title' => 'Availability and service changes', 'body' => 'We work to operate and support our services, but uninterrupted or error-free availability is not guaranteed unless a separate written agreement says otherwise. Maintenance, third-party services, network conditions, security events, or circumstances beyond our reasonable control may affect availability. We will communicate material changes to a service where reasonably practicable and as required by law.'],
+            ['title' => 'Cancellation and termination', 'body' => 'To request cancellation, contact support using the details below and include your order or account email. If you cancel without a refund, access generally continues through the period already paid for, unless a specific service agreement or applicable law provides otherwise. Once an approved refund is issued and recorded, access to the refunded subscription is canceled. We may suspend or end service for material breach, unlawful use, security risk, or non-payment, subject to applicable law and any required notice.'],
+            ['title' => 'Intellectual property and customer content', 'body' => 'You retain rights in content and materials you provide. You authorize us to use them only as reasonably needed to provide and support the service. We retain rights in our own software, service materials, and branding.'],
+            ['title' => 'Liability and statutory rights', 'body' => 'Nothing in these terms excludes or limits a right, remedy, or liability that cannot lawfully be excluded or limited. Any other limitation of liability must be read subject to applicable Indian law and the facts of the relevant service. These terms do not restrict consumer rights or remedies available under the Consumer Protection Act, 2019 or other applicable law.'],
+            ['title' => 'Governing law and disputes', 'body' => 'These terms are governed by the laws of India. Subject to any mandatory law and the jurisdiction of consumer commissions or other forums available to a consumer, courts at Pune, Maharashtra will have jurisdiction over disputes. Please contact the Grievance Officer first if you have a complaint; this does not prevent you from using a statutory remedy.'],
+            ['title' => 'Changes to these terms', 'body' => 'We may update these terms to reflect changes to our services or legal requirements. The revised terms and their update date will be published on this page. Changes apply prospectively and do not remove rights that have already accrued or rights that cannot be changed by notice.'],
+        ]);
+    }
+
+    public function refundPolicy(): void
+    {
+        $this->legalPolicy('refund-policy', 'Refund Policy', 'This policy explains how to request cancellation or a refund for Paper Mug Lab services. It does not take away rights or remedies available under applicable law.', [
+            ['title' => 'Cancellation and renewal', 'body' => 'Subscriptions do not renew through automatic recurring charges. To stop using a service or ask about cancellation, email support with your account email and order number. If you cancel without a refund, access generally continues until the end of the period already paid for, unless the service agreement or applicable law requires otherwise.'],
+            ['title' => 'Refund requests and review', 'body' => 'Contact us promptly if you were charged more than once, believe a payment was unauthorized, the paid service was not provided as agreed, or another circumstance may entitle you to a refund under your order, written agreement, or law. Include your account email, order or invoice number, payment date, and a short explanation. Do not send full card numbers, security codes, passwords, or other payment credentials. We may request information reasonably needed to locate and verify the transaction.'],
+            ['title' => 'Decision and response times', 'body' => 'We will acknowledge a consumer grievance within 48 hours and seek to redress it within one month of receipt, as required by applicable consumer e-commerce rules. We will review refund requests individually and tell you the decision and the reason. These response periods do not restrict any shorter period or remedy required by law.'],
+            ['title' => 'Approved refunds', 'body' => 'If a refund is approved, we will submit it to the original payment method through the payment provider within five working days after approval. Your bank or payment provider may take additional time to credit the funds. We cannot promise their posting time. Once the refund is issued and recorded, access to the refunded subscription is canceled.'],
+            ['title' => 'No waiver of legal rights', 'body' => 'A cancellation request does not automatically qualify for a refund, but no term in this policy excludes a refund, remedy, or consumer right required by law or agreed in writing.'],
+            ['title' => 'How to contact us', 'body' => 'Send refund and cancellation requests to atul@papermuglab.com, attention Atul Bhalerao, Grievance Officer. Include your order number and do not include payment credentials.'],
+        ]);
+    }
+
+    public function privacyPolicy(): void
+    {
+        $this->legalPolicy('privacy-policy', 'Privacy Policy', 'This notice describes the personal data Paper Mug Lab handles when you use the website, open an account, purchase or renew a service, or contact us.', [
+            ['title' => 'Data we collect', 'body' => 'Depending on how you use the site, we collect account details (name, email, phone number, and password hash); billing and service details (address, state, GSTIN if provided, domain name, plan, subscription, order, coupon, and invoice records); payment status and transaction/reference identifiers returned by Cashfree (we do not receive or store full card credentials); enquiry details (name, email, phone, company, requested service, budget, and message); and issue-report details you submit (name, email, phone number, description, and uploaded images). We also process technical/security data such as IP address, session identifiers, and activity or error logs.'],
+            ['title' => 'Purposes and lawful handling', 'body' => 'We use these data to create and secure accounts; provide, support, and administer services; process orders and payments; issue invoices and maintain tax/accounting records; answer enquiries and complaints; prevent fraud and abuse; maintain and troubleshoot the website; and meet legal obligations. Optional Google Analytics is used only after you accept analytics cookies. Where processing relies on consent, you may withdraw it; withdrawal does not affect processing that already lawfully occurred or processing needed for another lawful purpose.'],
+            ['title' => 'Service providers and disclosures', 'body' => 'Cashfree processes payments and returns transaction information to us. Google reCAPTCHA is used on login, registration, enquiry, and issue-report forms to prevent abuse and may receive technical and interaction data. Issue reports and their attached images are sent to info@papermuglab.com through the server’s PHP mail service; uploaded images are held temporarily for email processing and removed from temporary storage after the send attempt. Email and hosting providers may process information as needed to deliver their services. If you accept analytics cookies, Google Analytics receives public-page usage data. We may also disclose data where required by law or necessary to protect people, rights, or security. We do not sell personal data. Each provider may process data under its own terms and privacy notice.'],
+            ['title' => 'Retention and security', 'body' => 'We retain account, order, payment, invoice, enquiry, and security information for as long as needed to provide services, handle support or disputes, protect the service, and meet legal, tax, and accounting requirements. Retention periods vary by record type; information is deleted or de-identified when it is no longer needed, unless law requires retention. We use reasonable safeguards, but no online service can guarantee absolute security.'],
+            ['title' => 'Your privacy requests', 'body' => 'Subject to applicable law and its commencement, you may request information about your personal data, correction or completion of inaccurate data, erasure where retention is no longer required, and grievance redressal; you may also withdraw consent where consent is the basis for processing. You can submit a request to atul@papermuglab.com, attention Atul Bhalerao, Grievance Officer. We may verify your identity before acting and may retain records where legally required.'],
+            ['title' => 'Cookies and third-party tools', 'body' => 'The site uses a session cookie for login and security. Google reCAPTCHA is loaded on protected forms and may use its own technologies. Google Analytics cookies are optional and are loaded only after you accept; analytics is not loaded on account, checkout, payment, or admin pages. See the Cookie Policy for cookie names, choices, and configured lifetimes.'],
+            ['title' => 'Children and changes', 'body' => 'The services are not designed to solicit personal data from children. If you believe a child’s personal data was submitted without required authorization, contact the Grievance Officer. We may update this notice when our data practices or legal requirements change; the current version and update date appear on this page.'],
+        ]);
+    }
+
+    public function cookiePolicy(): void
+    {
+        $this->legalPolicy('cookie-policy', 'Cookie Policy', 'This policy explains the website’s cookies and similar technologies, including Google reCAPTCHA and optional Google Analytics.', [
+            ['title' => 'Essential session cookie', 'body' => 'The first-party sms_session cookie maintains session, sign-in, and security state. It is HttpOnly, SameSite=Lax, and has a browser-session lifetime. It is necessary for account, checkout, and security functions and is not controlled by the optional analytics choice.'],
+            ['title' => 'Consent preference cookie', 'body' => 'When you select Accept all or Cancel, the site stores pml_cookie_consent with your choice and notice version (accepted-v1 or rejected-v1). It is first-party, SameSite=Lax, and lasts 180 days. It remembers your selection and is not used to identify you.'],
+            ['title' => 'Google reCAPTCHA', 'body' => 'Login, registration, enquiry, and issue-report forms load Google reCAPTCHA v2 to help prevent automated abuse. It may process IP address, browser, and interaction data and may use cookies or similar technologies. It loads when the protected form is used, independently of the optional analytics choice. Google’s privacy notice and terms apply to its processing.'],
+            ['title' => 'Optional Google Analytics', 'body' => 'Google Analytics loads only after you select Accept all. It may set first-party _ga and _ga_* cookies to distinguish visits and measure public-page use. The configured cookie lifetime is 180 days. Analytics is not loaded on account, checkout, payment, or admin pages, and the site sends page paths without query strings. We do not intentionally send form contents, account details, or payment information to Analytics. Google may process data under its own privacy terms.'],
+            ['title' => 'Changing your choice', 'body' => 'Selecting Cancel keeps optional Analytics disabled; essential session and form-security functions remain. Use Cookie settings in the footer to change your choice. When you withdraw consent, the site records the new preference and attempts to remove its Analytics cookies. A new choice is requested after 180 days or if the notice version changes.'],
+            ['title' => 'Questions', 'body' => 'For cookie or personal-data questions, email atul@papermuglab.com, attention Atul Bhalerao, Grievance Officer.'],
+        ]);
+    }
+
+    private function legalPolicy(string $slug, string $title, string $intro, array $sections): void
+    {
+        $this->view('store/legal', [
+            'title' => $title,
+            'metaDescription' => [
+                'terms-and-conditions' => 'Review Paper Mug Lab terms for hosting and subscriptions, ordering, payment, acceptable use, cancellation, availability, and support.',
+                'refund-policy' => 'Understand subscription cancellations, refund eligibility, request steps, and processing under the Paper Mug Lab refund policy.',
+                'privacy-policy' => 'Learn what personal information Paper Mug Lab collects, how it is used, and how to make a privacy request.',
+                'cookie-policy' => 'Learn how Paper Mug Lab uses essential cookies and optional analytics cookies, how long they last, and how to manage consent.',
+            ][$slug] ?? $intro,
+            'nav' => $slug,
+            'policy' => ['slug' => $slug, 'title' => $title, 'intro' => $intro, 'sections' => $sections],
+            'legalDetails' => [
+                'businessName' => setting('business_name', 'Paper Mug Lab'),
+                'businessAddress' => setting('business_address', ''),
+                'supportEmail' => setting('support_email', ''),
+                'supportPhone' => setting('support_phone', ''),
+                'supportHours' => setting('support_hours', ''),
+                'grievanceOfficer' => 'Atul Bhalerao',
+                'grievanceEmail' => 'atul@papermuglab.com',
+                'updatedAt' => '14 November 2026',
+            ],
+        ]);
+    }
+}
+

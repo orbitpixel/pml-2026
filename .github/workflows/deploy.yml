@@ -1,29 +1,25 @@
-
-name: Deploy Website to cPanel
+name: Deploy to Paper Mug Lab
 
 on:
   push:
     branches:
       - main
 
-  workflow_dispatch:
-
 jobs:
   deploy:
-    name: FTP Deployment
+    name: Deploy via FTP
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Deploy to cPanel
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Deploy to Shared Hosting
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: ${{ secrets.FTP_PORT }}
+          server: 43.230.201.135
+          username: "papermug"
+          password: "5PHa$2@0$u"
           protocol: ftps
-          local-dir: ./
+          port: 21
           server-dir: /public_html/

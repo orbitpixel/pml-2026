@@ -1,0 +1,3 @@
+[2026-11-13 18:10:38] ERROR: MAIL_DRIVER=smtp but PHPMailer is not installed (run composer install). Falling back to log.
+[2026-11-13 18:38:05] ERROR: callback for unknown order {"res":"Payment failed"}
+[2026-11-13 18:43:03] ERROR: callback for unknown order {"res":"Payment failed"}

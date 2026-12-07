@@ -1,0 +1,23 @@
+Options -Indexes
+RewriteEngine On
+
+# Keep the public site on the canonical non-www hostname.
+RewriteCond %{HTTP_HOST} ^www\.papermuglab\.com$ [NC]
+RewriteRule ^ https://papermuglab.com%{REQUEST_URI} [R=301,L,NE]
+
+# Block dotfiles
+RewriteRule (^|/)\.(?!well-known) - [F,L]
+
+# Serve real files directly, everything else goes to the front controller
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
+
+# Pass the Authorization header through (some hosts strip it)
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# HSTS (only sent over HTTPS)
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
