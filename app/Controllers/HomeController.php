@@ -44,16 +44,29 @@ final class HomeController extends Controller
     public function robots(): void
     {
         header('Content-Type: text/plain; charset=utf-8');
-        header('X-Robots-Tag: noindex');
         echo "User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: " . url('/sitemap.xml') . "\n";
     }
 
     public function sitemap(): void
     {
+        // Keep the sitemap focused on canonical public pages intended for organic search.
         $paths = [
-            '/', '/web-hosting', '/ai-development', '/website-deployment', '/design', '/saas', '/mobility', '/business-communication', '/crm', '/ecommerce', '/blogs', '/partner', '/website-maintenance-support', '/work',
-            '/about', '/insights', '/lets-discuss', '/report-issue', '/support', '/terms-and-conditions',
-            '/refund-policy', '/privacy-policy', '/cookie-policy',
+            '/',
+            '/web-hosting',
+            '/ai-development',
+            '/website-deployment',
+            '/design',
+            '/saas',
+            '/mobility',
+            '/business-communication',
+            '/crm',
+            '/ecommerce',
+            '/blogs',
+            '/partner',
+            '/website-maintenance-support',
+            '/work',
+            '/about',
+            '/insights',
         ];
         foreach (InsightsRepository::all() as $article) {
             $paths[] = '/insights/' . rawurlencode($article['slug']);
