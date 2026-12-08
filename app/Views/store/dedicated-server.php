@@ -56,6 +56,10 @@
 .ds-page .ds-hero-actions .btn-primary{background:#fff;color:#14191f;border-color:#fff}
 .ds-page .ds-rack{height:auto;min-width:0}
 @media(max-width:767px){.ds-page .ds-hero{grid-template-columns:minmax(0,1fr);gap:1rem}.ds-page .ds-hero h1{max-width:none}}
+.ds-page .ds-price{font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-.035em}
+.ds-page .ds-plan{grid-template-columns:1.15fr repeat(4,minmax(0,1fr)) minmax(155px,1.4fr)}
+@media(max-width:991px){.ds-page .ds-plan{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:575px){.ds-page .ds-plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <article class="web-hosting-page ds-page">
 <header class="ds-hero"><div class="ds-hero-copy">
@@ -79,11 +83,11 @@
 <div class="ds-plan" data-ds-category="<?= e($plan[0]) ?>" <?= $plan[0] !== 'AMD EPYC' ? 'hidden' : '' ?>>
 <strong><?= e($plan[1]) ?></strong>
 <?php foreach (['Cores','RAM','Storage','Transfer'] as $i => $label): ?><div><small><?= e($label) ?></small><?= e($plan[$i+2]) ?></div><?php endforeach; ?>
-<div><small>Request a quote</small><button type="button" class="btn btn-primary" data-ds-plan="<?= e($key) ?>">Buy Now</button></div>
+<div><?php if (isset($dedicatedPrices[$key])): ?><strong class="ds-price" data-ds-inr="<?= e((string) $dedicatedPrices[$key]) ?>">₹<?= e(number_format($dedicatedPrices[$key], 2)) ?></strong><small>/ month</small><?php else: ?><small>Request a quote</small><?php endif; ?><button type="button" class="btn btn-primary" data-ds-plan="<?= e($key) ?>">Buy Now</button></div>
 </div>
 <?php endforeach; ?>
 </div>
-<p class="mt-3">Buy Now opens an enquiry; no payment is collected.</p>
+<p class="mt-3">Buy Now opens an enquiry; no payment is collected. USD amounts are indicative conversions of INR monthly prices. Final pricing and availability are confirmed in your quote.</p>
 <button type="button" class="btn btn-outline-secondary" data-ds-plan="custom">Request a custom configuration</button>
 </section>
 <section class="marketing-plans ds-section ds-workloads"><div class="marketing-section-heading"><h2>Build for demanding workloads</h2></div><div class="ds-grid"><article class="ds-tile"><span class="ds-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-6 6-6 12 0 18 6-6 6-12 0-18"/></svg></span><span class="ds-number">01</span><h3>High-traffic websites</h3><p>Dedicated resources for busy websites and commerce.</p></article><article class="ds-tile"><span class="ds-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 9 4 3-4 3m7 0h3"/></svg></span><span class="ds-number">02</span><h3>Resellers and MSPs</h3><p>Infrastructure for your own hosting services.</p></article><article class="ds-tile"><span class="ds-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/></svg></span><span class="ds-number">03</span><h3>Isolated workloads</h3><p>Discuss single-tenant requirements and compliance needs.</p></article><article class="ds-tile"><span class="ds-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></span><span class="ds-number">04</span><h3>Data and analytics</h3><p>Configure resources for databases and processing.</p></article></div></section>
@@ -118,7 +122,14 @@
 (() => {
 const root=document.querySelector('.ds-page'), dialog=document.getElementById('ds-enquiry');
 const plans=<?= json_encode($dedicatedPlans, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
-let trigger;
+const monthlyPrices=<?= json_encode($dedicatedPrices, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+const country=<?= json_encode(preg_match('/^[A-Z]{2}$/D', (string) ($_SERVER['HTTP_CF_IPCOUNTRY'] ?? '')) ? $_SERVER['HTTP_CF_IPCOUNTRY'] : '', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+let rate=0, trigger;
+const displayPrice=amount=>rate>0?'≈ '+new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(amount*rate):'₹'+new Intl.NumberFormat('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}).format(amount);
+const updateSummary=()=>{const key=document.getElementById('ds-selected').value,p=plans[key];if(!p)return;const amount=monthlyPrices[key];document.getElementById('ds-summary').textContent=p.slice(1).join(' · ')+' · '+(amount===undefined?'Request a quote':displayPrice(amount)+' / month'+(rate>0?' (USD estimate; INR '+amount.toFixed(2)+' / month)':''));};
+if(country&&!['IN','XX','T1'].includes(country)){
+fetch('https://api.frankfurter.dev/v1/latest?base=INR&symbols=USD',{credentials:'omit',signal:AbortSignal.timeout(5000)}).then(r=>{if(!r.ok)throw Error('FX unavailable');return r.json();}).then(data=>{const fx=Number(data.rates?.USD);if(!Number.isFinite(fx)||fx<=0)return;rate=fx;root.querySelectorAll('[data-ds-inr]').forEach(el=>{el.textContent=displayPrice(Number(el.dataset.dsInr));});updateSummary();}).catch(()=>{});
+}
 root.querySelectorAll('[data-ds-filter]').forEach(button=>button.addEventListener('click',()=>{
 root.querySelectorAll('[data-ds-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
 root.querySelectorAll('[data-ds-category]').forEach(row=>row.hidden=row.dataset.dsCategory!==button.dataset.dsFilter);
@@ -126,7 +137,7 @@ root.querySelectorAll('[data-ds-category]').forEach(row=>row.hidden=row.dataset.
 root.querySelectorAll('[data-ds-plan]').forEach(button=>button.addEventListener('click',()=>{
 const key=button.dataset.dsPlan,p=plans[key];if(!p)return;
 trigger=button;document.getElementById('ds-selected').value=key;
-document.getElementById('ds-summary').textContent=p.slice(1).join(' · ')+' · Request a quote';
+updateSummary();
 dialog.showModal();
 }));
 dialog.querySelector('[data-ds-close]').addEventListener('click',()=>dialog.close());
