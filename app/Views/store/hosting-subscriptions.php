@@ -3,7 +3,10 @@
   #web-hosting-plans .marketing-subscription-price > span:not(.currency-amount) { font-size: .875rem; font-weight: 400; }
 
   #web-hosting-plans .hosting-three-column-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
-  #web-hosting-plans .hosting-features-trigger { display: block; margin: 0 0 1rem; text-align: left; padding: .5rem 0; font-weight: 600; }
+  #web-hosting-plans .hosting-features-trigger { display: inline-flex; align-items: center; align-self: flex-start; gap: .4rem; margin: 0 0 1rem; padding: .35rem 0; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; font-size: .875rem; font-weight: 600; line-height: 1.5; text-align: left; text-decoration: none; cursor: pointer; }
+  #web-hosting-plans .hosting-features-trigger:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #web-hosting-plans .hosting-features-trigger:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  #web-hosting-plans .hosting-features-trigger svg { flex-shrink: 0; }
   #web-hosting-plans .hosting-features-dialog { width: min(560px, calc(100% - 2rem)); max-height: 85vh; overflow: auto; border: 1px solid currentColor; border-radius: 12px; padding: 1.5rem; background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #212529); }
   #web-hosting-plans .hosting-features-dialog::backdrop { background: rgba(0,0,0,.6); }
   #web-hosting-plans .hosting-features-dialog header { display: flex; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
@@ -35,7 +38,7 @@
               <?php foreach (array_slice($features, 0, 6) as $feature): ?><li><span aria-hidden="true">+</span><?= e($feature) ?></li><?php endforeach; ?>
             </ul>
             <?php if (count($features) > 6): ?>
-              <button type="button" class="btn btn-link hosting-features-trigger" aria-haspopup="dialog" data-hosting-dialog="hosting-features-<?= (int) $i ?>">Show More Features (+<?= count($features) - 6 ?>)</button>
+              <button type="button" class="hosting-features-trigger" aria-haspopup="dialog" data-hosting-dialog="hosting-features-<?= (int) $i ?>">Show More Features (+<?= count($features) - 6 ?>) <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
               <dialog class="hosting-features-dialog" id="hosting-features-<?= (int) $i ?>" aria-labelledby="hosting-features-title-<?= (int) $i ?>">
                 <header>
                   <h3 id="hosting-features-title-<?= (int) $i ?>"><?= e($plan['name']) ?> — All Features</h3>
