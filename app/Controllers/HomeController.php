@@ -113,6 +113,22 @@ final class HomeController extends Controller
         ]);
     }
 
+    public function cloud(): void
+    {
+        $this->view('store/cloud', [
+            'title' => 'Cloud', 'nav' => 'cloud',
+            'robots' => 'noindex, follow',
+        ]);
+    }
+
+    public function dedicatedServer(): void
+    {
+        $this->view('store/dedicated-server', [
+            'title' => 'Dedicated Server', 'nav' => 'dedicated-server',
+            'robots' => 'noindex, follow',
+        ]);
+    }
+
     public function about(): void
     {
         $this->view('store/about', [
