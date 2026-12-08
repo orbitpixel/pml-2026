@@ -1,35 +1,35 @@
 <section class="marketing-hero">
   <div class="marketing-hero-box">
     <div class="marketing-hero-copy">
-      <p class="site-eyebrow"><span></span> WEB APPLICATIONS <i></i> AI <i></i> PRODUCT ENGINEERING</p>
-      <h1>Web application<br>development for<br><em>businesses in India.</em></h1>
-      <p class="marketing-hero-description">Paper Mug Lab is a web application development company building digital products, AI applications and custom software—from product design and engineering through launch and ongoing support.</p>
+      <p class="site-eyebrow"><span></span> SHARED HOSTING <i></i> CLOUD <i></i> SOFTWARE DEVELOPMENT</p>
+      <h1>Big ambitions.<br>Small hosting<br><em>bills.</em></h1>
+      <p class="marketing-hero-description">Launch your website with affordable shared hosting, scale with pay-as-you-go cloud servers, and build your next digital product with Paper Mug Lab.</p>
       <div class="store-hero-actions">
-        <a class="btn btn-primary" href="<?= e(url('/lets-discuss')) ?>">Let’s Talk</a>
-        <a class="store-text-link" href="#services">Explore services <span aria-hidden="true">&darr;</span></a>
+        <a class="btn btn-primary" href="<?= e(url('/web-hosting')) ?>">Explore Hosting</a>
+        <a class="store-text-link" href="#services">Explore solutions <span aria-hidden="true">&darr;</span></a>
       </div>
     </div>
     <aside class="marketing-hero-aside" aria-label="How we help">
       <span>PML / SYSTEM</span>
       <strong>01—03</strong>
-      <ul><li>Build something useful</li><li>Fix what needs attention</li><li>Get it into production</li></ul>
-      <span class="marketing-aside-foot">PRODUCT / ENGINEERING / SUPPORT</span>
+      <ul><li>Host your website</li><li>Scale with cloud servers</li><li>Build custom software</li></ul>
+      <span class="marketing-aside-foot">HOST / BUILD / SCALE</span>
     </aside>
   </div>
 </section>
 
 <section class="marketing-intro">
   <p class="site-eyebrow">01 / WHAT WE DO</p>
-  <div><h2>From idea to production.<br><em>And what comes after.</em></h2></div>
-  <p>We help teams create digital products, improve existing applications and keep essential systems moving forward—with design, engineering and support connected.</p>
+  <div><h2>Host. Build. Scale.<br><em>On your terms.</em></h2></div>
+  <p>From your first website to your next cloud application, choose affordable shared hosting, usage-based cloud infrastructure or professional software development.</p>
 </section>
 
 <section class="marketing-problem">
-  <div><p class="site-eyebrow">THE PROBLEM</p><h2>Your product may not need another vendor.</h2></div>
+  <div><p class="site-eyebrow">THE PROBLEM</p><h2>Choose hosting that fits your ambitions.</h2></div>
   <div class="marketing-problem-copy">
-    <h3>It may need a team that can understand the whole thing.</h3>
-    <p>When a product is stuck between design, code, deployment and support, the next step can be hard to see. Bring the problem to one technical team and make a plan that fits what you already have.</p>
-    <a class="marketing-inline-link" href="<?= e(url('/lets-discuss')) ?>">Tell us what you’re working on <span aria-hidden="true">&rarr;</span></a>
+    <h3>Start small. Scale when you need to.</h3>
+    <p>Choose a shared hosting plan for your website or discuss pay-as-you-go cloud servers for more demanding workloads. Our development services help when you need a custom solution.</p>
+    <a class="marketing-inline-link" href="<?= e(url('/lets-discuss')) ?>">Discuss cloud servers <span aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
 
@@ -42,10 +42,10 @@
   <div class="marketing-expertise-content">
     <div class="marketing-stack-list">
       <?php foreach ([
-          ['01', 'Frontend', 'Interfaces & systems'],
-          ['02', 'Applications', 'Web & mobile products'],
-          ['03', 'Backend', 'APIs & data'],
-          ['04', 'Infrastructure', 'Hosting & deployment'],
+          ['01', 'Shared Hosting', 'Affordable website hosting'],
+          ['02', 'Cloud Servers', 'Pay-as-you-go infrastructure'],
+          ['03', 'Development', 'Web applications & software'],
+          ['04', 'Support', 'Deployment & maintenance'],
       ] as [$number, $title, $detail]): ?>
         <article class="marketing-stack-item"><span><?= e($number) ?></span><div><strong><?= e($title) ?></strong><small><?= e($detail) ?></small></div></article>
       <?php endforeach; ?>
