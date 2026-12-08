@@ -18,12 +18,12 @@ final class HomeController extends Controller
     public function index(): void
     {
         $this->view('store/marketing-home', [
-            'title' => 'Web Application Development Company in India',
+            'title' => 'Affordable Web Hosting, Cloud Servers & Software Development',
             'nav' => 'home',
-            'metaDescription' => 'Paper Mug Lab is a web application development company in India building digital products, AI applications, and custom software for businesses.',
+            'metaDescription' => 'Paper Mug Lab offers affordable shared web hosting, pay-as-you-go cloud servers and custom software development for creators and businesses.',
             'serviceSchema' => [
-                'name' => 'Web application and software development',
-                'serviceType' => 'Web application development, AI engineering, and digital product engineering',
+                'name' => 'Hosting, cloud servers and software development',
+                'serviceType' => 'Shared web hosting, cloud servers and software development',
             ],
         ]);
     }
@@ -100,9 +100,9 @@ final class HomeController extends Controller
             ],
         ], $plans);
         $this->view('store/web-hosting', [
-            'title' => 'Affordable Web Hosting Plans in India',
+            'title' => 'Affordable Shared Web Hosting Plans',
             'nav' => 'web-hosting',
-            'metaDescription' => 'Compare Paper Mug Lab web hosting plans in India, including current prices, billing periods, and included features.',
+            'metaDescription' => 'Compare affordable Paper Mug Lab shared web hosting plans, current prices, billing periods and included features. Explore pay-as-you-go cloud options.',
             'plans' => $plans,
             'taxNote' => SettingsService::taxEnabled() ? (SettingsService::taxMode() === 'inclusive' ? 'Prices include GST.' : 'GST is calculated and shown at checkout.') : null,
             'serviceSchema' => [
