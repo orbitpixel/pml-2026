@@ -11,7 +11,7 @@
           <div class="marketing-subscription-card-top"><span><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?> / HOSTING PLAN</span><span aria-hidden="true"></span></div>
           <h3><?= e($plan['name']) ?></h3>
           <?php if ($plan['description']): ?><p class="marketing-subscription-description"><?= e($plan['description']) ?></p><?php endif; ?>
-          <p class="marketing-subscription-price"><?= e(money($plan['price'])) ?><span>/ <?= e(duration_label($plan['duration_value'], $plan['duration_unit'])) ?></span></p>
+          <p class="marketing-subscription-price"><span class="currency-amount" data-inr-price="<?= e((string) $plan['price']) ?>"><?= e(money($plan['price'])) ?></span><span>/ <?= e(duration_label($plan['duration_value'], $plan['duration_unit'])) ?></span></p>
           <?php if ($plan['feature_list']): ?>
             <ul>
               <?php foreach ($plan['feature_list'] as $feature): ?><li><span aria-hidden="true">+</span><?= e($feature) ?></li><?php endforeach; ?>
@@ -25,3 +25,5 @@
     <p class="marketing-plans-empty">Plans are being updated. <a href="<?= e(url('/lets-discuss')) ?>">Contact us</a> if you need help.</p>
   <?php endif; ?>
 </section>
+
+<?php require BASE_PATH . '/app/Views/store/currency-display.php'; ?>
