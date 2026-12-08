@@ -1,4 +1,7 @@
 <style>
+  #web-hosting-plans .marketing-subscription-price > .currency-amount { font-size: clamp(2.25rem, 4vw, 3rem); font-weight: 800; line-height: 1.1; color: inherit; letter-spacing: -0.035em; }
+  #web-hosting-plans .marketing-subscription-price > span:not(.currency-amount) { font-size: .875rem; font-weight: 400; }
+
   #web-hosting-plans .hosting-three-column-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
   #web-hosting-plans .hosting-extra-features { margin-bottom: 1rem; }
   #web-hosting-plans .hosting-extra-features summary { cursor: pointer; font-weight: 600; padding: .5rem 0; }
