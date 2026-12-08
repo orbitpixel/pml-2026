@@ -2318,19 +2318,10 @@
 /* Paper Mug Lab — creative editorial footer */
 .site-theme .site-footer.pml-creative-footer {
   background: #191b1f; color: #c9c6c0; border-top: 1px solid #37383b;
-  padding: clamp(40px, 6vw, 84px) 0 0; font: 400 .875rem/1.6 Inter, sans-serif;
+  padding: 0; font: 400 .875rem/1.6 Inter, sans-serif;
 }
 .pml-creative-footer > .container { display: block; }
-.pml-footer-cta { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding-bottom: clamp(32px, 5vw, 64px); border-bottom: 1px solid #414146; }
-.pml-footer-kicker,.pml-footer-nav h3,.pml-footer-social p { font: 500 .72rem/1.5 "IBM Plex Mono", monospace; letter-spacing: .08em; color: #ffc36b; }
-.pml-footer-kicker { display: flex; align-items: center; gap: 9px; margin: 0 0 18px; }
-.pml-footer-kicker span { width: 8px; height: 8px; border-radius: 50%; background: #f47c6b; flex: none; }
-.pml-footer-cta h2 { font: 800 clamp(2.5rem, 6vw, 5.6rem)/.99 Manrope, sans-serif; letter-spacing: -.065em; color: #fff7e8; margin: 0; }
-.pml-footer-cta h2 em { color: #ffc36b; font-style: normal; }
-.pml-footer-intro { max-width: 480px; margin: 20px 0 0; color: #c9c6c0; font-size: 1rem; }
-.site-theme .pml-creative-footer a.pml-footer-action { display: inline-flex; align-items: center; justify-content: space-between; gap: 32px; flex: none; padding: 16px 22px; border-radius: 6px; background: #ffc36b; color: #191b1f !important; font-weight: 700; text-decoration: none; transition: background .18s ease; }
-.site-theme .pml-creative-footer a.pml-footer-action:hover { background: #ffb07c; color: #191b1f !important; text-decoration: none; }
-.pml-footer-action span { font-size: 1.4rem; line-height: 1; }
+.pml-footer-nav h3,.pml-footer-social p { font: 500 .72rem/1.5 "IBM Plex Mono", monospace; letter-spacing: .08em; color: #ffc36b; }
 .pml-footer-grid { display: grid; grid-template-columns: minmax(0,1.55fr) repeat(4,minmax(0,1fr)); gap: clamp(20px, 3vw, 42px); padding: clamp(32px, 5vw, 60px) 0; }
 .pml-footer-brand-link { display: flex; align-items: center; gap: 12px; font: 800 1.15rem/1.25 Manrope,sans-serif; }
 .pml-footer-brand-link img { flex: none; object-fit: contain; }
@@ -2354,9 +2345,7 @@
   .pml-footer-brand { grid-column: 1/-1; }
 }
 @media (max-width: 575.98px) {
-  .pml-footer-cta { flex-direction: column; align-items: flex-start; gap: 24px; }
   .pml-footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 16px; }
   .pml-footer-legal { align-items: flex-start; flex-direction: column; }
   .pml-footer-wordmark { font-size: clamp(1.8rem, 9vw, 3.5rem); }
 }
-@media (prefers-reduced-motion: reduce) { .pml-footer-action { transition: none !important; } }
