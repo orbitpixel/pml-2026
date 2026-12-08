@@ -56,10 +56,18 @@
 .ds-page .ds-hero-actions .btn-primary{background:#fff;color:#14191f;border-color:#fff}
 .ds-page .ds-rack{height:auto;min-width:0}
 @media(max-width:767px){.ds-page .ds-hero{grid-template-columns:minmax(0,1fr);gap:1rem}.ds-page .ds-hero h1{max-width:none}}
-.ds-page .ds-price{font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-.035em}
+.ds-page .ds-price{font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.035em}
 .ds-page .ds-plan{grid-template-columns:1.15fr repeat(4,minmax(0,1fr)) minmax(155px,1.4fr)}
 @media(max-width:991px){.ds-page .ds-plan{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:575px){.ds-page .ds-plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ds-page .ds-plan{grid-template-columns:1.15fr repeat(4,minmax(0,1fr)) minmax(270px,2.2fr)}
+.ds-page .ds-price-action{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.ds-page .ds-price-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.ds-page .ds-price-copy .ds-price,.ds-page .ds-price-copy .ds-period,.ds-page .ds-price-action .btn{white-space:nowrap;overflow-wrap:normal}
+.ds-page .ds-price-copy .ds-period{margin:0;text-transform:none;letter-spacing:normal}
+.ds-page .ds-price-action .btn{flex-shrink:0}
+@media(max-width:1199px){.ds-page .ds-plan{grid-template-columns:repeat(3,minmax(0,1fr))}.ds-page .ds-price-action{grid-column:1/-1}}
+@media(max-width:575px){.ds-page .ds-plan{grid-template-columns:repeat(2,minmax(0,1fr))}.ds-page .ds-price-action{flex-wrap:wrap}}
 </style>
 <article class="web-hosting-page ds-page">
 <header class="ds-hero"><div class="ds-hero-copy">
@@ -83,7 +91,7 @@
 <div class="ds-plan" data-ds-category="<?= e($plan[0]) ?>" <?= $plan[0] !== 'AMD EPYC' ? 'hidden' : '' ?>>
 <strong><?= e($plan[1]) ?></strong>
 <?php foreach (['Cores','RAM','Storage','Transfer'] as $i => $label): ?><div><small><?= e($label) ?></small><?= e($plan[$i+2]) ?></div><?php endforeach; ?>
-<div><?php if (isset($dedicatedPrices[$key])): ?><strong class="ds-price" data-ds-inr="<?= e((string) $dedicatedPrices[$key]) ?>">₹<?= e(number_format($dedicatedPrices[$key], 2)) ?></strong><small>/ month</small><?php else: ?><small>Request a quote</small><?php endif; ?><button type="button" class="btn btn-primary" data-ds-plan="<?= e($key) ?>">Buy Now</button></div>
+<div class="ds-price-action"><div class="ds-price-copy"><?php if (isset($dedicatedPrices[$key])): ?><strong class="ds-price" data-ds-inr="<?= e((string) $dedicatedPrices[$key]) ?>">₹<?= e(number_format($dedicatedPrices[$key], 2)) ?></strong><small class="ds-period">/ month</small><?php else: ?><small>Request a quote</small><?php endif; ?></div><button type="button" class="btn btn-primary" data-ds-plan="<?= e($key) ?>">Buy Now</button></div>
 </div>
 <?php endforeach; ?>
 </div>
