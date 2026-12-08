@@ -6,7 +6,7 @@ $nav = $nav ?? '';
 $pageTitle = ($title ?? 'Home') . ' | ' . $biz;
 $pageDescription = $metaDescription ?? 'Affordable shared hosting, cloud servers, software development and support from Paper Mug Lab.';
 $pageUrl = canonical_url($canonicalUrl ?? \App\Core\Request::path());
-$socialImage = asset('pml-logo.svg');
+$socialImage = $insightImage ?? asset('pml-logo.svg');
 $brandLogo = asset('pml-logo.svg');
 $ogType = ($ogType ?? 'website') === 'article' ? 'article' : 'website';
 $path = \App\Core\Request::path();
@@ -76,7 +76,7 @@ if ($ogType === 'article') {
         '@type' => 'Article',
         'headline' => (string) ($title ?? 'Home'),
         'description' => $pageDescription,
-        'image' => $socialImage,
+        'image' => [$socialImage],
         'mainEntityOfPage' => ['@id' => $pageUrl . '#webpage'],
         'author' => ['@id' => $organizationId],
         'publisher' => ['@id' => $organizationId],
@@ -110,7 +110,7 @@ if ($ogType === 'article') {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($pageTitle) ?></title>
 <meta name="description" content="<?= e($pageDescription) ?>">
-<meta name="robots" content="<?= e($robots) ?>">
+<meta name="robots" content="<?= e($robots . (isset($insightImage) ? ", max-image-preview:large" : "")) ?>">
 <link rel="canonical" href="<?= e($pageUrl) ?>">
 <meta property="og:locale" content="en_IN">
 <meta property="og:type" content="<?= e($ogType) ?>">
@@ -119,16 +119,20 @@ if ($ogType === 'article') {
 <meta property="og:description" content="<?= e($pageDescription) ?>">
 <meta property="og:url" content="<?= e($pageUrl) ?>">
 <meta property="og:image" content="<?= e($socialImage) ?>">
+<?php if (isset($insightImage)): ?>
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="<?= e($biz) ?> — web hosting, cloud servers and software development">
+<?php endif; ?>
+<meta property="og:image:alt" content="<?= e(isset($insightImage) ? ($title . " — article cover") : ($biz . " — web hosting, cloud servers and software development")) ?>">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="<?= e($pageTitle) ?>">
 <meta name="twitter:description" content="<?= e($pageDescription) ?>">
 <meta name="twitter:image" content="<?= e($socialImage) ?>">
+<?php if (isset($insightImage)): ?><meta name="twitter:image:alt" content="<?= e($title . " — article cover") ?>"><?php endif; ?>
 <meta name="google-site-verification" content="J9DeDtKvGTC4EEzKLEuVTyAhQK6kxGDS2GVB-6dheMA" />
 <script type="application/ld+json"><?= json_encode($websiteSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
-<link rel="icon" type="image/svg+xml" href="<?= e($socialImage) ?>">
+<link rel="icon" type="image/svg+xml" href="<?= e($brandLogo) ?>">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -618,9 +618,40 @@ final class HomeController extends Controller
             'nav' => 'insights',
             'metaDescription' => $insight['summary'],
             'ogType' => 'article',
+            'insightImage' => canonical_url('/insight-image/' . rawurlencode($insight['slug'])),
             'canonicalUrl' => '/insights/' . rawurlencode($insight['slug']),
             'insight' => $insight,
         ]);
+    }
+
+    public function insightImage(string $slug): void
+    {
+        $article = InsightsRepository::findBySlug($slug);
+        if ($article === null) { abort(404); return; }
+        // Generate a deterministic, article-specific PNG without GD or external services.
+        $seed = hash('sha256', $slug);
+        $w = 1200; $h = 630;
+        $r = 20 + hexdec(substr($seed, 0, 2)) % 55;
+        $g = 35 + hexdec(substr($seed, 2, 2)) % 75;
+        $b = 65 + hexdec(substr($seed, 4, 2)) % 90;
+        $raw = '';
+        for ($y = 0; $y < $h; $y++) {
+            $row = '';
+            for ($x = 0; $x < $w; $x++) {
+                $grid = ($x % 80 < 2 || $y % 80 < 2) ? 12 : 0;
+                $dx = $x - (820 + hexdec(substr($seed, 6, 2)));
+                $dy = $y - 315;
+                $ring = abs(sqrt($dx*$dx + $dy*$dy) - 200) < 5 ? 85 : 0;
+                $glow = max(0, 45 - (int)(sqrt($dx*$dx + $dy*$dy) / 9));
+                $row .= chr(min(255,$r+$grid+$ring+$glow)) . chr(min(255,$g+$grid+$ring+$glow)) . chr(min(255,$b+$grid+$ring+$glow));
+            }
+            $raw .= "\\0" . $row;
+        }
+        $chunk = static fn(string $type, string $data): string => pack('N', strlen($data)) . $type . $data . pack('N', crc32($type . $data));
+        $png = "\\x89PNG\\r\\n\\x1a\\n" . $chunk('IHDR', pack('NNCCCCC', $w, $h, 8, 2, 0, 0, 0)) . $chunk('IDAT', gzcompress($raw, 6)) . $chunk('IEND', '');
+        header('Content-Type: image/png');
+        header('Cache-Control: public, max-age=86400');
+        echo $png;
     }
 
     public function discuss(): void
