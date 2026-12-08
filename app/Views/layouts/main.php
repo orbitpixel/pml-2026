@@ -145,7 +145,7 @@ if ($ogType === 'article') {
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <?php if ($isCustomerDashboard): ?><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet"><?php endif; ?>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="<?= e(asset('app.css')) ?>?v=20261205-header-hover" rel="stylesheet">
+<link href="<?= e(asset('app.css')) ?>?v=20261209-creative-footer" rel="stylesheet">
 </head><body class="site-theme d-flex flex-column min-vh-100 <?= $path === '/' ? 'site-home' : '' ?> <?= $isCustomerDashboard ? 'customer-dashboard-theme' : '' ?>">
 <nav class="navbar navbar-expand-xxl site-navbar">
   <div class="container site-navbar-inner">
@@ -223,20 +223,54 @@ if ($ogType === 'article') {
   <?php require BASE_PATH . '/app/Views/partials/flash.php'; ?>
   <?= $content ?>
 </main>
-<footer class="site-footer mt-auto"><div class="container d-flex flex-wrap justify-content-between gap-3">
-  <span>&copy; <?= date('Y') ?> <?= e($biz) ?> <small>BUILD / FIX / GO LIVE</small></span>
-  <nav class="site-footer-links" aria-label="Site, customer, and legal information">
-    <a href="<?= e(url('/about')) ?>">About</a>
-    <a href="<?= e(url('/insights')) ?>">Insights</a>
-    <a href="<?= e(url('/support')) ?>">Customer support</a>
-    <a href="<?= e(url('/report-issue')) ?>">Report an issue</a>
-    <a href="<?= e(url('/terms-and-conditions')) ?>">Terms &amp; Conditions</a>
-    <a href="<?= e(url('/refund-policy')) ?>">Refund Policy</a>
-    <a href="<?= e(url('/privacy-policy')) ?>">Privacy Policy</a>
-    <a href="<?= e(url('/cookie-policy')) ?>">Cookie Policy</a>
-    <button class="cookie-settings-trigger" type="button" data-cookie-settings>Cookie settings</button>
-  </nav>
-</div></footer>
+<footer class="site-footer pml-creative-footer mt-auto">
+  <div class="container">
+    <section class="pml-footer-cta" aria-labelledby="pml-footer-heading">
+      <div>
+        <p class="pml-footer-kicker"><span aria-hidden="true"></span> LET'S BUILD SOMETHING TOGETHER</p>
+        <h2 id="pml-footer-heading">Your next big idea<br>starts <em>here.</em></h2>
+        <p class="pml-footer-intro">From reliable hosting to scalable digital products, we help your business move forward.</p>
+      </div>
+      <a class="pml-footer-action" href="<?= e(url('/lets-discuss')) ?>">Let's discuss <span aria-hidden="true">↗</span></a>
+    </section>
+    <div class="pml-footer-grid">
+      <div class="pml-footer-brand">
+        <a class="pml-footer-brand-link" href="<?= e(url('/')) ?>"><img src="<?= e(asset('pml-logo.svg')) ?>" width="44" height="44" alt=""><span><?= e($biz) ?><small>HOST. BUILD. SCALE.</small></span></a>
+        <p>Digital infrastructure, thoughtful design and powerful software for ambitious businesses.</p>
+      </div>
+      <?php foreach ([
+        '01 / HOSTING' => ['/web-hosting' => 'Web Hosting', '/cloud' => 'Cloud Hosting', '/dedicated-server' => 'Dedicated Servers'],
+        '02 / DEVELOPMENT' => ['/ai-development' => 'AI Development', '/website-deployment' => 'Website Deployment', '/design' => 'Design & UI/UX', '/website-maintenance-support' => 'Maintenance & Support'],
+        '03 / COMPANY' => ['/about' => 'About', '/clients' => 'Our Clients', '/work' => 'Products', '/insights' => 'Insights', '/partner' => 'Become a Partner'],
+        '04 / SUPPORT' => ['/support' => 'Customer support', '/report-issue' => 'Report an issue', '/lets-discuss' => 'Contact Us', ($u ? '/account' : '/login') => ($u ? 'My Account' : 'Client Login')],
+      ] as $group => $links): ?>
+        <nav class="pml-footer-nav" aria-label="<?= e(substr($group, 5)) ?>">
+          <h3><?= e($group) ?></h3>
+          <ul>
+            <?php foreach ($links as $href => $label): ?>
+              <li><a href="<?= e(url($href)) ?>"><?= e($label) ?></a></li>
+            <?php endforeach; ?>
+          </ul>
+        </nav>
+      <?php endforeach; ?>
+    </div>
+    <div class="pml-footer-social">
+      <p>BUILT IN INDIA. MADE FOR THE WORLD.</p>
+      <a href="https://www.instagram.com/papermug.lab/" aria-label="Paper Mug Lab on Instagram">Instagram <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="pml-footer-legal">
+      <span>&copy; <?= date('Y') ?> <?= e($biz) ?>.</span>
+      <nav class="site-footer-links" aria-label="Legal information">
+        <a href="<?= e(url('/terms-and-conditions')) ?>">Terms &amp; Conditions</a>
+        <a href="<?= e(url('/refund-policy')) ?>">Refund Policy</a>
+        <a href="<?= e(url('/privacy-policy')) ?>">Privacy Policy</a>
+        <a href="<?= e(url('/cookie-policy')) ?>">Cookie Policy</a>
+        <button class="cookie-settings-trigger" type="button" data-cookie-settings>Cookie settings</button>
+      </nav>
+    </div>
+    <div class="pml-footer-wordmark" aria-hidden="true">PAPER MUG LAB</div>
+  </div>
+</footer>
 <?php require BASE_PATH . '/app/Views/partials/cookie-consent.php'; ?>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
