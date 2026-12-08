@@ -1,8 +1,8 @@
 <article class="web-hosting-page">
   <header class="web-hosting-hero">
-    <p class="site-eyebrow"><span></span> PAPER MUG LAB / WEB HOSTING INDIA</p>
-    <h1>Affordable web hosting plans in India.</h1>
-    <p>Compare our current website hosting plans, billing periods, and included features. Choose a plan to see the order details and applicable taxes before checkout.</p>
+    <p class="site-eyebrow"><span></span> PAPER MUG LAB / THE GROWTH SERIES</p>
+    <h1>Affordable shared web hosting.</h1>
+    <p>Start small and grow with Paper Mug Lab. Compare our current shared hosting plans, billing periods, and included features. Choose a plan to see the order details and applicable taxes before checkout.</p>
     <a class="btn btn-primary" href="#web-hosting-plans">Compare hosting plans</a>
   </header>
 
@@ -11,8 +11,8 @@
   <section class="web-hosting-help" aria-labelledby="web-hosting-help-title">
     <div class="web-hosting-help-copy">
       <p class="site-eyebrow">NEED A DIFFERENT SETUP?</p>
-      <h2 id="web-hosting-help-title">Need help choosing hosting?</h2>
-      <p>For deployment, server configuration, or hosting questions, tell us about your website and we’ll point you to the right next step.</p>
+      <h2 id="web-hosting-help-title">Need pay-as-you-go cloud servers?</h2>
+      <p>For applications that need cloud infrastructure, tell us about your workload. We can discuss pay-as-you-go cloud servers, resource requirements and pricing.</p>
     </div>
     <div class="web-hosting-help-card">
       <p class="web-hosting-help-card-title">A few details help us guide you:</p>
