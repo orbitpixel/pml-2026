@@ -68,7 +68,8 @@
 .ds-page .ds-price-action .btn{flex-shrink:0}
 @media(max-width:1199px){.ds-page .ds-plan{grid-template-columns:repeat(3,minmax(0,1fr))}.ds-page .ds-price-action{grid-column:1/-1}}
 @media(max-width:575px){.ds-page .ds-plan{grid-template-columns:repeat(2,minmax(0,1fr))}.ds-page .ds-price-action{flex-wrap:wrap}}
-.site-main:has(> .ds-page){padding-top:0}
+.site-main:has(> .ds-page){padding-top:30px}
+@media(max-width:767.98px){.site-main:has(> .ds-page){padding-top:16px}}
 .web-hosting-page.ds-page{padding-top:0}
 .ds-page .ds-hero{margin-top:0}
 .ds-page .ds-plan-list{--ds-columns:1.15fr repeat(4,minmax(0,1fr)) minmax(270px,2.2fr);--ds-sticky-top:80px}
