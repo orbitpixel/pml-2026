@@ -142,7 +142,6 @@ if ($ogType === 'article') {
           <li><a class="dropdown-item <?= $nav === 'website-deployment' ? 'active' : '' ?>" href="<?= e(url('/website-deployment')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18h18M5 15l7-7 7 7"/><path d="M12 8V3m0 0L9 6m3-3 3 3"/></svg></span><span>Website Deployment</span></a></li>
           <li><a class="dropdown-item <?= $nav === 'design' ? 'active' : '' ?>" href="<?= e(url('/design')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-1.1-.9-2-2-2h-2.2c-1.1 0-2-.9-2-2V6c0-1.7-1.3-3-3-3Z"/><circle cx="7.5" cy="11.5" r=".8"/><circle cx="10" cy="7.5" r=".8"/><circle cx="15" cy="8.5" r=".8"/></svg></span><span>Design</span></a></li>
           <li><a class="dropdown-item <?= $nav === 'website-maintenance-support' ? 'active' : '' ?>" href="<?= e(url('/website-maintenance-support')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Support</span></a></li>
-          <li><a class="dropdown-item <?= $nav === 'web-hosting' ? 'active' : '' ?>" href="<?= e(url('/web-hosting')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r=".8"/><circle cx="7" cy="17" r=".8"/></svg></span><span>Web Hosting</span></a></li>
         </ul>
       </li>
       <li class="nav-item dropdown">
@@ -158,7 +157,14 @@ if ($ogType === 'article') {
       </li>
       <li class="nav-item"><a class="nav-link <?= $nav === 'clients' ? 'active' : '' ?>" href="<?= e(url('/clients')) ?>">Clients</a></li>
       <li class="nav-item"><a class="nav-link <?= $nav === 'work' ? 'active' : '' ?>" href="<?= e(url('/work')) ?>">Products</a></li>
-      <li class="nav-item"><a class="nav-link <?= $nav === 'web-hosting' ? 'active' : '' ?>" href="<?= e(url('/web-hosting')) ?>">Shared Hosting</a></li>
+      <li class="nav-item dropdown">
+        <button class="nav-link dropdown-toggle <?= in_array($nav, ['web-hosting', 'cloud', 'dedicated-server'], true) ? 'active' : '' ?>" type="button" data-bs-toggle="dropdown" aria-expanded="false">Hosting</button>
+        <ul class="dropdown-menu site-header-dropdown">
+          <li><a class="dropdown-item <?= $nav === 'web-hosting' ? 'active' : '' ?>" href="<?= e(url('/web-hosting')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.1M7 17h.1"/></svg></span><span>Hosting</span></a></li>
+          <li><a class="dropdown-item <?= $nav === 'cloud' ? 'active' : '' ?>" href="<?= e(url('/cloud')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18h11a4 4 0 0 0 0-8 6 6 0 0 0-11-2 5 5 0 0 0 0 10Z"/></svg></span><span>Cloud</span></a></li>
+          <li><a class="dropdown-item <?= $nav === 'dedicated-server' ? 'active' : '' ?>" href="<?= e(url('/dedicated-server')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 9h14M5 16h14M9 5h.1M9 12h.1M9 19h.1"/></svg></span><span>Dedicated Server</span></a></li>
+        </ul>
+      </li>
       <li class="nav-item dropdown">
         <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">About us</button>
         <ul class="dropdown-menu site-header-dropdown">
