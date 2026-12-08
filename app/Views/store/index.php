@@ -18,7 +18,7 @@
           <div class="store-plan-topline"><span>PLAN / <?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span><span class="store-plan-dot" aria-hidden="true"></span></div>
           <h3><?= e($p['name']) ?></h3>
           <?php if ($p['description']): ?><p class="store-plan-description"><?= e($p['description']) ?></p><?php endif; ?>
-          <div class="store-plan-price"><?= e(money($p['price'])) ?><span>/ <?= e(duration_label($p['duration_value'], $p['duration_unit'])) ?></span></div>
+          <div class="store-plan-price"><span class="currency-amount" data-inr-price="<?= e((string) $p['price']) ?>"><?= e(money($p['price'])) ?></span><span>/ <?= e(duration_label($p['duration_value'], $p['duration_unit'])) ?></span></div>
           <div class="store-plan-rule"></div>
           <?php if ($p['feature_list']): ?>
             <ul class="store-plan-features">
@@ -31,3 +31,5 @@
     </div>
   </section>
 <?php endif; ?>
+
+<?php require BASE_PATH . '/app/Views/store/currency-display.php'; ?>
