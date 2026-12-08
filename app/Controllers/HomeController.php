@@ -227,8 +227,22 @@ final class HomeController extends Controller
         $_SESSION['dedicated_last_enquiry'] = time();
         $body = implode("\n", array_map(static fn($h, $v) => $h . ': ' . $v, $headers, $row));
         try {
-            $sent = mail('info@papermuglab.com', 'Dedicated server enquiry ' . $id, $body, "From: info@papermuglab.com\r\nContent-Type: text/plain; charset=UTF-8");
-        } catch (\Throwable $e) { $sent = false; }
+            $sent = EmailService::send(
+                null,
+                'info@papermuglab.com',
+                'dedicated_server_enquiry',
+                'Dedicated server enquiry ' . $id,
+                EmailService::compose('New dedicated server enquiry', '<pre style="white-space:pre-wrap">' . e($body) . '</pre>'),
+                'dedicated-server-' . $id,
+                [],
+                'php_mail',
+                $email,
+                $body
+            );
+        } catch (\Throwable $e) {
+            $sent = false;
+            Logger::error('Dedicated enquiry email exception', ['id' => $id, 'error' => $e->getMessage()]);
+        }
         if (!$sent) { Logger::error('Dedicated enquiry saved; mail failed', ['id' => $id]); }
         flash($sent ? 'success' : 'warning', $sent ? 'Your enquiry has been saved and submitted. Reference: ' . $id : 'Your enquiry was saved, but email notification could not be confirmed. Reference: ' . $id);
         redirect('/dedicated-server');
