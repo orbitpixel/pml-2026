@@ -51,13 +51,20 @@
   </section>
 
   <style>
-    .web-hosting-benefits-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--bs-border-color, #ddd); border: 1px solid var(--bs-border-color, #ddd); }
-    .web-hosting-benefit { background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #212529); padding: 2rem 1rem; text-align: center; min-width: 0; }
-    .web-hosting-benefit svg { width: 56px; height: 56px; margin: 0 auto 1.5rem; color: inherit; }
-    .web-hosting-benefit h3 { font-size: 1rem; font-weight: 700; margin: 0 0 .5rem; }
+    .web-hosting-benefits-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; counter-reset: hosting-benefit; }
+    .web-hosting-benefit { position: relative; isolation: isolate; overflow: hidden; counter-increment: hosting-benefit; background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #212529); border: 1px solid var(--bs-border-color, #ddd); border-radius: 16px; padding: 1.5rem 1.15rem; text-align: left; min-width: 0; transition: transform .2s ease, box-shadow .2s ease; }
+    .web-hosting-benefit::before { content: counter(hosting-benefit, decimal-leading-zero); position: absolute; top: 1rem; right: 1rem; font-size: .7rem; font-weight: 700; letter-spacing: .12em; opacity: .55; }
+    .web-hosting-benefit::after { content: ""; position: absolute; width: 110px; height: 110px; border: 1px solid currentColor; border-radius: 50%; right: -65px; bottom: -65px; opacity: .12; z-index: -1; }
+    .web-hosting-benefit svg { display: block; box-sizing: content-box; width: 30px; height: 30px; padding: 12px; border-radius: 14px; margin: 0 0 1.5rem; background: rgba(13,148,136,.12); color: #0d9488; }
+    .web-hosting-benefit:nth-child(3n+2) svg { background: rgba(99,102,241,.12); color: #6366f1; }
+    .web-hosting-benefit:nth-child(3n) svg { background: rgba(217,119,6,.12); color: #b45309; }
+    .web-hosting-benefit h3 { font-size: 1rem; font-weight: 700; line-height: 1.35; margin: 0 0 .5rem; }
     .web-hosting-benefit p { font-size: .875rem; line-height: 1.6; margin: 0; }
+    @media (hover: hover) { .web-hosting-benefit:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.09); } }
+    @media (max-width: 1199.98px) { .web-hosting-benefits-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 991.98px) { .web-hosting-benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 575.98px) { .web-hosting-benefits-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { .web-hosting-benefit { transition: none; } .web-hosting-benefit:hover { transform: none; } }
   </style>
   <section class="marketing-plans" aria-labelledby="hosting-benefits-title">
     <div class="marketing-section-heading">
