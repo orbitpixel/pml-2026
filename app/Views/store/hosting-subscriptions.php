@@ -1,5 +1,10 @@
 <style>
-  #web-hosting-plans .hosting-recommended { border: 1px solid var(--hosting-accent); }
+  #web-hosting-plans .hosting-recommended {
+    border: 2px solid transparent;
+    background: linear-gradient(var(--bs-body-bg, #fff), var(--bs-body-bg, #fff)) padding-box,
+      conic-gradient(from 35deg, #4285f4, #34a853, #fbbc05, #ea4335, #4285f4) border-box;
+    box-shadow: 5px -5px 18px rgba(66,133,244,.18), 5px 5px 18px rgba(52,168,83,.18), -5px 5px 18px rgba(251,188,5,.18), -5px -5px 18px rgba(234,67,53,.18);
+  }
   #web-hosting-plans .hosting-recommended--spark { --hosting-accent: #0d9488; }
   #web-hosting-plans .hosting-recommended--ignite { --hosting-accent: #6366f1; }
   #web-hosting-plans .hosting-recommendation-label { display: inline-flex; align-self: flex-start; align-items: center; gap: .35rem; padding: .35rem .75rem; margin-bottom: .75rem; border-radius: 999px; background: var(--hosting-accent); color: #fff; font-size: .7rem; font-weight: 800; letter-spacing: .06em; line-height: 1.4; }
