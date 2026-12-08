@@ -1,3 +1,15 @@
+<?php
+$listingImage = static function (array $article): string {
+    $slug = $article['slug'];
+    return url((is_file(BASE_PATH . '/content/insight-images/' . $slug . '.svg') ? '/insight-cover/' : '/insight-image/') . rawurlencode($slug));
+};
+?>
+<style>
+.insights-page .insights-featured-visual{padding:0;overflow:hidden;min-width:0}
+.insights-page .insights-featured-visual img{display:block;width:100%;height:100%;min-height:180px;object-fit:cover}
+.insights-page .insights-article-thumbnail{display:block;width:100%;aspect-ratio:1200/630;overflow:hidden;border-radius:10px;margin-bottom:1rem}
+.insights-page .insights-article-thumbnail img{display:block;width:100%;height:100%;object-fit:cover}
+</style>
 <div class="insights-page">
   <section class="insights-hero">
     <div>
@@ -20,9 +32,8 @@
   </section>
 
   <section class="insights-featured">
-    <div class="insights-featured-visual" aria-hidden="true">
-      <div class="insights-featured-orbit"><span>AI</span><i></i><i></i><i></i></div>
-      <span class="insights-featured-visual-label">AI / APPLICATION ENGINEERING</span>
+    <div class="insights-featured-visual">
+      <img src="<?= e($listingImage($featured)) ?>" alt="<?= e($featured['title']) ?> — article cover" width="1200" height="630" decoding="async">
     </div>
     <div class="insights-featured-copy">
       <p class="site-eyebrow"><span></span> FEATURED</p>
@@ -49,6 +60,9 @@
         <div class="insights-article-grid">
           <?php foreach ($group['articles'] as $index => $article): ?>
             <article class="insights-article-card">
+              <a class="insights-article-thumbnail" href="<?= e(url('/insights/' . $article['slug'])) ?>" aria-label="<?= e($article['title']) ?>">
+                <img src="<?= e($listingImage($article)) ?>" alt="<?= e($article['title']) ?> — article cover" width="1200" height="630" loading="lazy" decoding="async">
+              </a>
               <div class="insights-article-meta"><span><?= e($article['label']) ?></span><span><?= str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) ?></span></div>
               <h4><a href="<?= e(url('/insights/' . $article['slug'])) ?>"><?= e($article['title']) ?></a></h4>
               <p><?= e($article['summary']) ?></p>

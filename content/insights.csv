@@ -45,3 +45,36 @@ Do: review administrator access regularly and test recovery. Do not: rely solely
 For further guidance, consult the OWASP Top Ten and CISA Secure Our World resources. If you outsource hosting, confirm exactly which security controls, backups and recovery responsibilities are included in your plan.
 
 Start with the accounts and systems that have the greatest access to customer data. Paper Mug Lab can help you evaluate hosting and application development requirements through its Web Hosting and Let's Discuss pages."
+"javascript-async-await-dos-and-donts","development","SOFTWARE DEVELOPMENT","Software Development","JavaScript","JavaScript Async/Await: 7 Do's and Don'ts for Developers","Learn seven JavaScript async/await best practices for error handling, parallel requests, timeouts and reliable application development.","0","JavaScript async/await makes asynchronous code easier to read, but it does not automatically make applications faster or more reliable. These seven practices help developers avoid common mistakes when working with promises, network requests and UI state.
+
+1. Do handle rejected promises. An awaited promise can reject. Use try/catch where you can recover or show an appropriate error. Do not silently swallow exceptions.
+
+Example: try { const data = await loadData(); render(data); } catch (error) { showError(); } Avoid logging sensitive response data. Let unexpected errors propagate to an appropriate error boundary or reporting layer.
+
+2. Do check HTTP response status. Fetch resolves for HTTP error responses such as 404 and 500. Do not assume a resolved fetch promise means the request succeeded.
+
+Example: const response = await fetch('/api/products'); if (!response.ok) throw new Error('Request failed: ' + response.status); const products = await response.json(); Handle invalid JSON separately when your application needs a specific recovery path.
+
+3. Do run independent operations concurrently. Do not await unrelated requests sequentially when they can safely run together.
+
+Example: const [profile, settings] = await Promise.all([loadProfile(), loadSettings()]); Promise.all rejects when an input rejects, but does not cancel other operations. Use Promise.allSettled when partial success is acceptable. Keep dependent operations sequential.
+
+4. Do await asynchronous array operations correctly. Do not use await items.forEach(async item => save(item)); forEach does not wait for callback promises.
+
+Example: for (const item of items) { await save(item); } This processes items sequentially. For a small bounded collection of independent operations, await Promise.all(items.map(item => save(item))); is another option. Limit concurrency for large collections to avoid overwhelming an API.
+
+5. Do cancel obsolete network requests. Do not allow stale responses to overwrite newer UI state. Use AbortController for fetch requests and cancel when a component is removed or a newer search supersedes an earlier request.
+
+Example: const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 5000); try { const response = await fetch('/api/products', { signal: controller.signal }); if (!response.ok) throw new Error('Request failed'); const data = await response.json(); render(data); } finally { clearTimeout(timer); } Handle cancellation at the calling boundary. A timeout does not guarantee that server-side work has stopped.
+
+6. Do restore loading state in finally. Do not leave the interface disabled after a failed request.
+
+Example: setLoading(true); try { await submitForm(); } finally { setLoading(false); } Handle errors at the appropriate boundary and prevent duplicate submissions. For overlapping requests, track the active request or pending count rather than using one shared boolean.
+
+7. Do distinguish asynchronous I/O from CPU-intensive work. Do not assume adding async to a function moves computation off the main thread. Expensive synchronous calculations can still block rendering. Consider a Web Worker for suitable browser computations and measure the actual workload before optimizing.
+
+Testing checklist: cover successful responses, rejected promises, HTTP errors, cancellation, overlapping requests and partial failures. Mock network dependencies and verify that loading state is restored. Use the browser Network and Performance panels to investigate request waterfalls and main-thread work.
+
+Further reading: MDN JavaScript async function reference, Promise.all reference, Fetch API and AbortController documentation. These APIs are available in modern browsers; verify compatibility with your supported runtime.
+
+For production applications, reliable asynchronous code and appropriate hosting infrastructure work together. Paper Mug Lab can help evaluate application development and cloud hosting requirements."
