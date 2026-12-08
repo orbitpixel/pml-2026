@@ -1,8 +1,23 @@
 <style>
+  @property --pml-hosting-border-angle {
+    syntax: "<angle>";
+    initial-value: 35deg;
+    inherits: false;
+  }
+  @keyframes pml-hosting-border-spin {
+    from { --pml-hosting-border-angle: 35deg; }
+    to { --pml-hosting-border-angle: 395deg; }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    #web-hosting-plans .hosting-recommended:hover {
+      animation: pml-hosting-border-spin 2s linear infinite;
+    }
+  }
+
   #web-hosting-plans .hosting-recommended {
     border: 2px solid transparent;
     background: linear-gradient(var(--bs-body-bg, #fff), var(--bs-body-bg, #fff)) padding-box,
-      conic-gradient(from 35deg, #4285f4, #34a853, #fbbc05, #ea4335, #4285f4) border-box;
+      conic-gradient(from var(--pml-hosting-border-angle, 35deg), #4285f4, #34a853, #fbbc05, #ea4335, #4285f4) border-box;
     box-shadow: 5px -5px 18px rgba(66,133,244,.18), 5px 5px 18px rgba(52,168,83,.18), -5px 5px 18px rgba(251,188,5,.18), -5px -5px 18px rgba(234,67,53,.18);
   }
   #web-hosting-plans .hosting-recommended { transition: transform .3s ease, box-shadow .3s ease; }
