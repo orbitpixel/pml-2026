@@ -4,7 +4,7 @@ $u = Auth::user();
 $biz = setting('business_name', 'Paper Mug Lab');
 $nav = $nav ?? '';
 $pageTitle = ($title ?? 'Home') . ' | ' . $biz;
-$pageDescription = $metaDescription ?? 'Digital product engineering, design, hosting, and support from Paper Mug Lab.';
+$pageDescription = $metaDescription ?? 'Affordable shared hosting, cloud servers, software development and support from Paper Mug Lab.';
 $pageUrl = canonical_url($canonicalUrl ?? \App\Core\Request::path());
 $socialImage = asset('pml-logo.svg');
 $brandLogo = asset('pml-logo.svg');
@@ -129,14 +129,14 @@ if ($ogType === 'article') {
 </head><body class="site-theme d-flex flex-column min-vh-100 <?= $path === '/' ? 'site-home' : '' ?> <?= $isCustomerDashboard ? 'customer-dashboard-theme' : '' ?>">
 <nav class="navbar navbar-expand-xxl site-navbar">
   <div class="container site-navbar-inner">
-    <a class="navbar-brand site-brand" href="<?= e(url('/')) ?>"><img class="site-brand-logo" src="<?= e(asset('pml-logo.svg')) ?>" alt=""><span class="site-brand-copy"><?= e($biz) ?><small>DIGITAL PRODUCT ENGINEERING</small></span></a>
+    <a class="navbar-brand site-brand" href="<?= e(url('/')) ?>"><img class="site-brand-logo" src="<?= e(asset('pml-logo.svg')) ?>" alt=""><span class="site-brand-copy"><?= e($biz) ?><small>HOST. BUILD. SCALE.</small></span></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-primary-nav" aria-controls="site-primary-nav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="site-primary-nav">
     <ul class="navbar-nav ms-auto site-primary-nav site-header-menu">
       <li class="nav-item dropdown">
-        <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">What we do</button>
+        <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Development</button>
         <ul class="dropdown-menu site-header-dropdown">
           <li><a class="dropdown-item <?= $nav === 'ai-development' ? 'active' : '' ?>" href="<?= e(url('/ai-development')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/><circle cx="12" cy="12" r="4"/></svg></span><span>AI Development</span></a></li>
           <li><a class="dropdown-item <?= $nav === 'website-deployment' ? 'active' : '' ?>" href="<?= e(url('/website-deployment')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18h18M5 15l7-7 7 7"/><path d="M12 8V3m0 0L9 6m3-3 3 3"/></svg></span><span>Website Deployment</span></a></li>
@@ -158,7 +158,7 @@ if ($ogType === 'article') {
       </li>
       <li class="nav-item"><a class="nav-link <?= $nav === 'clients' ? 'active' : '' ?>" href="<?= e(url('/clients')) ?>">Clients</a></li>
       <li class="nav-item"><a class="nav-link <?= $nav === 'work' ? 'active' : '' ?>" href="<?= e(url('/work')) ?>">Products</a></li>
-      <li class="nav-item"><a class="nav-link <?= $nav === 'web-hosting' ? 'active' : '' ?>" href="<?= e(url('/web-hosting')) ?>">Packages</a></li>
+      <li class="nav-item"><a class="nav-link <?= $nav === 'web-hosting' ? 'active' : '' ?>" href="<?= e(url('/web-hosting')) ?>">Shared Hosting</a></li>
       <li class="nav-item dropdown">
         <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">About us</button>
         <ul class="dropdown-menu site-header-dropdown">
