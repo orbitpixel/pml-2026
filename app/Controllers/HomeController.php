@@ -227,9 +227,9 @@ final class HomeController extends Controller
         $_SESSION['dedicated_last_enquiry'] = time();
         $body = implode("\n", array_map(static fn($h, $v) => $h . ': ' . $v, $headers, $row));
         try {
-            $sent = EmailService::send(
+            $sent = EmailService::sendToMany(
                 null,
-                'info@papermuglab.com',
+                ['orbit.pixel.official@gmail.com', 'info@papermuglab.com'],
                 'dedicated_server_enquiry',
                 'Dedicated server enquiry ' . $id,
                 EmailService::compose('New dedicated server enquiry', '<pre style="white-space:pre-wrap">' . e($body) . '</pre>'),
