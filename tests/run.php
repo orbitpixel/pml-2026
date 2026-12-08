@@ -390,10 +390,15 @@ check('issue report route, footer link, sitemap entry, mail recipient, and tempo
         && str_contains(file_get_contents(BASE_PATH . '/app/Controllers/HomeController.php'), 'move_uploaded_file')
         && str_contains(file_get_contents(BASE_PATH . '/app/Controllers/HomeController.php'), 'removeIssueReportAttachments($attachments)'), true);
 check('privacy policy discloses report contact details and temporary image handling', str_contains(file_get_contents(BASE_PATH . '/app/Controllers/HomeController.php'), 'issue-report details you submit') && str_contains(file_get_contents(BASE_PATH . '/app/Controllers/HomeController.php'), 'removed from temporary storage after the send attempt'), true);
-check('public footer links About, Insights, report issues, and legal policy pages without hosting plans',
+check('creative footer preserves company, support and legal links and adds hosting navigation',
     str_contains($footerHtml, 'href="https://localhost/pml-website/about">About</a>')
         && str_contains($footerHtml, 'href="https://localhost/pml-website/insights">Insights</a>')
-        && !str_contains($footerHtml, '>Web hosting plans</a>')
+        && str_contains($footerHtml, '>Web Hosting</a>')
+        && str_contains($footerHtml, 'pml-footer-cta')
+        && str_contains($footerHtml, 'pml-footer-wordmark')
+        && str_contains($footerHtml, 'data-cookie-settings')
+        && str_contains($footerHtml, 'href="https://localhost/pml-website/lets-discuss"')
+        && str_contains($footerHtml, '/cookie-policy')
         && str_contains($footerHtml, '/report-issue')
         && str_contains($footerHtml, '/terms-and-conditions')
         && str_contains($footerHtml, '/refund-policy')
