@@ -34,6 +34,7 @@ $r->get('/works', [HomeController::class, 'legacyWorks']);
 $r->get('/work', [HomeController::class, 'work']);
 $r->get('/insights', [HomeController::class, 'insights']);
 $r->get('/insights/{slug}', [HomeController::class, 'insight']);
+$r->get('/insight-image/{slug}', [HomeController::class, 'insightImage']);
 $r->get('/ai-stop', [HomeController::class, 'legacyAiStop']);
 $r->get('/go-live', [HomeController::class, 'legacyGoLive']);
 $r->get('/fix-support', [HomeController::class, 'legacyFixSupport']);
