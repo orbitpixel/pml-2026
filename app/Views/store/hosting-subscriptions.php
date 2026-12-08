@@ -1,4 +1,9 @@
 <style>
+  #web-hosting-plans .hosting-recommended { border: 1px solid var(--hosting-accent); }
+  #web-hosting-plans .hosting-recommended--spark { --hosting-accent: #0d9488; }
+  #web-hosting-plans .hosting-recommended--ignite { --hosting-accent: #6366f1; }
+  #web-hosting-plans .hosting-recommendation-label { display: inline-flex; align-self: flex-start; align-items: center; gap: .35rem; padding: .35rem .75rem; margin-bottom: .75rem; border-radius: 999px; background: var(--hosting-accent); color: #fff; font-size: .7rem; font-weight: 800; letter-spacing: .06em; line-height: 1.4; }
+
   #web-hosting-plans .marketing-subscription-price > .currency-amount { font-size: 28px; font-weight: 800; line-height: 1.1; color: inherit; letter-spacing: -0.035em; }
   #web-hosting-plans .marketing-subscription-price > span:not(.currency-amount) { font-size: .875rem; font-weight: 400; }
 
@@ -27,7 +32,11 @@
   <?php if ($plans): ?>
     <div class="marketing-subscription-grid hosting-three-column-grid">
       <?php foreach ($plans as $i => $plan): ?>
-        <article class="marketing-subscription-card">
+        <?php $planKey = strtolower(trim((string) $plan['name'])); $recommendation = ['spark' => 'BEST VALUE', 'ignite' => 'BEST CHOICE'][$planKey] ?? null; ?>
+        <article class="marketing-subscription-card<?= $recommendation ? ' hosting-recommended hosting-recommended--' . e($planKey) : '' ?>">
+          <?php if ($recommendation): ?>
+            <div class="hosting-recommendation-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><?= e($recommendation) ?></div>
+          <?php endif; ?>
           <div class="marketing-subscription-card-top"><span><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?> / HOSTING PLAN</span><span aria-hidden="true"></span></div>
           <h3><?= e($plan['name']) ?></h3>
           <?php if ($plan['description']): ?><p class="marketing-subscription-description"><?= e($plan['description']) ?></p><?php endif; ?>
