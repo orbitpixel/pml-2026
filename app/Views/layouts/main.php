@@ -145,7 +145,7 @@ if ($ogType === 'article') {
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <?php if ($isCustomerDashboard): ?><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet"><?php endif; ?>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="<?= e(asset('app.css')) ?>?v=20261209-footer-edge" rel="stylesheet">
+<link href="<?= e(asset('app.css')) ?>?v=20261209-footer-social" rel="stylesheet">
 </head><body class="site-theme d-flex flex-column min-vh-100 <?= $path === '/' ? 'site-home' : '' ?> <?= $isCustomerDashboard ? 'customer-dashboard-theme' : '' ?>">
 <nav class="navbar navbar-expand-xxl site-navbar">
   <div class="container site-navbar-inner">
@@ -248,6 +248,11 @@ if ($ogType === 'article') {
     </div>
     <div class="pml-footer-social">
       <p>BUILT IN INDIA. MADE FOR THE WORLD.</p>
+      <nav class="pml-footer-social-links" aria-label="Social media">
+        <a class="pml-footer-social-icon" data-platform="x" href="https://x.com/aatuled" target="_blank" rel="noopener noreferrer" aria-label="X (opens in a new tab)" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.4L5.4 22H2.2l7.3-8.4L1 2h6.5l4.6 6.8L18.9 2ZM17.8 20h1.7L6.5 4H4.7l13.1 16Z"/></svg></a>
+        <a class="pml-footer-social-icon" data-platform="linkedin" href="https://www.linkedin.com/in/leo-ashton-443561372/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM2.5 9h3V21h-3ZM9 9h3v1.7c.8-1.3 2-2 3.7-2 3.6 0 4.8 2.3 4.8 5.4V21h-3v-6.2c0-2-.6-3.1-2.3-3.1-1.9 0-3.2 1.3-3.2 3.5V21H9Z"/></svg></a>
+        <a class="pml-footer-social-icon" data-platform="instagram" href="https://www.instagram.com/papermug.lab/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </nav>
     </div>
     <div class="pml-footer-legal">
       <span>&copy; <?= date('Y') ?> <?= e($biz) ?>.</span>
