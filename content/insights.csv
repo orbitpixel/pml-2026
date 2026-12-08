@@ -1,92 +1,47 @@
 slug,category,category_label,category_title,label,title,summary,featured,content
-building-with-ai-engineering,featured,AI / ENGINEERING,Featured Insight,AI / Engineering,Building with AI doesn’t mean ignoring engineering.,"AI can accelerate development, but the resulting application still needs thoughtful architecture, testing, security, performance and maintainability.",1,"AI coding tools can help turn an idea into a working prototype quickly. They can generate interfaces, connect APIs and suggest implementation details. But producing code is only one part of building a dependable product.
+"shared-hosting-vs-cloud-hosting","cloud","CLOUD COMPUTING","Cloud Computing","Cloud Computing","Shared Hosting vs Cloud Hosting: Which Should You Choose?","Compare shared and cloud hosting costs, scalability, management and reliability to choose the right infrastructure for your website or application.","1","Shared hosting is often the simplest starting point for a small business website, while cloud hosting can provide more control and flexibility for applications with changing resource requirements. The right choice depends on your workload, budget and ability to manage infrastructure.
 
-An application still needs an architecture that fits its purpose. Data flows, permissions, error handling and integrations need to be understood as a system, not just as separate generated files. Without that context, a feature that looks complete can behave unpredictably when real users and real data arrive.
+What is shared hosting? Multiple websites use resources on a common hosting environment. The provider typically manages the underlying server, and customers manage their website through a control panel. This can be a practical option for portfolios, informational websites and modest WordPress installations. Check CPU, memory, storage, bandwidth and backup limits before purchasing.
 
-Engineering practice remains essential: review changes, test important paths, protect sensitive information, measure performance and make failures observable. AI can support the work, but people still need to decide what should be built and verify that it works.
+What is cloud hosting? Cloud infrastructure provides virtual computing resources that can be provisioned according to workload requirements. Depending on the service, you may be able to change CPU, memory and storage or deploy multiple instances. Cloud hosting does not automatically provide high availability: redundancy, monitoring and recovery must be designed and configured.
 
-The useful question is not whether AI was involved. It is whether the product solves a real problem and can be operated, improved and maintained responsibly."
-building-ai-applications-that-solve-problems,ai,AI,AI & Application Engineering,AI,Building AI Applications That Actually Solve Problems,AI is useful when it solves a real user or business problem.,0,"An AI feature should start with a problem, not with a model. Identify who has the problem, what they are trying to accomplish and where the current process falls short. That gives the team a way to judge whether AI is appropriate at all.
+Cost comparison: Shared hosting usually has a predictable subscription price. Cloud infrastructure may charge for compute time, storage, network transfer, backups and managed services. Estimate the full monthly cost, including taxes and administration, rather than comparing only advertised entry prices.
 
-Then define what a good result means. Is the feature helping someone find information, summarize material or complete a repetitive task? Decide how users will review the result, what happens when the system is uncertain and when a person should take over.
+Performance and scalability: A small cached website may perform well on shared hosting. An application with background jobs, custom runtimes or unpredictable traffic may benefit from cloud resources. Measure response times, memory usage, CPU and database performance before upgrading.
 
-Prototype the smallest useful workflow and test it with realistic examples. Measure usefulness and failure modes alongside response quality, latency and operating cost. A demo can look impressive while leaving the underlying task just as difficult.
+Management and security: Shared hosting generally reduces server administration. Unmanaged cloud servers require operating system updates, firewall configuration, access control and backup management. Confirm which responsibilities your provider handles.
 
-The best AI applications fit into an existing product journey. They make a specific task easier without hiding limitations or adding complexity that users do not need."
-ai-built-application-debugging,ai,AI,AI & Application Engineering,AI,What to Check When an AI-Built Application Breaks,A practical way to investigate applications generated or accelerated using AI tools.,0,"When an application built with AI tools breaks, begin by reproducing the issue. Record the steps, the environment and the exact behavior rather than asking a tool to rewrite the area immediately.
+Do: choose a plan based on measured requirements, test backups and monitor resource usage. Do not: assume cloud means unlimited capacity, guaranteed uptime or lower cost.
 
-Trace the request through the interface, application logic, API calls and data layer. Check browser and server errors, recent changes, environment settings and dependency versions. A visible symptom may come from a different layer than the one the user sees.
+For a local business launching its first website, start with a suitable shared plan and review usage as traffic grows. For a SaaS application that needs custom services or independent scaling, evaluate cloud infrastructure and its operational costs.
 
-Generated code can make assumptions about libraries, schemas or authentication that do not match the project. Verify those assumptions against the actual codebase and runtime. Review nearby code as well as the failing line; a quick patch can create a second failure elsewhere.
+Frequently asked question: Can I migrate later? Usually yes, but confirm database compatibility, DNS access, backup formats and migration support. Test the new environment before changing DNS and keep a rollback plan.
 
-Once the cause is understood, make the smallest appropriate change and add a test or repeatable check for the original failure. Use AI assistance to explore options, but validate any proposed fix in the real application."
-ai-code-review-beyond-syntax,ai,AI,AI & Application Engineering,AI,AI Code Review: Beyond Syntax,Why generated code still needs engineering judgment and review.,0,"Code that compiles is not necessarily code that is safe, correct or maintainable. A review of AI-generated changes should start with the intended behavior: does the implementation solve the requirement, including less obvious states and invalid input?
+Paper Mug Lab offers shared hosting and cloud infrastructure enquiries. Compare the options through the Web Hosting and Cloud pages before selecting a plan."
+"website-security-tips-small-businesses","security","SECURITY","Website Security","Security","10 Essential Website Security Tips for Small Businesses","Protect your business website with ten practical security tips covering HTTPS, updates, access control, backups, monitoring and incident response.","0","Website security is an ongoing operational responsibility, not a one-time installation. Small businesses can reduce common risks by protecting accounts, maintaining software and preparing for recovery.
 
-Follow data from the user interface to storage and external services. Check authorization at the point where protected data is used, how failures are handled, and whether secrets or personal information can be exposed in logs or responses.
+1. Enable HTTPS. Use a valid TLS certificate, redirect HTTP requests to HTTPS and check that images and scripts do not load over insecure connections. HTTPS protects data in transit but does not fix application vulnerabilities.
 
-Look at the change in the context of the application. Does it follow existing conventions? Are dependencies appropriate? Could the implementation introduce unnecessary queries, slow paths or duplicated logic? A technically valid snippet may still be a poor fit for the system.
+2. Keep software updated. Maintain your CMS, plugins, themes, PHP runtime and dependencies. Remove unused components and test significant updates in a staging environment before deployment.
 
-Finally, run focused tests and inspect the actual diff. AI tools can help explain code or identify questions, but accountable review requires understanding the product, its threat model and its operating environment."
-react-for-a-website,development,DEVELOPMENT,Building Better Applications,FRONTEND,When Should You Use React for a Website?,Understand when a React-based frontend makes sense—and when it doesn’t.,0,"React can be a good fit when an interface has many interactive states, reusable components or a substantial client-side workflow. It is commonly useful for application-like experiences where parts of the page update frequently without a full navigation.
+3. Use unique passwords and multifactor authentication. Protect hosting, domain registrar, email and administrator accounts. Prefer passkeys or authenticator-based MFA where available, and store recovery codes securely.
 
-For a mostly informational site, a simpler server-rendered approach may be easier to build, faster to load and less demanding to maintain. Adding a framework brings build tooling, dependencies and architectural choices that should earn their place.
+4. Apply least privilege. Give each team member an individual account with only the permissions needed for their work. Remove access when staff or contractors leave. Avoid sharing administrator credentials.
 
-Consider the team’s experience, the content model, accessibility needs, performance budget and how the site will be maintained. Also decide which pages truly need rich interaction; a project can use different rendering strategies where appropriate.
+5. Maintain independent backups. Back up website files and databases on a schedule appropriate to your business. Keep a protected copy separate from the production server and periodically test restoration.
 
-Choose React because the product needs its strengths—not because every modern website must use the same stack. The best choice is the one that meets user needs while keeping delivery and future changes practical."
-reusable-components,development,DEVELOPMENT,Building Better Applications,ARCHITECTURE,Why Reusable Components Matter,How component architecture can improve consistency and maintenance.,0,"Reusable components help teams give repeated interface patterns a consistent structure. A well-designed button, form field or navigation item can share behavior and visual rules instead of drifting across pages.
+6. Validate inputs and use parameterized queries. Developers should validate data on the server, use prepared statements for database access and escape output according to its context. Client-side validation alone is insufficient.
 
-Reuse is most valuable when the component represents a real, stable pattern. Start with repeated needs and keep the component API focused. A component with dozens of configuration flags can be harder to understand than a small amount of repeated markup.
+7. Protect secrets. Keep API keys and database passwords outside public web directories and source control. Use environment configuration or a secret manager, and rotate exposed credentials.
 
-Components should also preserve accessibility and clear states. Document expected inputs, keyboard behavior and error handling where those details are not obvious. Test shared components in the situations where they will actually be used.
+8. Limit abuse. Configure rate limits on authentication and sensitive endpoints, use a suitable application firewall where available and monitor repeated failures. A firewall complements secure code rather than replacing it.
 
-The aim is not to eliminate every duplicate line. It is to make common product behavior easier to maintain without making distinct parts of the interface awkwardly identical."
-headless-architecture-when-it-makes-sense,development,DEVELOPMENT,Building Better Applications,APIs,Headless Architecture: When Does It Make Sense?,"Separation can unlock flexibility, but it isn’t always the right choice.",0,"A headless architecture separates content or business data from the system that presents it, usually through an API. This can help when the same information must reach several interfaces, such as a website, mobile application and internal tool.
+9. Monitor changes and availability. Review authentication logs, unexpected file modifications and uptime alerts. Avoid storing passwords or sensitive customer information in logs. Assign someone to respond to alerts.
 
-The separation also introduces work. Teams must design and maintain APIs, handle authentication, coordinate deployments and decide how previews, caching and errors behave. A simple project may gain complexity without getting meaningful flexibility in return.
+10. Prepare an incident response plan. Document who to contact, how to isolate affected systems, preserve evidence, rotate credentials and restore verified backups. Consider applicable notification obligations if customer data is affected.
 
-Before choosing this approach, list the channels that need the data, the teams that own each part and the operational requirements. Consider whether the systems can evolve independently and whether the organization can support the additional integration layer.
+Do: review administrator access regularly and test recovery. Do not: rely solely on a security plugin, disable updates indefinitely or assume a TLS certificate means the entire website is secure.
 
-Headless is a tool for a particular set of product and organizational needs. Compare it with a simpler integrated approach using the actual requirements, not only the appeal of architectural flexibility."
-good-ui-isnt-enough,product,PRODUCT,Product & User Experience,UX,Good UI Isn’t Enough,A polished interface still needs to solve the user’s actual problem.,0,"A polished interface can make a product feel finished, but appearance alone does not make a workflow useful. Users need to understand what they can do, complete their task and recover when something goes wrong.
+For further guidance, consult the OWASP Top Ten and CISA Secure Our World resources. If you outsource hosting, confirm exactly which security controls, backups and recovery responsibilities are included in your plan.
 
-Start by identifying the user, their goal and the context in which the product is used. Observe the current workflow and the points where people hesitate, repeat work or leave the product. Those details are more actionable than a general request to make a screen look modern.
-
-Design should make information hierarchy, system status and next actions clear. Validate early with representative users or realistic tasks, then refine the interface based on what they can and cannot complete.
-
-Visual quality matters, but it works best alongside useful behavior, accessibility, clear language and reliable engineering. The measure of a successful interface is not only how it looks—it is how well it helps people do their work."
-feature-request-to-product-requirement,product,PRODUCT,Product & User Experience,PRODUCT,From Feature Request to Product Requirement,Turn vague requirements into something users and developers can work with.,0,"A feature request often describes a proposed solution rather than the underlying need. Before estimating work, ask who is affected, what they are trying to do and what makes the current process difficult.
-
-Gather examples and edge cases. A request to add an export, for example, may be about reporting, offline work or sharing data with another system. Each need leads to different requirements and risks.
-
-Write down the intended outcome, the user journey, constraints and acceptance criteria. Include what should happen for missing data, permission limits and failures. Keep the first version focused enough to test the central assumption.
-
-Clear requirements create a shared understanding, not a promise that every detail is known up front. Teams can use them to discuss trade-offs, build the right slice and learn from feedback."
-designing-interfaces-for-real-products,product,PRODUCT,Product & User Experience,DESIGN,Designing Interfaces for Real Products,"Product interfaces need to support workflows, not just look good in a design file.",0,"A product interface is part of a working system. It must reflect real data, permissions, loading states, validation, errors and the different ways users move through a task.
-
-Designers and engineers benefit from exploring those states together. A screen that looks straightforward in a static mockup may need clear behavior for empty results, partial access or a slow external service. Planning those cases early prevents confusing surprises at implementation time.
-
-Use the language and structure users already understand where possible. Make important actions visible, provide feedback after changes and ensure the interface works with keyboard navigation and assistive technology.
-
-The strongest interface decisions connect visual hierarchy to the underlying workflow. A design is ready to build when the team understands not only how it looks, but how it behaves in context."
-website-performance-why-slow,quality,QUALITY,Performance & Quality,WEB VITALS,Why Your Website Feels Slow,Common technical causes behind slow websites and where to start looking.,0,"A slow website can have several causes: large images, render-blocking assets, expensive scripts, slow server responses or third-party services. The experience may also differ between a fast desktop connection and a mobile device.
-
-Measure before changing things. Use browser performance tools and real-user data where available to identify whether the delay happens before the first response, during rendering or after the page becomes interactive. Check the pages and tasks users care about most.
-
-Optimize the source of the delay. That may mean resizing images, loading nonessential code later, reducing expensive work, improving caching or investigating database and server behavior. Avoid adding optimization layers without evidence that they address the bottleneck.
-
-Recheck the same measurements after changes and test on representative devices and connections. Performance work is most useful when it improves a meaningful user task and stays healthy as the product changes."
-accessibility-built-in,quality,QUALITY,Performance & Quality,ACCESSIBILITY,Accessibility Should Be Built In,"Accessibility is part of product quality, not something to add at the end.",0,"Accessibility affects whether people can perceive, understand and operate a product. It includes keyboard access, readable contrast, meaningful structure, clear labels and predictable interaction—not just a final audit.
-
-Build accessible patterns into shared components. Use semantic HTML, associate labels with controls, expose errors in a useful way and ensure interactive elements can be reached and operated by keyboard. These practices improve consistency as well as accessibility.
-
-Test with more than one method. Automated checks can catch common issues, but they cannot determine whether a workflow makes sense with a screen reader or whether instructions are clear. Combine tools with keyboard testing and feedback from users when possible.
-
-Treat accessibility as an ongoing product requirement. Include it in design discussions, acceptance criteria and regression checks so it remains part of everyday quality work."
-technical-debt-when-to-fix,quality,QUALITY,Performance & Quality,ENGINEERING,Technical Debt: When Should You Fix It?,Not every old piece of code needs a rewrite. Knowing what matters is critical.,0,"Technical debt is a useful way to describe shortcuts or design choices that make future work more expensive. Its age alone does not tell you whether it deserves attention. The important question is how it affects current product goals and operational risk.
-
-Look for evidence: recurring incidents, slow delivery in a particular area, fragile releases, security exposure or difficulty making needed changes. A rarely touched module may be less urgent than a small but critical path that repeatedly fails.
-
-Compare the cost and risk of leaving the issue in place with the effort to improve it. Sometimes a targeted refactor, added tests or better monitoring is enough. A full rewrite has its own cost and can recreate old problems if the underlying needs are not understood.
-
-Prioritize debt alongside feature work and reliability improvements. Make the trade-off visible, tackle the parts that block important outcomes and avoid rewriting code simply because it looks old."
+Start with the accounts and systems that have the greatest access to customer data. Paper Mug Lab can help you evaluate hosting and application development requirements through its Web Hosting and Let's Discuss pages."
