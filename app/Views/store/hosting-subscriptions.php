@@ -92,14 +92,15 @@
             <?php endif; ?>
           <?php endif; ?>
           <a class="btn btn-primary" href="<?= e(url('/checkout/' . $plan['id'])) ?>">Choose this plan <span aria-hidden="true">&rarr;</span></a>
-        <section class="marketing-plans"><h2>Hosting for every stage of growth</h2><p>Need more flexible infrastructure? Explore <a href="<?= e(url('/cloud')) ?>">cloud hosting</a> for variable workloads or <a href="<?= e(url('/dedicated-server')) ?>">dedicated server hosting</a> for physical hardware requirements.</p></section>
-</article>
+        </article>
       <?php endforeach; ?>
     </div>
   <?php else: ?>
     <p class="marketing-plans-empty">Plans are being updated. <a href="<?= e(url('/lets-discuss')) ?>">Contact us</a> if you need help.</p>
   <?php endif; ?>
 </section>
+
+<section class="marketing-plans"><h2>Hosting for every stage of growth</h2><p>Need more flexible infrastructure? Explore <a href="<?= e(url('/cloud')) ?>">cloud hosting</a> for variable workloads or <a href="<?= e(url('/dedicated-server')) ?>">dedicated server hosting</a> for physical hardware requirements.</p></section>
 
 <?php require BASE_PATH . '/app/Views/store/currency-display.php'; ?>
 
