@@ -39,7 +39,7 @@ $emailShare = 'mailto:?subject=' . rawurlencode($shareTitle) . '&body=' . rawurl
       <a href="<?= e(url('/insights')) ?>">Browse more insights</a>
     </aside>
     <div class="insight-detail-content">
-      <img class="insight-cover" src="<?= e($insightImage) ?>" alt="<?= e($insight['title']) ?> — article cover" width="1200" height="630" decoding="async">
+      <img class="insight-cover" src="<?= e($insightCover ?? $insightImage) ?>" alt="<?= e($insight['title']) ?> — article cover" width="1200" height="630" decoding="async">
     <section class="insight-share" aria-label="Share this insight" data-share-url="<?= e($shareUrl) ?>">
       <span class="insight-share-label">Share this insight</span>
       <div class="insight-share-actions">
