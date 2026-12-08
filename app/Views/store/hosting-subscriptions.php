@@ -92,7 +92,8 @@
             <?php endif; ?>
           <?php endif; ?>
           <a class="btn btn-primary" href="<?= e(url('/checkout/' . $plan['id'])) ?>">Choose this plan <span aria-hidden="true">&rarr;</span></a>
-        </article>
+        <section class="marketing-plans"><h2>Hosting for every stage of growth</h2><p>Need more flexible infrastructure? Explore <a href="<?= e(url('/cloud')) ?>">cloud hosting</a> for variable workloads or <a href="<?= e(url('/dedicated-server')) ?>">dedicated server hosting</a> for physical hardware requirements.</p></section>
+</article>
       <?php endforeach; ?>
     </div>
   <?php else: ?>
