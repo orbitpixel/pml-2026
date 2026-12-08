@@ -142,12 +142,31 @@ final class HomeController extends Controller
         ];
     }
 
+    private function dedicatedPrices(): array
+    {
+        return [
+            'epyc-9124-single' => 52711.70,
+            'epyc-9124-dual' => 76686.50,
+            'epyc-9334-single' => 56936.70,
+            'epyc-9334-dual' => 85136.50,
+            'epyc-9554-single' => 61745.30,
+            'epyc-9554-dual' => 93974.10,
+            'epyc-7313-single' => 33986.60,
+            'epyc-7313-dual' => 38877.60,
+            'epyc-7543-single' => 59637.80,
+            'epyc-7543-dual' => 53118.20,
+            'epyc-7763-single' => 44536.20,
+            'epyc-7763-dual' => 62055.80,
+        ];
+    }
+
     public function dedicatedServer(): void
     {
         $this->view('store/dedicated-server', [
             'title' => 'Dedicated Servers | Request a Quote', 'nav' => 'dedicated-server',
             'metaDescription' => 'Explore dedicated server configurations from Paper Mug Lab. Request AMD EPYC, Intel Xeon or AMD Ryzen quotes for India, USA and Europe.',
             'dedicatedPlans' => $this->dedicatedPlans(),
+            'dedicatedPrices' => $this->dedicatedPrices(),
         ]);
     }
 
@@ -177,7 +196,9 @@ final class HomeController extends Controller
             redirect('/dedicated-server');
         }
         $id = bin2hex(random_bytes(8));
-        $row = array_merge([$id, gmdate('c'), $name, $email, $phone, $company, $location, $management, 'Quote required'], $plans[$key], [$details]);
+        $price = $this->dedicatedPrices()[$key] ?? null;
+        $pricing = $price === null ? 'Quote required' : 'INR ' . number_format($price, 2, '.', '') . ' / month';
+        $row = array_merge([$id, gmdate('c'), $name, $email, $phone, $company, $location, $management, $pricing], $plans[$key], [$details]);
         $dir = BASE_PATH . '/storage/enquiries';
         try {
             if (!is_dir($dir) && !mkdir($dir, 0700, true) && !is_dir($dir)) { throw new \RuntimeException('Storage unavailable'); }
