@@ -50,6 +50,74 @@
     </div>
   </section>
 
+  <style>
+    .web-hosting-benefits-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--bs-border-color, #ddd); border: 1px solid var(--bs-border-color, #ddd); }
+    .web-hosting-benefit { background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #212529); padding: 2rem 1rem; text-align: center; min-width: 0; }
+    .web-hosting-benefit svg { width: 56px; height: 56px; margin: 0 auto 1.5rem; color: inherit; }
+    .web-hosting-benefit h3 { font-size: 1rem; font-weight: 700; margin: 0 0 .5rem; }
+    .web-hosting-benefit p { font-size: .875rem; line-height: 1.6; margin: 0; }
+    @media (max-width: 991.98px) { .web-hosting-benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 575.98px) { .web-hosting-benefits-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+  <section class="marketing-plans" aria-labelledby="hosting-benefits-title">
+    <div class="marketing-section-heading">
+      <div><p class="site-eyebrow">BUILT FOR YOUR GROWTH</p><h2 id="hosting-benefits-title">Why choose Paper Mug Lab shared hosting?</h2></div>
+    </div>
+    <div class="web-hosting-benefits-grid">
+      <div class="web-hosting-benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="17" height="16" rx="2"/><path d="M5 9h17M1 7h2M1 11h2M1 15h2M9 13h9M9 16h6"/></svg>
+        <h3>Fast website hosting</h3>
+        <p>Hosting designed for responsive websites.</p>
+      </div>
+      <div class="web-hosting-benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12M12 13h5M12 17h5"/></svg>
+        <h3>Powerful Enhance panel</h3>
+        <p>Manage your hosting from one intuitive dashboard.</p>
+      </div>
+      <div class="web-hosting-benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-6 5 2 2 3-3"/></svg>
+        <h3>Free SSL certificates</h3>
+        <p>Secure your website with encrypted HTTPS connections.</p>
+      </div>
+      <div class="web-hosting-benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3v6H3zm15 0h3v6h-3zm0 6c0 2-3 3-6 3"/></svg>
+        <h3>24/7 expert support</h3>
+        <p>Get hosting assistance whenever you need it.</p>
+      </div>
+      <div class="web-hosting-benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m6 7 4 11 3-8 3 8 3-11M4 7h5m7 0h4"/></svg>
+        <h3>1-click WordPress install</h3>
+        <p>Launch your WordPress website with a simple setup.</p>
+      </div>
+      <div class="web-hosting-benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 9 4v6c0 5-5 9-9 10-4-1-9-5-9-10V6zM8 12l3 3 5-5"/></svg>
+        <h3>Enhanced security</h3>
+        <p>Application firewall and vulnerability scanning help protect your site.</p>
+      </div>
+      <div class="web-hosting-benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20h18M5 16l6-6 4 4 6-10m-6 0h6v6"/></svg>
+        <h3>Easy hosting upgrades</h3>
+        <p>Move to a higher hosting tier as your business grows.</p>
+      </div>
+      <div class="web-hosting-benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 4 3-4 3m7 0h5"/></svg>
+        <h3>Secure SSH access</h3>
+        <p>Manage supported hosting plans over an encrypted connection.</p>
+      </div>
+      <div class="web-hosting-benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M8 22h8m-4-4v4M9 7l-3 3 3 3m6-6 3 3-3 3"/></svg>
+        <h3>PHP and MySQL support</h3>
+        <p>Build dynamic websites with familiar development tools.</p>
+      </div>
+      <div class="web-hosting-benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="12" height="8" rx="1"/><rect x="10" y="14" width="12" height="8" rx="1"/><path d="M17 3h2v8m-3-3 3 3 3-3M5 14v7h2m-5-4 3-3 3 3"/></svg>
+        <h3>Free website migration</h3>
+        <p>Get help moving your website on eligible hosting plans.</p>
+      </div>
+    </div>
+    <p class="small mt-3">Feature availability varies by hosting plan.</p>
+  </section>
+
   <section class="web-hosting-help" aria-labelledby="web-hosting-help-title">
     <div class="web-hosting-help-copy">
       <p class="site-eyebrow">NEED A DIFFERENT SETUP?</p>
