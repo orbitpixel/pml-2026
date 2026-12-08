@@ -100,6 +100,8 @@
   <?php endif; ?>
 </section>
 
+<section class="marketing-plans"><h2>Hosting for every stage of growth</h2><p>Need more flexible infrastructure? Explore <a href="<?= e(url('/cloud')) ?>">cloud hosting</a> for variable workloads or <a href="<?= e(url('/dedicated-server')) ?>">dedicated server hosting</a> for physical hardware requirements.</p></section>
+
 <?php require BASE_PATH . '/app/Views/store/currency-display.php'; ?>
 
 <script>

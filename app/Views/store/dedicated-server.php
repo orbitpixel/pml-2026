@@ -83,7 +83,7 @@
 <article class="web-hosting-page ds-page">
 <header class="ds-hero"><div class="ds-hero-copy">
 <p class="site-eyebrow"><span></span> PAPER MUG LAB / DEDICATED INFRASTRUCTURE</p>
-<h1>Dedicated power. Unlimited ambition.</h1>
+<h1>Dedicated server hosting. Unlimited ambition.</h1>
 <p>Explore dedicated server configurations for your applications, websites and demanding workloads. Get a tailored quote based on your hardware, location and management requirements.</p>
 <div class="ds-hero-actions"><a class="btn btn-primary" href="#dedicated-plans">Explore plans</a>
 <button type="button" class="btn btn-outline-secondary" data-ds-plan="custom">Request a quote</button></div>
@@ -116,6 +116,7 @@
 <section class="marketing-plans"><div class="marketing-section-heading"><h2>Frequently asked questions</h2></div>
 <details class="ds-faq"><summary>What is a dedicated server?</summary><p class="mt-2">A physical server allocated to a single customer rather than shared among unrelated hosting accounts.</p></details><details class="ds-faq"><summary>What is managed versus self-managed?</summary><p class="mt-2">Managed services may include agreed infrastructure or operating system support. Self-managed customers administer their own software. Scope is confirmed in your quote.</p></details><details class="ds-faq"><summary>Which operating systems and control panels are available?</summary><p class="mt-2">Tell us your preferred OS and panel; compatibility and licensing will be confirmed.</p></details><details class="ds-faq"><summary>How long does activation take?</summary><p class="mt-2">Deployment timelines depend on configuration and availability and will be confirmed before ordering.</p></details><details class="ds-faq"><summary>Can I upgrade or request RAID?</summary><p class="mt-2">Discuss upgrade paths and RAID requirements with our team before ordering.</p></details><details class="ds-faq"><summary>Can I request BGP or custom networking?</summary><p class="mt-2">Include networking requirements in your enquiry so we can confirm feasibility.</p></details>
 </section>
+<section class="marketing-plans ds-section"><h2>Compare hosting options</h2><p>Need flexible virtual resources? Explore <a href="<?= e(url('/cloud')) ?>">usage-based cloud hosting</a>. For smaller websites, compare <a href="<?= e(url('/web-hosting')) ?>">shared web hosting plans</a>.</p></section>
 <dialog class="ds-dialog" id="ds-enquiry" aria-labelledby="ds-title">
 <div class="d-flex justify-content-between align-items-start"><h2 id="ds-title">Request your dedicated server</h2><button type="button" class="btn-close" aria-label="Close" data-ds-close></button></div>
 <form method="post" action="<?= e(url('/dedicated-server')) ?>">

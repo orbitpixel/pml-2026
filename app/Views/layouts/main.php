@@ -57,8 +57,18 @@ if (!empty($serviceSchema) && is_array($serviceSchema)) {
         'description' => $pageDescription,
         'url' => $pageUrl,
         'provider' => ['@id' => $organizationId],
-        'areaServed' => ['@type' => 'Country', 'name' => 'India'],
+        'areaServed' => $serviceSchema['areaServed'] ?? ['@type' => 'Country', 'name' => 'India'],
         ...(!empty($serviceSchema['offers']) ? ['offers' => $serviceSchema['offers']] : []),
+    ];
+}
+if (in_array($path, ['/web-hosting', '/cloud', '/dedicated-server'], true)) {
+    $breadcrumbNames = ['/web-hosting' => 'Web Hosting', '/cloud' => 'Cloud Hosting', '/dedicated-server' => 'Dedicated Servers'];
+    $websiteSchema['@graph'][] = [
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => url('/')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => $breadcrumbNames[$path], 'item' => $pageUrl],
+        ],
     ];
 }
 if ($ogType === 'article') {
@@ -111,7 +121,7 @@ if ($ogType === 'article') {
 <meta property="og:image" content="<?= e($socialImage) ?>">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="<?= e($biz) ?> — web application development, AI, and digital product engineering">
+<meta property="og:image:alt" content="<?= e($biz) ?> — web hosting, cloud servers and software development">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="<?= e($pageTitle) ?>">
 <meta name="twitter:description" content="<?= e($pageDescription) ?>">
