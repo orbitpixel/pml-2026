@@ -180,25 +180,25 @@ final class HomeController extends Controller
         $row = array_merge([$id, gmdate('c'), $name, $email, $phone, $company, $location, $management, 'Quote required'], $plans[$key], [$details]);
         $dir = BASE_PATH . '/storage/enquiries';
         try {
-            if (!is_dir($dir) && !mkdir($dir, 0700, true) && !is_dir($dir)) { throw new \\RuntimeException('Storage unavailable'); }
+            if (!is_dir($dir) && !mkdir($dir, 0700, true) && !is_dir($dir)) { throw new \RuntimeException('Storage unavailable'); }
             $file = fopen($dir . '/dedicated-server-enquiries.csv', 'c+b');
-            if (!$file) { throw new \\RuntimeException('CSV unavailable'); }
+            if (!$file) { throw new \RuntimeException('CSV unavailable'); }
             try {
-                if (!flock($file, LOCK_EX)) { throw new \\RuntimeException('CSV lock failed'); }
+                if (!flock($file, LOCK_EX)) { throw new \RuntimeException('CSV lock failed'); }
                 $headers = ['id','submitted_at_utc','name','email','phone','company','location','management','pricing','processor','plan','cores','ram','storage','transfer','details'];
                 $stat = fstat($file);
-                if ($stat === false) { throw new \\RuntimeException('CSV stat failed'); }
+                if ($stat === false) { throw new \RuntimeException('CSV stat failed'); }
                 if ($stat['size'] === 0) {
-                    if (fputcsv($file, $headers, ',', '"', '') === false) { throw new \\RuntimeException('CSV header failed'); }
+                    if (fputcsv($file, $headers, ',', '"', '') === false) { throw new \RuntimeException('CSV header failed'); }
                 } else {
                     rewind($file);
-                    if (fgetcsv($file, 0, ',', '"', '') !== $headers) { throw new \\RuntimeException('CSV header mismatch'); }
+                    if (fgetcsv($file, 0, ',', '"', '') !== $headers) { throw new \RuntimeException('CSV header mismatch'); }
                 }
                 fseek($file, 0, SEEK_END);
                 $safe = array_map(static fn(string $v): string => preg_match('/^(?:\\s*[=+@-]|[\\t\\r\\n])/', $v) ? "'" . $v : $v, $row);
-                if (fputcsv($file, $safe, ',', '"', '') === false || !fflush($file)) { throw new \\RuntimeException('CSV write failed'); }
+                if (fputcsv($file, $safe, ',', '"', '') === false || !fflush($file)) { throw new \RuntimeException('CSV write failed'); }
             } finally { flock($file, LOCK_UN); fclose($file); }
-        } catch (\\Throwable $e) {
+        } catch (\Throwable $e) {
             Logger::error('Dedicated enquiry storage failed', ['id' => $id]);
             flash('warning', 'Unable to save your enquiry. Please contact info@papermuglab.com.');
             redirect('/dedicated-server');
@@ -207,7 +207,7 @@ final class HomeController extends Controller
         $body = implode("\n", array_map(static fn($h, $v) => $h . ': ' . $v, $headers, $row));
         try {
             $sent = mail('info@papermuglab.com', 'Dedicated server enquiry ' . $id, $body, "From: info@papermuglab.com\r\nContent-Type: text/plain; charset=UTF-8");
-        } catch (\\Throwable $e) { $sent = false; }
+        } catch (\Throwable $e) { $sent = false; }
         if (!$sent) { Logger::error('Dedicated enquiry saved; mail failed', ['id' => $id]); }
         flash($sent ? 'success' : 'warning', $sent ? 'Your enquiry has been saved and submitted. Reference: ' . $id : 'Your enquiry was saved, but email notification could not be confirmed. Reference: ' . $id);
         redirect('/dedicated-server');
