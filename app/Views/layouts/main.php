@@ -4,6 +4,10 @@ $u = Auth::user();
 $biz = setting('business_name', 'Paper Mug Lab');
 $nav = $nav ?? '';
 $pageTitle = ($title ?? 'Home') . ' | ' . $biz;
+// Keep article titles concise; the brand is already declared in og:site_name.
+if (($ogType ?? '') === 'article') {
+    $pageTitle = (string) ($title ?? 'Insights');
+}
 $pageDescription = $metaDescription ?? 'Affordable shared hosting, cloud servers, software development and support from Paper Mug Lab.';
 $pageUrl = canonical_url($canonicalUrl ?? \App\Core\Request::path());
 $socialImage = $insightImage ?? asset('pml-logo.svg');
@@ -133,6 +137,8 @@ if ($ogType === 'article') {
 <meta name="google-site-verification" content="J9DeDtKvGTC4EEzKLEuVTyAhQK6kxGDS2GVB-6dheMA" />
 <script type="application/ld+json"><?= json_encode($websiteSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
 <link rel="icon" type="image/svg+xml" href="<?= e($brandLogo) ?>">
+<link rel="icon" type="image/png" sizes="96x96" href="<?= e(asset('favicon.png')) ?>">
+<link rel="apple-touch-icon" sizes="180x180" href="<?= e(asset('apple-touch-icon.png')) ?>">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
