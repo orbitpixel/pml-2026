@@ -68,6 +68,16 @@
 .ds-page .ds-price-action .btn{flex-shrink:0}
 @media(max-width:1199px){.ds-page .ds-plan{grid-template-columns:repeat(3,minmax(0,1fr))}.ds-page .ds-price-action{grid-column:1/-1}}
 @media(max-width:575px){.ds-page .ds-plan{grid-template-columns:repeat(2,minmax(0,1fr))}.ds-page .ds-price-action{flex-wrap:wrap}}
+.site-main:has(> .ds-page){padding-top:0}
+.web-hosting-page.ds-page{padding-top:0}
+.ds-page .ds-hero{margin-top:0}
+.ds-page .ds-plan-list{--ds-columns:1.15fr repeat(4,minmax(0,1fr)) minmax(270px,2.2fr);--ds-sticky-top:80px}
+.ds-page .ds-plan-header,.ds-page .ds-plan{grid-template-columns:var(--ds-columns);gap:1rem;padding:1rem;box-sizing:border-box}
+.ds-page .ds-plan-header{display:grid;position:sticky;top:var(--ds-sticky-top);z-index:10;align-items:center;background:#252a31;color:#fff;border:1px solid #252a31;border-radius:10px;margin-bottom:.65rem;font-size:.85rem;font-weight:700}
+.ds-page .ds-plan-header>*{min-width:0}
+.ds-page .ds-plan .ds-mobile-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1199px){.ds-page .ds-plan-header{display:none}.ds-page .ds-plan{grid-template-columns:repeat(3,minmax(0,1fr))}.ds-page .ds-plan .ds-mobile-label{position:static;width:auto;height:auto;margin:0 0 .25rem;overflow:visible;clip-path:none;white-space:normal}}
+@media(max-width:575px){.ds-page .ds-plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <article class="web-hosting-page ds-page">
 <header class="ds-hero"><div class="ds-hero-copy">
@@ -86,12 +96,13 @@
 <button type="button" class="ds-filter" data-ds-filter="<?= e($category) ?>" aria-pressed="<?= $category === 'AMD EPYC' ? 'true' : 'false' ?>"><strong><?= e($category) ?></strong><small><?= $category === 'AMD EPYC' ? 'Explore configurations' : 'Custom configurations' ?></small></button>
 <?php endforeach; ?>
 </div>
-<div class="ds-plan-list">
+<div class="ds-plan-list" role="table" aria-label="Dedicated server configurations">
+<div class="ds-plan-header" role="row"><?php foreach (['Plan','Cores','RAM','Storage','Transfer','Price'] as $heading): ?><span role="columnheader"><?= e($heading) ?></span><?php endforeach; ?></div>
 <?php foreach ($dedicatedPlans as $key => $plan): if ($key === 'custom') continue; ?>
-<div class="ds-plan" data-ds-category="<?= e($plan[0]) ?>" <?= $plan[0] !== 'AMD EPYC' ? 'hidden' : '' ?>>
-<strong><?= e($plan[1]) ?></strong>
-<?php foreach (['Cores','RAM','Storage','Transfer'] as $i => $label): ?><div><small><?= e($label) ?></small><?= e($plan[$i+2]) ?></div><?php endforeach; ?>
-<div class="ds-price-action"><div class="ds-price-copy"><?php if (isset($dedicatedPrices[$key])): ?><strong class="ds-price" data-ds-inr="<?= e((string) $dedicatedPrices[$key]) ?>">₹<?= e(number_format($dedicatedPrices[$key], 2)) ?></strong><small class="ds-period">/ month</small><?php else: ?><small>Request a quote</small><?php endif; ?></div><button type="button" class="btn btn-primary" data-ds-plan="<?= e($key) ?>">Buy Now</button></div>
+<div class="ds-plan" role="row" data-ds-category="<?= e($plan[0]) ?>" <?= $plan[0] !== 'AMD EPYC' ? 'hidden' : '' ?>>
+<strong role="cell"><?= e($plan[1]) ?></strong>
+<?php foreach (['Cores','RAM','Storage','Transfer'] as $i => $label): ?><div role="cell"><small class="ds-mobile-label"><?= e($label) ?></small><?= e($plan[$i+2]) ?></div><?php endforeach; ?>
+<div class="ds-price-action" role="cell"><div class="ds-price-copy"><?php if (isset($dedicatedPrices[$key])): ?><strong class="ds-price" data-ds-inr="<?= e((string) $dedicatedPrices[$key]) ?>">₹<?= e(number_format($dedicatedPrices[$key], 2)) ?></strong><small class="ds-period">/ month</small><?php else: ?><small>Request a quote</small><?php endif; ?></div><button type="button" class="btn btn-primary" data-ds-plan="<?= e($key) ?>">Buy Now</button></div>
 </div>
 <?php endforeach; ?>
 </div>
@@ -133,6 +144,9 @@ const plans=<?= json_encode($dedicatedPlans, JSON_HEX_TAG | JSON_HEX_AMP | JSON_
 const monthlyPrices=<?= json_encode($dedicatedPrices, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 const country=<?= json_encode(preg_match('/^[A-Z]{2}$/D', (string) ($_SERVER['HTTP_CF_IPCOUNTRY'] ?? '')) ? $_SERVER['HTTP_CF_IPCOUNTRY'] : '', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 let rate=0, trigger;
+const nav=document.querySelector('.site-navbar'), list=root.querySelector('.ds-plan-list');
+const syncStickyTop=()=>list.style.setProperty('--ds-sticky-top',Math.ceil(nav?.getBoundingClientRect().height||0)+'px');
+syncStickyTop();window.addEventListener('resize',syncStickyTop);if(nav&&typeof ResizeObserver!=='undefined')new ResizeObserver(syncStickyTop).observe(nav);
 const displayPrice=amount=>rate>0?'≈ '+new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(amount*rate):'₹'+new Intl.NumberFormat('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}).format(amount);
 const updateSummary=()=>{const key=document.getElementById('ds-selected').value,p=plans[key];if(!p)return;const amount=monthlyPrices[key];document.getElementById('ds-summary').textContent=p.slice(1).join(' · ')+' · '+(amount===undefined?'Request a quote':displayPrice(amount)+' / month'+(rate>0?' (USD estimate; INR '+amount.toFixed(2)+' / month)':''));};
 if(country&&!['IN','XX','T1'].includes(country)){
