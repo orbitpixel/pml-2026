@@ -2353,3 +2353,8 @@
 /* Match the root canvas to the footer at the bottom edge, without changing page content backgrounds. */
 html:has(> body.site-theme > .pml-creative-footer) { background-color: #191b1f; }
 .site-theme > .pml-creative-footer { flex-shrink: 0; margin-bottom: 0; border-bottom: 0; }
+
+.pml-footer-social-links { display:flex; align-items:center; gap:10px; }
+.site-theme .pml-creative-footer a.pml-footer-social-icon { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid #55565a; border-radius:50%; color:#e4e0d9 !important; text-decoration:none; }
+.pml-footer-social-icon svg { width:19px; height:19px; }
+.site-theme .pml-creative-footer a.pml-footer-social-icon:hover { color:#191b1f !important; background:#ffc36b; border-color:#ffc36b; text-decoration:none; }
