@@ -8,6 +8,26 @@
 
   <?php require BASE_PATH . '/app/Views/store/hosting-subscriptions.php'; ?>
 
+  <style>
+    .hosting-comparison-wrap { border: 1px solid var(--bs-border-color, #ddd); border-radius: 16px; overflow-x: auto; }
+    .hosting-comparison-table { width: 100%; min-width: 680px; border-collapse: separate; border-spacing: 0; font-size: .875rem; color: inherit; }
+    .hosting-comparison-table th, .hosting-comparison-table td { padding: 1rem .85rem; border-bottom: 1px solid var(--bs-border-color, #ddd); text-align: center; vertical-align: middle; }
+    .hosting-comparison-table th:first-child { text-align: left; padding-left: 1.25rem; }
+    .hosting-comparison-table thead th { background: rgba(128,128,128,.07); font-weight: 800; letter-spacing: .04em; }
+    .hosting-comparison-table thead th:nth-child(2) { border-top: 3px solid #0d9488; }
+    .hosting-comparison-table thead th:nth-child(3) { border-top: 3px solid #d97706; }
+    .hosting-comparison-table thead th:nth-child(4) { border-top: 3px solid #6366f1; }
+    .hosting-comparison-table thead th:nth-child(5) { border-top: 3px solid #0e7490; }
+    .hosting-comparison-table tbody tr:nth-child(even) { background: rgba(128,128,128,.045); }
+    .hosting-comparison-table tbody tr:hover { background: rgba(13,148,136,.07); }
+    .hosting-comparison-table tbody tr:last-child > * { border-bottom: 0; }
+    .hosting-comparison-check { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(13,148,136,.13); color: inherit; font-weight: 800; }
+    .hosting-comparison-unavailable { font-size: .75rem; opacity: .75; }
+    .hosting-comparison-retention { display: inline-block; padding: .3rem .65rem; border-radius: 20px; background: rgba(99,102,241,.12); font-weight: 600; }
+    .hosting-comparison-meter { display: flex; gap: 4px; justify-content: center; margin: .4rem auto 0; max-width: 76px; }
+    .hosting-comparison-meter i { flex: 1; height: 5px; border-radius: 3px; background: currentColor; opacity: .15; }
+    .hosting-comparison-meter i.is-active { background: #0d9488; opacity: 1; }
+  </style>
   <section class="marketing-plans" aria-labelledby="hosting-comparison-title">
     <div class="marketing-section-heading">
       <div>
@@ -16,8 +36,8 @@
         <p>Compare backup options, developer tools, security and resource tiers across our shared hosting packages.</p>
       </div>
     </div>
-    <div class="table-responsive" tabindex="0" role="region" aria-labelledby="hosting-comparison-title">
-      <table class="table table-bordered align-middle">
+    <div class="table-responsive hosting-comparison-wrap" tabindex="0" role="region" aria-labelledby="hosting-comparison-title">
+      <table class="hosting-comparison-table">
         <caption class="visually-hidden">Advanced features by shared hosting package</caption>
         <thead>
           <tr>
@@ -41,7 +61,23 @@
             <tr>
               <th scope="row"><?= e($feature) ?></th>
               <?php foreach ($values as $value): ?>
-                <td><?= e($value) ?></td>
+                <td>
+                  <?php if ($value === 'Yes'): ?>
+                    <span class="hosting-comparison-check" aria-hidden="true">&#10003;</span><span class="visually-hidden">Yes</span>
+                  <?php elseif ($value === 'Not included'): ?>
+                    <span class="hosting-comparison-unavailable">Not included</span>
+                  <?php elseif ($feature === 'Backup retention'): ?>
+                    <span class="hosting-comparison-retention"><?= e($value) ?></span>
+                  <?php elseif ($feature === 'CPU allocation'): ?>
+                    <?= e($value) ?>
+                    <span class="hosting-comparison-meter" aria-hidden="true">
+                      <?php $level = ['Basic' => 1, 'Enhanced' => 2, 'Advanced' => 3, 'Maximum' => 4][$value] ?? 0; ?>
+                      <?php for ($bar = 1; $bar <= 4; $bar++): ?><i class="<?= $bar <= $level ? 'is-active' : '' ?>"></i><?php endfor; ?>
+                    </span>
+                  <?php else: ?>
+                    <?= e($value) ?>
+                  <?php endif; ?>
+                </td>
               <?php endforeach; ?>
             </tr>
           <?php endforeach; ?>
