@@ -145,7 +145,7 @@ if ($ogType === 'article') {
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <?php if ($isCustomerDashboard): ?><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet"><?php endif; ?>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="<?= e(asset('app.css')) ?>?v=20261209-creative-footer" rel="stylesheet">
+<link href="<?= e(asset('app.css')) ?>?v=20261209-compact-footer" rel="stylesheet">
 </head><body class="site-theme d-flex flex-column min-vh-100 <?= $path === '/' ? 'site-home' : '' ?> <?= $isCustomerDashboard ? 'customer-dashboard-theme' : '' ?>">
 <nav class="navbar navbar-expand-xxl site-navbar">
   <div class="container site-navbar-inner">
@@ -225,14 +225,6 @@ if ($ogType === 'article') {
 </main>
 <footer class="site-footer pml-creative-footer mt-auto">
   <div class="container">
-    <section class="pml-footer-cta" aria-labelledby="pml-footer-heading">
-      <div>
-        <p class="pml-footer-kicker"><span aria-hidden="true"></span> LET'S BUILD SOMETHING TOGETHER</p>
-        <h2 id="pml-footer-heading">Your next big idea<br>starts <em>here.</em></h2>
-        <p class="pml-footer-intro">From reliable hosting to scalable digital products, we help your business move forward.</p>
-      </div>
-      <a class="pml-footer-action" href="<?= e(url('/lets-discuss')) ?>">Let's discuss <span aria-hidden="true">↗</span></a>
-    </section>
     <div class="pml-footer-grid">
       <div class="pml-footer-brand">
         <a class="pml-footer-brand-link" href="<?= e(url('/')) ?>"><img src="<?= e(asset('pml-logo.svg')) ?>" width="44" height="44" alt=""><span><?= e($biz) ?><small>HOST. BUILD. SCALE.</small></span></a>
@@ -256,7 +248,6 @@ if ($ogType === 'article') {
     </div>
     <div class="pml-footer-social">
       <p>BUILT IN INDIA. MADE FOR THE WORLD.</p>
-      <a href="https://www.instagram.com/papermug.lab/" aria-label="Paper Mug Lab on Instagram">Instagram <span aria-hidden="true">↗</span></a>
     </div>
     <div class="pml-footer-legal">
       <span>&copy; <?= date('Y') ?> <?= e($biz) ?>.</span>
