@@ -52,7 +52,7 @@ final class HomeController extends Controller
     public function sitemap(): void
     {
         $paths = [
-            '/', '/web-hosting', '/cloud', '/ai-development', '/website-deployment', '/design', '/saas', '/mobility', '/business-communication', '/crm', '/ecommerce', '/blogs', '/partner', '/website-maintenance-support', '/clients', '/work',
+            '/', '/web-hosting', '/cloud', '/dedicated-server', '/ai-development', '/website-deployment', '/design', '/saas', '/mobility', '/business-communication', '/crm', '/ecommerce', '/blogs', '/partner', '/website-maintenance-support', '/clients', '/work',
             '/about', '/insights', '/lets-discuss', '/report-issue', '/support', '/terms-and-conditions',
             '/refund-policy', '/privacy-policy', '/cookie-policy',
         ];
@@ -116,8 +116,9 @@ final class HomeController extends Controller
     public function cloud(): void
     {
         $this->view('store/cloud', [
-            'title' => 'Cloud Hosting & Pay-as-you-go Infrastructure | Paper Mug Lab', 'nav' => 'cloud',
+            'title' => 'Cloud Hosting & Pay-as-you-go Cloud Servers', 'nav' => 'cloud',
             'metaDescription' => 'Explore flexible cloud hosting and usage-based infrastructure options for applications, websites and growing businesses. Request a tailored cloud quote.',
+            'serviceSchema' => ['name' => 'Cloud hosting', 'serviceType' => 'Cloud hosting and virtual infrastructure enquiries', 'areaServed' => 'Worldwide'],
             'cloudPlans' => $this->cloudPlans(),
         ]);
     }
@@ -254,8 +255,9 @@ final class HomeController extends Controller
     public function dedicatedServer(): void
     {
         $this->view('store/dedicated-server', [
-            'title' => 'Dedicated Servers | Request a Quote', 'nav' => 'dedicated-server',
+            'title' => 'Dedicated Server Hosting – AMD EPYC & Custom Servers', 'nav' => 'dedicated-server',
             'metaDescription' => 'Explore dedicated server configurations from Paper Mug Lab. Request AMD EPYC, Intel Xeon or AMD Ryzen quotes for India, USA and Europe.',
+            'serviceSchema' => ['name' => 'Dedicated server hosting', 'serviceType' => 'Dedicated server configuration and hosting enquiries', 'areaServed' => 'Worldwide'],
             'dedicatedPlans' => $this->dedicatedPlans(),
             'dedicatedPrices' => $this->dedicatedPrices(),
         ]);
