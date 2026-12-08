@@ -619,15 +619,44 @@ final class HomeController extends Controller
             'metaDescription' => $insight['summary'],
             'ogType' => 'article',
             'insightImage' => canonical_url('/insight-image/' . rawurlencode($insight['slug'])),
+            'insightCover' => is_file(BASE_PATH . '/content/insight-images/' . $insight['slug'] . '.svg') ? canonical_url('/insight-cover/' . rawurlencode($insight['slug'])) : null,
             'canonicalUrl' => '/insights/' . rawurlencode($insight['slug']),
             'insight' => $insight,
         ]);
+    }
+
+    public function insightCover(string $slug): void
+    {
+        $article = InsightsRepository::findBySlug($slug);
+        if ($article === null) { abort(404); return; }
+        $file = BASE_PATH . '/content/insight-images/' . $article['slug'] . '.svg';
+        if (!is_file($file)) { abort(404); return; }
+        header('Content-Type: image/svg+xml');
+        header('X-Content-Type-Options: nosniff');
+        header('Cache-Control: public, max-age=86400');
+        readfile($file);
     }
 
     public function insightImage(string $slug): void
     {
         $article = InsightsRepository::findBySlug($slug);
         if ($article === null) { abort(404); return; }
+        $svg = BASE_PATH . '/content/insight-images/' . $article['slug'] . '.svg';
+        if (is_file($svg) && class_exists(\Imagick::class)) {
+            try {
+                $image = new \Imagick();
+                $image->readImage($svg);
+                $image->setImageFormat('png');
+                $png = $image->getImageBlob();
+                $image->clear();
+                header('Content-Type: image/png');
+                header('Cache-Control: public, max-age=86400');
+                echo $png;
+                return;
+            } catch (\Throwable $e) {
+                // Retain the existing PNG fallback when SVG conversion is unavailable.
+            }
+        }
         // Generate a deterministic, article-specific PNG without GD or external services.
         $seed = hash('sha256', $slug);
         $w = 1200; $h = 630;
