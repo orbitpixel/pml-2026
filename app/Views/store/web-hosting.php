@@ -8,6 +8,48 @@
 
   <?php require BASE_PATH . '/app/Views/store/hosting-subscriptions.php'; ?>
 
+  <section class="marketing-plans" aria-labelledby="hosting-comparison-title">
+    <div class="marketing-section-heading">
+      <div>
+        <p class="site-eyebrow">THE GROWTH SERIES / FEATURE COMPARISON</p>
+        <h2 id="hosting-comparison-title">Advanced hosting features.</h2>
+        <p>Compare backup options, developer tools, security and resource tiers across our shared hosting packages.</p>
+      </div>
+    </div>
+    <div class="table-responsive" tabindex="0" role="region" aria-labelledby="hosting-comparison-title">
+      <table class="table table-bordered align-middle">
+        <caption class="visually-hidden">Advanced features by shared hosting package</caption>
+        <thead>
+          <tr>
+            <th scope="col">Feature</th>
+            <?php foreach (['SPARK', 'IGNITE', 'ELEVATE', 'BEYOND'] as $package): ?>
+              <th scope="col"><?= e($package) ?></th>
+            <?php endforeach; ?>
+          </tr>
+        </thead>
+        <tbody>
+          <?php foreach ([
+              ['Automated backups', 'Weekly', 'Daily', 'Daily', 'Daily'],
+              ['Backup retention', '7 days', '7 days', '14 days', '30 days'],
+              ['WordPress staging', 'Not included', 'Yes', 'Yes', 'Yes'],
+              ['Git deployment', 'Not included', 'Yes', 'Yes', 'Yes'],
+              ['Cron jobs', 'Yes', 'Yes', 'Yes', 'Yes'],
+              ['Composer support', 'Yes', 'Yes', 'Yes', 'Yes'],
+              ['Malware protection', 'Yes', 'Yes', 'Yes', 'Yes'],
+              ['CPU allocation', 'Basic', 'Enhanced', 'Advanced', 'Maximum'],
+          ] as $values): $feature = array_shift($values); ?>
+            <tr>
+              <th scope="row"><?= e($feature) ?></th>
+              <?php foreach ($values as $value): ?>
+                <td><?= e($value) ?></td>
+              <?php endforeach; ?>
+            </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="web-hosting-help" aria-labelledby="web-hosting-help-title">
     <div class="web-hosting-help-copy">
       <p class="site-eyebrow">NEED A DIFFERENT SETUP?</p>
