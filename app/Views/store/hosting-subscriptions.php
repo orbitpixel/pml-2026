@@ -3,11 +3,11 @@
   #web-hosting-plans .marketing-subscription-price > span:not(.currency-amount) { font-size: .875rem; font-weight: 400; }
 
   #web-hosting-plans .hosting-three-column-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
-  #web-hosting-plans .hosting-extra-features { margin-bottom: 1rem; }
-  #web-hosting-plans .hosting-extra-features summary { cursor: pointer; font-weight: 600; padding: .5rem 0; }
-  #web-hosting-plans .hosting-extra-features .hosting-show-less,
-  #web-hosting-plans .hosting-extra-features[open] .hosting-show-more { display: none; }
-  #web-hosting-plans .hosting-extra-features[open] .hosting-show-less { display: inline; }
+  #web-hosting-plans .hosting-features-trigger { display: block; margin: 0 0 1rem; text-align: left; padding: .5rem 0; font-weight: 600; }
+  #web-hosting-plans .hosting-features-dialog { width: min(560px, calc(100% - 2rem)); max-height: 85vh; overflow: auto; border: 1px solid currentColor; border-radius: 12px; padding: 1.5rem; background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #212529); }
+  #web-hosting-plans .hosting-features-dialog::backdrop { background: rgba(0,0,0,.6); }
+  #web-hosting-plans .hosting-features-dialog header { display: flex; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+  #web-hosting-plans .hosting-features-dialog ul { margin-bottom: 1.5rem; }
   @media (max-width: 991.98px) {
     #web-hosting-plans .hosting-three-column-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -35,12 +35,17 @@
               <?php foreach (array_slice($features, 0, 6) as $feature): ?><li><span aria-hidden="true">+</span><?= e($feature) ?></li><?php endforeach; ?>
             </ul>
             <?php if (count($features) > 6): ?>
-              <details class="hosting-extra-features">
-                <summary><span class="hosting-show-more">Show More Features (+<?= count($features) - 6 ?>)</span><span class="hosting-show-less">Show Less Features</span></summary>
+              <button type="button" class="btn btn-link hosting-features-trigger" aria-haspopup="dialog" data-hosting-dialog="hosting-features-<?= (int) $i ?>">Show More Features (+<?= count($features) - 6 ?>)</button>
+              <dialog class="hosting-features-dialog" id="hosting-features-<?= (int) $i ?>" aria-labelledby="hosting-features-title-<?= (int) $i ?>">
+                <header>
+                  <h3 id="hosting-features-title-<?= (int) $i ?>"><?= e($plan['name']) ?> — All Features</h3>
+                  <button type="button" class="btn-close" aria-label="Close features" data-hosting-close autofocus></button>
+                </header>
                 <ul>
-                  <?php foreach (array_slice($features, 6) as $feature): ?><li><span aria-hidden="true">+</span><?= e($feature) ?></li><?php endforeach; ?>
+                  <?php foreach ($features as $feature): ?><li><span aria-hidden="true">+</span><?= e($feature) ?></li><?php endforeach; ?>
                 </ul>
-              </details>
+                <button type="button" class="btn btn-secondary" data-hosting-close>Close</button>
+              </dialog>
             <?php endif; ?>
           <?php endif; ?>
           <a class="btn btn-primary" href="<?= e(url('/checkout/' . $plan['id'])) ?>">Choose this plan <span aria-hidden="true">&rarr;</span></a>
@@ -53,3 +58,19 @@
 </section>
 
 <?php require BASE_PATH . '/app/Views/store/currency-display.php'; ?>
+
+<script>
+(() => {
+  const section = document.getElementById('web-hosting-plans');
+  if (!section) return;
+  section.querySelectorAll('[data-hosting-dialog]').forEach(trigger => {
+    const dialog = document.getElementById(trigger.dataset.hostingDialog);
+    if (!dialog) return;
+    trigger.addEventListener('click', () => dialog.showModal());
+    dialog.querySelectorAll('[data-hosting-close]').forEach(button => {
+      button.addEventListener('click', () => dialog.close());
+    });
+    dialog.addEventListener('close', () => trigger.focus());
+  });
+})();
+</script>
