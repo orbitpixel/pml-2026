@@ -5,6 +5,17 @@
       conic-gradient(from 35deg, #4285f4, #34a853, #fbbc05, #ea4335, #4285f4) border-box;
     box-shadow: 5px -5px 18px rgba(66,133,244,.18), 5px 5px 18px rgba(52,168,83,.18), -5px 5px 18px rgba(251,188,5,.18), -5px -5px 18px rgba(234,67,53,.18);
   }
+  #web-hosting-plans .hosting-recommended { transition: transform .3s ease, box-shadow .3s ease; }
+  @media (hover: hover) and (pointer: fine) {
+    #web-hosting-plans .hosting-recommended:hover {
+      transform: translateY(-6px);
+      box-shadow: 7px -7px 24px rgba(66,133,244,.32), 7px 7px 24px rgba(52,168,83,.32), -7px 7px 24px rgba(251,188,5,.32), -7px -7px 24px rgba(234,67,53,.32);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #web-hosting-plans .hosting-recommended { transition: none; }
+    #web-hosting-plans .hosting-recommended:hover { transform: none; }
+  }
   #web-hosting-plans .hosting-recommended--spark { --hosting-accent: #0d9488; }
   #web-hosting-plans .hosting-recommended--ignite { --hosting-accent: #6366f1; }
   #web-hosting-plans .hosting-recommendation-label { display: inline-flex; align-self: flex-start; align-items: center; gap: .35rem; padding: .35rem .75rem; margin-bottom: .75rem; border-radius: 999px; background: var(--hosting-accent); color: #fff; font-size: .7rem; font-weight: 800; letter-spacing: .06em; line-height: 1.4; }
