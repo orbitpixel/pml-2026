@@ -14,6 +14,7 @@ $r->get('/plans', [HomeController::class, 'legacyPlans']);
 $r->get('/web-hosting', [HomeController::class, 'webHosting']);
 $r->get('/cloud', [HomeController::class, 'cloud']);
 $r->get('/dedicated-server', [HomeController::class, 'dedicatedServer']);
+$r->post('/dedicated-server', [HomeController::class, 'submitDedicatedServer']);
 $r->get('/about', [HomeController::class, 'about']);
 $r->get('/ai-development', [HomeController::class, 'aiStop']);
 $r->get('/website-deployment', [HomeController::class, 'goLive']);
