@@ -9,8 +9,8 @@
   <?php require BASE_PATH . '/app/Views/store/hosting-subscriptions.php'; ?>
 
   <style>
-    .hosting-comparison-wrap { border: 1px solid var(--bs-border-color, #ddd); border-radius: 16px; overflow-x: auto; }
-    .hosting-comparison-table { width: 100%; min-width: 680px; border-collapse: separate; border-spacing: 0; font-size: .875rem; color: inherit; }
+    .hosting-comparison-wrap { border: 1px solid var(--bs-border-color, #ddd); border-radius: 16px; overflow: visible; }
+    .hosting-comparison-table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: .875rem; color: inherit; }
     .hosting-comparison-table th, .hosting-comparison-table td { padding: 1rem .85rem; border-bottom: 1px solid var(--bs-border-color, #ddd); text-align: center; vertical-align: middle; }
     .hosting-comparison-table th:first-child { text-align: left; padding-left: 1.25rem; }
     .hosting-comparison-table thead th { background: rgba(128,128,128,.07); font-weight: 800; letter-spacing: .04em; }
@@ -27,6 +27,17 @@
     .hosting-comparison-meter { display: flex; gap: 4px; justify-content: center; margin: .4rem auto 0; max-width: 76px; }
     .hosting-comparison-meter i { flex: 1; height: 5px; border-radius: 3px; background: currentColor; opacity: .15; }
     .hosting-comparison-meter i.is-active { background: #0d9488; opacity: 1; }
+    .hosting-comparison-table th, .hosting-comparison-table td { overflow-wrap: anywhere; }
+    .hosting-comparison-table th:first-child { width: 28%; }
+    @media (max-width: 767.98px) {
+      .hosting-comparison-table { font-size: .75rem; }
+      .hosting-comparison-table th, .hosting-comparison-table td { padding: .65rem .3rem; }
+      .hosting-comparison-table th:first-child { padding-left: .5rem; }
+      .hosting-comparison-table thead th { letter-spacing: 0; }
+      .hosting-comparison-retention { padding: .2rem .25rem; }
+      .hosting-comparison-unavailable { font-size: inherit; }
+      .hosting-comparison-meter { gap: 2px; }
+    }
   </style>
   <section class="marketing-plans" aria-labelledby="hosting-comparison-title">
     <div class="marketing-section-heading">
@@ -36,7 +47,7 @@
         <p>Compare backup options, developer tools, security and resource tiers across our shared hosting packages.</p>
       </div>
     </div>
-    <div class="table-responsive hosting-comparison-wrap" tabindex="0" role="region" aria-labelledby="hosting-comparison-title">
+    <div class="hosting-comparison-wrap" role="region" aria-labelledby="hosting-comparison-title">
       <table class="hosting-comparison-table">
         <caption class="visually-hidden">Advanced features by shared hosting package</caption>
         <thead>
