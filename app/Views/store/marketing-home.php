@@ -34,13 +34,10 @@
     <div class="pml-slider-slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><div class="marketing-hero-box"><div class="marketing-hero-copy"><p class="site-eyebrow"><span></span> APPLICATION DEVELOPMENT / BUILD & SCALE</p><h2>Your idea.<br><em>Our engineering.</em></h2><p class="marketing-hero-description">Build web applications, SaaS platforms and custom software with Paper Mug Lab. From product design and development to deployment and ongoing support.</p><div class="store-hero-actions"><a class="btn btn-primary" href="<?= e(url('/lets-discuss')) ?>">Discuss Your Project</a></div></div><div class="pml-hero-art" aria-hidden="true"><svg viewBox="0 0 420 340" fill="none"><circle cx="210" cy="166" r="139" fill="#ffc36b"/><circle cx="210" cy="166" r="154" stroke="#b89b70" stroke-dasharray="3 8"/><rect x="60" y="78" width="300" height="190" rx="16" fill="#191b1f"/><path d="M60 114h300" stroke="#ffc36b" stroke-width="2"/><g fill="#ffc36b"><circle cx="80" cy="96" r="4"/><circle cx="94" cy="96" r="4"/><circle cx="108" cy="96" r="4"/></g><g stroke="#ffc36b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="m155 151-38 35 38 35m110-70 38 35-38 35m-36-80-38 90"/></g><rect x="175" y="253" width="70" height="28" rx="5" fill="#fff9ed" stroke="#191b1f" stroke-width="2"/></svg></div></div></div>
   </div>
   <div class="pml-slider-controls" hidden>
-    <button type="button" data-pml-prev aria-label="Previous slide">&larr;</button>
     <div class="pml-slider-dots"><?php foreach (['Hosting','Starter hosting','Application development'] as $index => $label): ?><button type="button" data-pml-dot="<?= $index ?>" aria-label="<?= e($label) ?>" aria-current="<?= $index === 0 ? 'true' : 'false' ?>"></button><?php endforeach; ?></div>
-    <button type="button" data-pml-next aria-label="Next slide">&rarr;</button>
-    <button type="button" data-pml-pause aria-label="Pause automatic rotation">Pause</button>
   </div>
 </section>
-<script src="<?= e(asset('home-slider.js')) ?>?v=20261209" defer></script>
+<script src="<?= e(asset('home-slider.js')) ?>?v=20261209-pagination" defer></script>
 
 <section class="marketing-intro">
   <p class="site-eyebrow">01 / WHAT WE DO</p>
