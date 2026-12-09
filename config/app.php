@@ -9,6 +9,7 @@ return [
     'timezone' => Env::get('APP_TIMEZONE', 'Asia/Kolkata'),
     'force_https' => Env::bool('FORCE_HTTPS', false),
     'analytics_id' => Env::get('GA_MEASUREMENT_ID', ''),
+    'gtm_id' => Env::get('GTM_CONTAINER_ID', ''),
     'recaptcha_site_key' => trim((string) Env::get('RECAPTCHA_SITE_KEY', '')),
     'recaptcha_secret_key' => trim((string) Env::get('RECAPTCHA_SECRET_KEY', '')),
     'name'     => 'Subscription Store',

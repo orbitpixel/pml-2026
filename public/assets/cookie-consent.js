@@ -1,77 +1,94 @@
 (() => {
-  const consentCookie = 'pml_cookie_consent';
-  const consentLifetime = 60 * 60 * 24 * 180;
+  const key = 'pml_consent_v2';
+  const lifetime = 24 * 60 * 60 * 1000;
   const banner = document.querySelector('[data-cookie-consent]');
-  const acceptButton = document.querySelector('[data-cookie-accept]');
-  const rejectButton = document.querySelector('[data-cookie-reject]');
-  const settingsButtons = document.querySelectorAll('[data-cookie-settings]');
+  const accept = document.querySelector('[data-cookie-accept]');
+  const reject = document.querySelector('[data-cookie-reject]');
   const script = document.querySelector('script[data-ga-id]');
-  const analyticsId = script?.dataset.gaId || '';
-
-  const getCookie = (name) => {
-    const prefix = `${name}=`;
-    const entry = document.cookie.split('; ').find((cookie) => cookie.startsWith(prefix));
-    return entry ? entry.slice(prefix.length) : '';
+  const ga = script?.dataset.gaId || '';
+  const gtm = script?.dataset.gtmId || '';
+  let choice = null;
+  let timer;
+  let loaded = false;
+  const read = () => {
+    try {
+      const value = JSON.parse(sessionStorage.getItem(key));
+      return value && ['accepted', 'rejected'].includes(value.choice) &&
+        Number.isFinite(value.until) && value.until > Date.now() &&
+        value.until <= Date.now() + lifetime ? value : null;
+    } catch { return null; }
   };
-
-  const cookieAttributes = () => `Path=/; Max-Age=${consentLifetime}; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
-
-  const removeAnalyticsCookies = () => {
-    const secure = location.protocol === 'https:' ? '; Secure' : '';
-    document.cookie.split(';').forEach((entry) => {
-      const name = entry.split('=')[0].trim();
-      if (name === '_ga' || name.startsWith('_ga_')) {
-        document.cookie = `${name}=; Path=/; Max-Age=0; SameSite=Lax${secure}`;
-      }
-    });
-  };
-
-  const loadAnalytics = () => {
-    if (!analyticsId || window.pmlAnalyticsLoaded) return;
-    window.pmlAnalyticsLoaded = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag() { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', analyticsId, {
-      cookie_expires: consentLifetime,
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      send_page_view: false,
-      page_path: location.pathname,
-      page_location: `${location.origin}${location.pathname}`,
-    });
-    window.gtag('event', 'page_view', {
-      page_title: document.title,
-      page_location: `${location.origin}${location.pathname}`,
-      page_path: location.pathname,
-    });
-    const analyticsScript = document.createElement('script');
-    analyticsScript.async = true;
-    analyticsScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(analyticsId)}`;
-    document.head.appendChild(analyticsScript);
-  };
-
-  const setChoice = (accepted) => {
-    const choice = accepted ? 'accepted-v1' : 'rejected-v1';
-    document.cookie = `${consentCookie}=${choice}; ${cookieAttributes()}`;
-    if (accepted) loadAnalytics();
-    else removeAnalyticsCookies();
-    if (banner) banner.hidden = true;
-  };
-
-  const openSettings = () => {
-    if (banner) {
-      banner.hidden = false;
-      acceptButton?.focus();
+  const clearCookies = () => {
+    const names = document.cookie.split(';').map(c => c.split('=')[0].trim())
+      .filter(n => /^(pml_cookie_consent|_ga(?:_.*)?|_gid|_gat(?:_.*)?|_gcl_.*)$/.test(n));
+    const parts = location.hostname.split('.');
+    for (const name of names) {
+      const base = name + '=; Path=/; Max-Age=0; SameSite=Lax';
+      document.cookie = base;
+      for (let i = 0; i < parts.length - 1; i++) document.cookie = base + '; Domain=' + parts.slice(i).join('.');
     }
   };
-
-  if (!banner || !acceptButton || !rejectButton) return;
-  acceptButton.addEventListener('click', () => setChoice(true));
-  rejectButton.addEventListener('click', () => setChoice(false));
-  settingsButtons.forEach((button) => button.addEventListener('click', openSettings));
-
-  const choice = getCookie(consentCookie);
-  if (choice === 'accepted-v1') loadAnalytics();
-  else if (choice !== 'rejected-v1') banner.hidden = false;
+  const stop = () => {
+    if (ga) window['ga-disable-' + ga] = true;
+    if (loaded && window.gtag) window.gtag('consent', 'update', {
+      analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    clearCookies();
+  };
+  const load = () => {
+    if (loaded || (!ga && !gtm) || choice?.choice !== 'accepted' || choice.until <= Date.now()) return;
+    loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    if (ga) window['ga-disable-' + ga] = false;
+    window.gtag('consent', 'default', {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.gtag('consent', 'update', {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    const page = {page_title:document.title,page_location:location.origin+location.pathname,page_path:location.pathname};
+    const tag = document.createElement('script');
+    tag.async = true;
+    if (gtm) {
+      // Configure GA4 in the GTM container, not a second direct Google tag.
+      window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+      window.dataLayer.push({...page,event:'pml_analytics_consent',cookie_expires:0});
+      tag.src = 'https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(gtm);
+    } else {
+      window.gtag('js',new Date());
+      window.gtag('config',ga,{...page,cookie_expires:0,cookie_update:false,allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:false});
+      window.gtag('event','page_view',page);
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ga);
+    }
+    document.head.appendChild(tag);
+  };
+  const expire = () => {
+    if (!choice || choice.until > Date.now()) return;
+    choice = null;
+    try { sessionStorage.removeItem(key); } catch {}
+    stop();
+    if (loaded) location.reload();
+    else if (banner) banner.hidden = false;
+  };
+  const arm = () => {
+    clearTimeout(timer);
+    if (choice) timer = setTimeout(expire, Math.max(0,choice.until-Date.now()));
+  };
+  const select = (accepted) => {
+    choice = {choice:accepted?'accepted':'rejected',until:Date.now()+lifetime};
+    try { sessionStorage.setItem(key,JSON.stringify(choice)); } catch {}
+    if (banner) banner.hidden = true;
+    arm();
+    if (accepted) load();
+    else { stop(); if (loaded) location.reload(); }
+  };
+  if (!banner || !accept || !reject) return;
+  accept.addEventListener('click',()=>select(true));
+  reject.addEventListener('click',()=>select(false));
+  document.querySelectorAll('[data-cookie-settings]').forEach(b=>b.addEventListener('click',()=>{banner.hidden=false;accept.focus();}));
+  document.addEventListener('visibilitychange',expire);
+  window.addEventListener('pageshow',expire);
+  choice = read();
+  // Remove obsolete persistent consent; never use it to authorize tracking.
+  document.cookie = 'pml_cookie_consent=; Path=/; Max-Age=0; SameSite=Lax';
+  if (choice?.choice === 'accepted') load();
+  else { stop(); if (!choice) banner.hidden=false; }
+  arm();
 })();

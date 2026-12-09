@@ -22,6 +22,8 @@ $robots = $robots ?? ($isPrivatePage ? 'noindex, nofollow' : 'index, follow');
 $analyticsId = (string) \App\Core\Config::get('app.analytics_id', '');
 $analyticsId = preg_match('/^G-[A-Z0-9]+$/i', $analyticsId) ? $analyticsId : '';
 $analyticsId = $isPrivatePage ? '' : $analyticsId;
+$gtmId = (string) \App\Core\Config::get('app.gtm_id', '');
+$gtmId = !$isPrivatePage && preg_match('/^GTM-[A-Z0-9]+$/i', $gtmId) ? $gtmId : '';
 $organizationId = url('/') . '#organization';
 $websiteSchema = [
     '@context' => 'https://schema.org',
@@ -89,28 +91,6 @@ if ($ogType === 'article') {
 ?>
 <!doctype html>
 <html lang="en"><head>
-<?php if ($analyticsId !== '' && ($_COOKIE['pml_cookie_consent'] ?? '') === 'accepted-v1'): ?>
-<script async src="https://www.googletagmanager.com/gtag/js?id=<?= e($analyticsId) ?>"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){window.dataLayer.push(arguments);}
-  window.pmlAnalyticsLoaded = true;
-  gtag('js', new Date());
-  gtag('config', <?= json_encode($analyticsId, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, {
-    cookie_expires: 60 * 60 * 24 * 180,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-    send_page_view: false,
-    page_path: location.pathname,
-    page_location: `${location.origin}${location.pathname}`
-  });
-  gtag('event', 'page_view', {
-    page_title: document.title,
-    page_location: `${location.origin}${location.pathname}`,
-    page_path: location.pathname
-  });
-</script>
-<?php endif; ?>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($pageTitle) ?></title>
 <meta name="description" content="<?= e($pageDescription) ?>">
