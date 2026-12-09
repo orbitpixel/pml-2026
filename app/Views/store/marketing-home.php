@@ -1,20 +1,33 @@
-<section class="marketing-hero">
+<section class="marketing-hero pml-minimal-hero">
   <div class="marketing-hero-box">
     <div class="marketing-hero-copy">
       <p class="site-eyebrow"><span></span> SHARED HOSTING <i></i> CLOUD <i></i> SOFTWARE DEVELOPMENT</p>
-      <h1>Big ambitions.<br>Small hosting<br><em>bills.</em></h1>
+      <h1>Big ambitions.<br><em>Small hosting bills.</em></h1>
       <p class="marketing-hero-description">Affordable web hosting for small businesses, creators and startups in India and the USA. Launch a WordPress website, explore pay-as-you-go cloud servers or plan your next application deployment with Paper Mug Lab.</p>
       <div class="store-hero-actions">
         <a class="btn btn-primary" href="<?= e(url('/web-hosting')) ?>">Explore Hosting</a>
         <a class="store-text-link" href="#services">Explore solutions <span aria-hidden="true">&darr;</span></a>
       </div>
     </div>
-    <aside class="marketing-hero-aside" aria-label="How we help">
-      <span>PML / SYSTEM</span>
-      <strong>01—03</strong>
-      <ul><li>Host your website</li><li>Scale with cloud servers</li><li>Build custom software</li></ul>
-      <span class="marketing-aside-foot">HOST / BUILD / SCALE</span>
-    </aside>
+    <div class="pml-hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="210" cy="166" r="139" fill="#ffc36b"/>
+        <circle cx="210" cy="166" r="154" stroke="#b89b70" stroke-dasharray="3 8"/>
+        <path d="M25 166H395M210 12V320" stroke="#191b1f" stroke-opacity=".16"/>
+        <g stroke="#191b1f" stroke-width="2" stroke-linejoin="round">
+          <path d="m83 204 127-58 127 58-127 62z" fill="#fff9ed"/>
+          <path d="M83 204v25l127 62 127-62v-25l-127 62z" fill="#191b1f"/>
+          <path d="m83 154 127-58 127 58-127 62z" fill="#fff9ed"/>
+          <path d="M83 154v25l127 62 127-62v-25l-127 62z" fill="#191b1f"/>
+          <path d="m83 104 127-58 127 58-127 62z" fill="#fff9ed"/>
+          <path d="M83 104v25l127 62 127-62v-25l-127 62z" fill="#191b1f"/>
+          <path d="m176 91-23 13 23 13m68-26 23 13-23 13m-22-34-24 42" stroke-linecap="round"/>
+        </g>
+        <g fill="#ffc36b"><circle cx="108" cy="128" r="3"/><circle cx="120" cy="134" r="3"/><circle cx="108" cy="178" r="3"/><circle cx="120" cy="184" r="3"/><circle cx="108" cy="228" r="3"/><circle cx="120" cy="234" r="3"/></g>
+        <g stroke="#191b1f" stroke-width="2"><path d="M40 54v18m-9-9h18M371 265v18m-9-9h18"/></g>
+      </svg>
+      <div class="pml-hero-art-caption"><span>01 / HOST</span><span>02 / BUILD</span><span>03 / SCALE</span></div>
+    </div>
   </div>
 </section>
 
