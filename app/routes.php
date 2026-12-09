@@ -12,6 +12,7 @@ $r->get('/robots.txt', [HomeController::class, 'robots']);
 $r->get('/sitemap.xml', [HomeController::class, 'sitemap']);
 $r->get('/plans', [HomeController::class, 'legacyPlans']);
 $r->get('/web-hosting', [HomeController::class, 'webHosting']);
+$r->get('/paas', [HomeController::class, 'paas']);
 $r->get('/cloud', [HomeController::class, 'cloud']);
 $r->post('/cloud', [HomeController::class, 'submitCloud']);
 $r->get('/dedicated-server', [HomeController::class, 'dedicatedServer']);
