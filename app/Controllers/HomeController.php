@@ -18,7 +18,7 @@ final class HomeController extends Controller
     public function index(): void
     {
         $this->view('store/marketing-home', [
-            'title' => 'Web Hosting & Cloud Services for India and USA',
+            'title' => 'Web Hosting & Cloud for India and USA',
             'nav' => 'home',
             'metaDescription' => 'Compare affordable web hosting, WordPress-ready plans, cloud servers and application hosting options for small businesses in India and the USA.',
             'serviceSchema' => [
