@@ -2372,3 +2372,31 @@ html:has(> body.site-theme > .pml-creative-footer) { background-color: #191b1f; 
 .site-theme .pml-faq p{margin:12px 0 0!important;color:#4c4b49;line-height:1.65}
 .site-theme .pml-faq summary:focus-visible{outline:3px solid #a36b22;outline-offset:4px}
 @media(max-width:991px){.site-theme .pml-faq-layout{grid-template-columns:1fr;gap:20px}}
+
+/* Homepage expertise: editorial bento, scoped to the services section. */
+.marketing-expertise.pml-expertise{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;padding:clamp(24px,5vw,60px);background:radial-gradient(ellipse at 100% 0%,#58452d88,transparent 55%),#191b1f}
+.pml-expertise::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:36px 36px}
+.pml-expertise .marketing-expertise-heading h2{font-size:clamp(2rem,4.5vw,4rem)}
+.pml-expertise-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:32px}
+.pml-expertise-card{display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-width:0;min-height:210px;padding:clamp(16px,2vw,24px);border:1px solid #515158;border-radius:16px;background:#25272c;color:#fff;transition:transform .2s,border-color .2s}
+.pml-expertise-card:first-child{background:#ffc36b;color:#191b1f;border-color:#ffc36b}
+.pml-expertise-card:hover,.pml-expertise-card:focus-within{transform:translateY(-3px);border-color:#ffc36b}
+.pml-expertise-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pml-expertise-card-top svg{width:40px;height:40px;padding:8px;box-sizing:border-box;border-radius:10px;background:#ffc36b;color:#191b1f;flex:none}
+.pml-expertise-card:first-child svg{background:#191b1f;color:#ffc36b}
+.pml-expertise-card-top>span{font:600 .65rem/1.4 "IBM Plex Mono",monospace;letter-spacing:.04em}
+.pml-expertise-card h3{font-size:clamp(1.1rem,2vw,1.5rem);letter-spacing:-.04em;color:inherit;margin:0 0 6px}
+.pml-expertise-card p{font-size:.85rem;line-height:1.5;margin:0;color:inherit}
+.site-theme .pml-expertise-card a{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid currentColor;padding-top:12px;color:inherit;text-decoration:none;font-size:.8rem;font-weight:650}
+.site-theme .pml-expertise-card a:hover{text-decoration:underline;color:inherit}
+.pml-expertise-tech{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px 24px;align-items:center;padding:24px;border:1px solid #515158;border-radius:16px;background:#25272c}
+.pml-expertise-tech .marketing-mono-label{grid-column:1/-1;color:#ffc36b}
+.pml-expertise-tech h3{color:#fff;margin:0;font-size:clamp(1.25rem,2.5vw,2rem);letter-spacing:-.04em}
+.pml-expertise-tech .marketing-tech-chips{margin:0}
+.pml-expertise-tech .marketing-inline-link{grid-column:1/-1;justify-self:start}
+.pml-expertise .marketing-capability-strip{gap:12px;border-top:0;padding-top:0}
+.pml-expertise .marketing-capability-strip>div{padding:14px 0;border-top:1px solid #515158}
+.pml-expertise a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:991px){.pml-expertise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:575px){.pml-expertise-grid,.pml-expertise-tech{grid-template-columns:1fr}.pml-expertise-card{min-height:180px}.pml-expertise-tech{padding:18px}}
+@media(prefers-reduced-motion:reduce){.pml-expertise-card{transition:none}.pml-expertise-card:hover,.pml-expertise-card:focus-within{transform:none}}

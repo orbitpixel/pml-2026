@@ -33,40 +33,38 @@
   </div>
 </section>
 
-<section class="marketing-expertise" id="services">
+<section class="marketing-expertise pml-expertise" id="services">
   <div class="marketing-expertise-heading">
     <p class="site-eyebrow"><span></span> TECHNICAL EXPERTISE</p>
     <h2>Serious technology.<br><em>Without the extra noise.</em></h2>
     <p>From user-facing interfaces to application logic and deployment, get practical help across the product stack.</p>
   </div>
-  <div class="marketing-expertise-content">
-    <div class="marketing-stack-list">
-      <?php foreach ([
-          ['01', 'Shared Hosting', 'Affordable website hosting'],
-          ['02', 'Cloud Servers', 'Pay-as-you-go infrastructure'],
-          ['03', 'Development', 'Web applications & software'],
-          ['04', 'Support', 'Deployment & maintenance'],
-      ] as [$number, $title, $detail]): ?>
-        <article class="marketing-stack-item"><span><?= e($number) ?></span><div><strong><?= e($title) ?></strong><small><?= e($detail) ?></small></div></article>
-      <?php endforeach; ?>
-    </div>
-    <div class="marketing-tech-stack">
+  <div class="pml-expertise-grid">
+    <?php foreach ([
+      ['01','Shared Hosting','Affordable website hosting','/web-hosting','M4 3h16v7H4zM4 14h16v7H4zM7 6h.01M7 17h.01M11 6h6M11 17h6'],
+      ['02','Cloud Servers','Pay-as-you-go infrastructure','/cloud','M6 17h12a4 4 0 0 0 0-8h-1a6 6 0 0 0-11-2 5 5 0 0 0 0 10zM12 17v5m-3-2 3 2 3-2'],
+      ['03','Development','Web applications & software','/saas','m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18'],
+      ['04','Support','Deployment & maintenance','/website-maintenance-support','M4 13v-2a8 8 0 0 1 16 0v2M4 12h3v7H4zM17 12h3v7h-3zM20 19q0 3-8 3'],
+    ] as [$number,$title,$detail,$href,$icon]): ?>
+      <article class="pml-expertise-card">
+        <div class="pml-expertise-card-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="<?= e($icon) ?>"/></svg><span><?= e($number) ?> / SERVICE</span></div>
+        <div><h3><?= e($title) ?></h3><p><?= e($detail) ?></p></div>
+        <a href="<?= e(url($href)) ?>" aria-label="<?= e('Explore ' . $title) ?>">Explore service <span aria-hidden="true">&nearr;</span></a>
+      </article>
+    <?php endforeach; ?>
+    <div class="pml-expertise-tech">
       <span class="marketing-mono-label">CORE TECHNOLOGIES / USED IN OUR PRODUCTS</span>
+      <h3>Built with the right tools.</h3>
       <div class="marketing-tech-chips">
-        <?php foreach (['PHP', 'MySQL', 'JavaScript', 'HTML & CSS', 'REST APIs', 'Payment integrations'] as $technology): ?>
+        <?php foreach (['PHP','MySQL','JavaScript','HTML & CSS','REST APIs','Payment integrations'] as $technology): ?>
           <span><?= e($technology) ?></span>
         <?php endforeach; ?>
       </div>
-      <a class="marketing-inline-link" href="<?= e(url('/work')) ?>">Explore our work</a>
+      <a class="marketing-inline-link" href="<?= e(url('/work')) ?>">Explore our work <span aria-hidden="true">&nearr;</span></a>
     </div>
   </div>
   <div class="marketing-capability-strip">
-    <?php foreach ([
-        ['Product', 'UI · UX · Architecture'],
-        ['Engineering', 'Code · APIs · Systems'],
-        ['Infrastructure', 'Hosting · Deployment · Support'],
-        ['AI', 'Build · Review · Improve'],
-    ] as [$title, $detail]): ?>
+    <?php foreach ([['Product','UI · UX · Architecture'],['Engineering','Code · APIs · Systems'],['Infrastructure','Hosting · Deployment · Support'],['AI','Build · Review · Improve']] as [$title,$detail]): ?>
       <div><strong><?= e($title) ?></strong><span><?= e($detail) ?></span></div>
     <?php endforeach; ?>
   </div>
