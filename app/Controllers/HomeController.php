@@ -18,9 +18,9 @@ final class HomeController extends Controller
     public function index(): void
     {
         $this->view('store/marketing-home', [
-            'title' => 'Affordable Web Hosting, Cloud Servers & Software Development',
+            'title' => 'Web Hosting & Cloud Services for India and USA',
             'nav' => 'home',
-            'metaDescription' => 'Paper Mug Lab offers affordable shared web hosting, pay-as-you-go cloud servers and custom software development for creators and businesses.',
+            'metaDescription' => 'Compare affordable web hosting, WordPress-ready plans, cloud servers and application hosting options for small businesses in India and the USA.',
             'serviceSchema' => [
                 'name' => 'Hosting, cloud servers and software development',
                 'serviceType' => 'Shared web hosting, cloud servers and software development',
@@ -100,9 +100,9 @@ final class HomeController extends Controller
             ],
         ], $plans);
         $this->view('store/web-hosting', [
-            'title' => 'Affordable Shared Web Hosting Plans',
+            'title' => 'Affordable Web Hosting & WordPress Plans',
             'nav' => 'web-hosting',
-            'metaDescription' => 'Compare affordable Paper Mug Lab shared web hosting plans, current prices, billing periods and included features. Explore pay-as-you-go cloud options.',
+            'metaDescription' => 'Compare shared web hosting plans for WordPress, business websites and startups. Review pricing, renewal terms and features before choosing your plan.',
             'plans' => $plans,
             'taxNote' => SettingsService::taxEnabled() ? (SettingsService::taxMode() === 'inclusive' ? 'Prices include GST.' : 'GST is calculated and shown at checkout.') : null,
             'serviceSchema' => [
@@ -116,8 +116,8 @@ final class HomeController extends Controller
     public function paas(): void
     {
         $this->view('store/paas', [
-            'title' => 'PaaS – Platform as a Service', 'nav' => 'paas',
-            'metaDescription' => 'Explore platform as a service for application deployment, managed runtimes, scaling and migration. Discuss your PaaS requirements with Paper Mug Lab.',
+            'title' => 'PaaS Hosting & Application Deployment', 'nav' => 'paas',
+            'metaDescription' => 'Explore PaaS application hosting for startups and developers in India and the USA. Discuss containers, Git deployment, runtimes and scaling.',
             'serviceSchema' => ['name' => 'Platform as a Service', 'serviceType' => 'Application platform and deployment enquiries', 'areaServed' => 'Worldwide'],
         ]);
     }
@@ -125,8 +125,8 @@ final class HomeController extends Controller
     public function cloud(): void
     {
         $this->view('store/cloud', [
-            'title' => 'Cloud Hosting & Pay-as-you-go Cloud Servers', 'nav' => 'cloud',
-            'metaDescription' => 'Explore flexible cloud hosting and usage-based infrastructure options for applications, websites and growing businesses. Request a tailored cloud quote.',
+            'title' => 'Cloud Hosting & Pay-as-you-go Servers', 'nav' => 'cloud',
+            'metaDescription' => 'Request cloud hosting quotes for India or the USA. Compare usage-based compute, storage, scaling and management options for your business workload.',
             'serviceSchema' => ['name' => 'Cloud hosting', 'serviceType' => 'Cloud hosting and virtual infrastructure enquiries', 'areaServed' => 'Worldwide'],
             'cloudPlans' => $this->cloudPlans(),
         ]);
@@ -264,8 +264,8 @@ final class HomeController extends Controller
     public function dedicatedServer(): void
     {
         $this->view('store/dedicated-server', [
-            'title' => 'Dedicated Server Hosting – AMD EPYC & Custom Servers', 'nav' => 'dedicated-server',
-            'metaDescription' => 'Explore dedicated server configurations from Paper Mug Lab. Request AMD EPYC, Intel Xeon or AMD Ryzen quotes for India, USA and Europe.',
+            'title' => 'Dedicated Servers for India & USA', 'nav' => 'dedicated-server',
+            'metaDescription' => 'Request dedicated server hosting quotes for India, USA or Europe. Explore AMD EPYC, Intel Xeon and Ryzen configurations for demanding workloads.',
             'serviceSchema' => ['name' => 'Dedicated server hosting', 'serviceType' => 'Dedicated server configuration and hosting enquiries', 'areaServed' => 'Worldwide'],
             'dedicatedPlans' => $this->dedicatedPlans(),
             'dedicatedPrices' => $this->dedicatedPrices(),
