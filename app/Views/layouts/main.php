@@ -145,7 +145,7 @@ if ($ogType === 'article') {
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <?php if ($isCustomerDashboard): ?><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet"><?php endif; ?>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="<?= e(asset('app.css')) ?>?v=20261209-footer-social" rel="stylesheet">
+<link href="<?= e(asset('app.css')) ?>?v=20261209-shared-faq" rel="stylesheet">
 </head><body class="site-theme d-flex flex-column min-vh-100 <?= $path === '/' ? 'site-home' : '' ?> <?= $isCustomerDashboard ? 'customer-dashboard-theme' : '' ?>">
 <nav class="navbar navbar-expand-xxl site-navbar">
   <div class="container site-navbar-inner">
