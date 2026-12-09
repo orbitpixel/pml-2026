@@ -65,8 +65,8 @@ if (!empty($serviceSchema) && is_array($serviceSchema)) {
         ...(!empty($serviceSchema['offers']) ? ['offers' => $serviceSchema['offers']] : []),
     ];
 }
-if (in_array($path, ['/web-hosting', '/cloud', '/dedicated-server'], true)) {
-    $breadcrumbNames = ['/web-hosting' => 'Web Hosting', '/cloud' => 'Cloud Hosting', '/dedicated-server' => 'Dedicated Servers'];
+if (in_array($path, ['/web-hosting', '/cloud', '/dedicated-server', '/paas'], true)) {
+    $breadcrumbNames = ['/web-hosting' => 'Web Hosting', '/cloud' => 'Cloud Hosting', '/dedicated-server' => 'Dedicated Servers', '/paas' => 'PAAS (Platform as a Service)'];
     $websiteSchema['@graph'][] = [
         '@type' => 'BreadcrumbList',
         'itemListElement' => [
@@ -178,11 +178,12 @@ if ($ogType === 'article') {
       <li class="nav-item"><a class="nav-link <?= $nav === 'clients' ? 'active' : '' ?>" href="<?= e(url('/clients')) ?>">Clients</a></li>
       <li class="nav-item"><a class="nav-link <?= $nav === 'work' ? 'active' : '' ?>" href="<?= e(url('/work')) ?>">Products</a></li>
       <li class="nav-item dropdown">
-        <button class="nav-link dropdown-toggle <?= in_array($nav, ['web-hosting', 'cloud', 'dedicated-server'], true) ? 'active' : '' ?>" type="button" data-bs-toggle="dropdown" aria-expanded="false">Hosting</button>
+        <button class="nav-link dropdown-toggle <?= in_array($nav, ['web-hosting', 'cloud', 'dedicated-server', 'paas'], true) ? 'active' : '' ?>" type="button" data-bs-toggle="dropdown" aria-expanded="false">Hosting</button>
         <ul class="dropdown-menu site-header-dropdown">
           <li><a class="dropdown-item <?= $nav === 'web-hosting' ? 'active' : '' ?>" href="<?= e(url('/web-hosting')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.1M7 17h.1"/></svg></span><span>Hosting</span></a></li>
           <li><a class="dropdown-item <?= $nav === 'cloud' ? 'active' : '' ?>" href="<?= e(url('/cloud')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18h11a4 4 0 0 0 0-8 6 6 0 0 0-11-2 5 5 0 0 0 0 10Z"/></svg></span><span>Cloud</span></a></li>
           <li><a class="dropdown-item <?= $nav === 'dedicated-server' ? 'active' : '' ?>" href="<?= e(url('/dedicated-server')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 9h14M5 16h14M9 5h.1M9 12h.1M9 19h.1"/></svg></span><span>Dedicated Server</span></a></li>
+          <li><a class="dropdown-item <?= $nav === 'paas' ? 'active' : '' ?>" href="<?= e(url('/paas')) ?>"><span class="site-submenu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m9 8-4 4 4 4m6-8 4 4-4 4"/></svg></span><span>PAAS (Platform as a Service)</span></a></li>
         </ul>
       </li>
       <li class="nav-item dropdown">
@@ -231,7 +232,7 @@ if ($ogType === 'article') {
         <p>Digital infrastructure, thoughtful design and powerful software for ambitious businesses.</p>
       </div>
       <?php foreach ([
-        '01 / HOSTING' => ['/web-hosting' => 'Web Hosting', '/cloud' => 'Cloud Hosting', '/dedicated-server' => 'Dedicated Servers'],
+        '01 / HOSTING' => ['/web-hosting' => 'Web Hosting', '/cloud' => 'Cloud Hosting', '/dedicated-server' => 'Dedicated Servers', '/paas' => 'PAAS (Platform as a Service)'],
         '02 / DEVELOPMENT' => ['/ai-development' => 'AI Development', '/website-deployment' => 'Website Deployment', '/design' => 'Design & UI/UX', '/website-maintenance-support' => 'Maintenance & Support'],
         '03 / COMPANY' => ['/about' => 'About', '/clients' => 'Our Clients', '/work' => 'Products', '/insights' => 'Insights', '/partner' => 'Become a Partner'],
         '04 / SUPPORT' => ['/support' => 'Customer support', '/report-issue' => 'Report an issue', '/lets-discuss' => 'Contact Us', ($u ? '/account' : '/login') => ($u ? 'My Account' : 'Client Login')],
