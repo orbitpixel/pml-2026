@@ -2454,14 +2454,14 @@ html:has(> body.site-theme > .pml-creative-footer) { background-color: #191b1f; 
 .pml-hero-slider .marketing-hero-box{height:100%}
 .pml-hero-slider h2{margin:0;color:#191b1f;font-size:clamp(2.6rem,5.8vw,5.6rem);line-height:1.02;letter-spacing:-.065em;font-weight:650}
 .pml-hero-slider h2 em{color:#82500b;font-style:normal}
-.pml-slider-controls:not([hidden]){display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}
-.pml-slider-controls button{border:1px solid #b9aa95;background:#f6f0e5;color:#191b1f;border-radius:999px;min-width:44px;min-height:44px;padding:8px 12px;font:inherit;cursor:pointer}
-.pml-slider-controls button:hover{background:#ffc36b}
+.pml-slider-controls:not([hidden]){display:flex;align-items:center;justify-content:center;margin-top:8px}
+.pml-slider-controls button{min-width:44px;min-height:44px;cursor:pointer}
+
 .pml-slider-controls button:focus-visible{outline:2px solid #82500b;outline-offset:3px}
-.pml-slider-dots{display:flex;align-items:center;gap:2px}
+.pml-slider-dots{display:flex;align-items:center;gap:6px;padding:0 8px;border:1px solid #ded4c4;border-radius:999px;background:#f6f0e5}
 .pml-slider-dots button{position:relative;border:0;background:transparent;padding:0}
-.pml-slider-dots button::after{content:"";display:block;width:10px;height:10px;border-radius:50%;background:#a99a85;margin:auto}
-.pml-slider-dots button[aria-current="true"]::after{background:#82500b;width:22px;border-radius:8px}
+.pml-slider-dots button::after{content:"";display:block;width:24px;height:5px;border-radius:999px;background:#b9aa95;margin:auto;transition:background-color .2s,width .2s}
+.pml-slider-dots button[aria-current="true"]::after{background:#82500b;width:36px}.pml-slider-dots button:hover::after{background:#82500b}@media(prefers-reduced-motion:reduce){.pml-slider-dots button::after{transition:none}}
 @media(max-width:991px){.pml-hero-slider h2{font-size:clamp(2.6rem,7vw,4.5rem)}}
 @media(max-width:575px){.pml-hero-slider h2{font-size:clamp(2.2rem,10vw,3.4rem)}.pml-slider-controls:not([hidden]){gap:4px}}
 @media(prefers-reduced-motion:reduce){.pml-hero-slider.is-enhanced .pml-slider-slide{transition:none}}
