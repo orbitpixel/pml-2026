@@ -75,6 +75,14 @@ final class InsightsRepository
             throw new RuntimeException('The insights CSV does not contain any articles.');
         }
 
+        // Insights are appended to the CSV in publication order (oldest first).
+        // Derive the featured flag from the latest row, not the legacy CSV flag.
+        $latestIndex = count($articles) - 1;
+        foreach ($articles as $index => &$article) {
+            $article['featured'] = $index === $latestIndex;
+        }
+        unset($article);
+
         self::$cache = $articles;
         return self::$cache;
     }
@@ -83,7 +91,7 @@ final class InsightsRepository
     {
         $featured = array_values(array_filter(self::all(), static fn(array $article): bool => $article['featured']));
         if (count($featured) !== 1) {
-            throw new RuntimeException('The insights CSV must contain exactly one featured article.');
+            throw new RuntimeException('Exactly one insight must be featured.');
         }
         return $featured[0];
     }
