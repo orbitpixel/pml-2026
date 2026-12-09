@@ -1,11 +1,11 @@
 <section class="cookie-consent" data-cookie-consent role="region" aria-label="Cookie consent" aria-live="polite" aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description" hidden>
   <div class="cookie-consent-copy">
     <h2 id="cookie-consent-title">Your cookie choice</h2>
-    <p id="cookie-consent-description">Essential cookies keep the website secure and working. With your permission, optional Google Analytics cookies help us understand visits to public pages. <a href="<?= e(url('/cookie-policy')) ?>">Read our Cookie Policy</a>. Cancel keeps optional analytics off.</p>
+    <p id="cookie-consent-description">Essential cookies keep the website secure and working. With your permission, optional Google Analytics and Google Tag Manager analytics cookies help us understand visits to public pages. <a href="<?= e(url('/cookie-policy')) ?>">Read our Cookie Policy</a>. Your choice lasts up to 24 hours in this tab. Cancel keeps optional analytics off.</p>
   </div>
   <div class="cookie-consent-actions">
     <button class="cookie-consent-accept" type="button" data-cookie-accept>Accept all</button>
     <button class="cookie-consent-reject" type="button" data-cookie-reject>Cancel</button>
   </div>
 </section>
-<script defer src="<?= e(asset('cookie-consent.js')) ?>" data-ga-id="<?= e($analyticsId ?? '') ?>"></script>
+<script defer src="<?= e(asset('cookie-consent.js')) ?>?v=20261209-session-consent" data-ga-id="<?= e($analyticsId ?? '') ?>" data-gtm-id="<?= e($gtmId ?? '') ?>"></script>
