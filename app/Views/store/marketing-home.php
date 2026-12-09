@@ -3,7 +3,7 @@
     <div class="marketing-hero-copy">
       <p class="site-eyebrow"><span></span> SHARED HOSTING <i></i> CLOUD <i></i> SOFTWARE DEVELOPMENT</p>
       <h1>Big ambitions.<br>Small hosting<br><em>bills.</em></h1>
-      <p class="marketing-hero-description">Launch your website with affordable shared hosting, scale with pay-as-you-go cloud servers, and build your next digital product with Paper Mug Lab.</p>
+      <p class="marketing-hero-description">Affordable web hosting for small businesses, creators and startups in India and the USA. Launch a WordPress website, explore pay-as-you-go cloud servers or plan your next application deployment with Paper Mug Lab.</p>
       <div class="store-hero-actions">
         <a class="btn btn-primary" href="<?= e(url('/web-hosting')) ?>">Explore Hosting</a>
         <a class="store-text-link" href="#services">Explore solutions <span aria-hidden="true">&darr;</span></a>

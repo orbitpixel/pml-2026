@@ -60,7 +60,7 @@
 <header class="paas-hero"><div>
 <p class="site-eyebrow">PAPER MUG LAB / APPLICATION PLATFORMS</p>
 <h1>Deploy applications. <em>Not infrastructure.</em></h1>
-<p>Explore Platform as a Service (PaaS) for your next website, API or software product. Discuss managed runtimes, deployment workflows and scaling requirements with Paper Mug Lab.</p>
+<p>Explore Platform as a Service (PaaS) application hosting for developers and startups in India and the USA. Discuss container deployment, Git workflows, managed runtimes and scaling for your website, API or SaaS product.</p>
 <div class="paas-actions"><a class="btn btn-primary" href="<?= e(url('/lets-discuss')) ?>">Request a PaaS quote</a><a class="btn btn-outline-secondary" href="#paas-how">Explore how it works</a></div>
 <p class="small">Application-first infrastructure · Tailored configuration · Deployment guidance</p>
 </div><svg class="paas-art" viewBox="0 0 460 380" fill="none" aria-hidden="true" focusable="false"><g stroke="#ffc36b" stroke-width="1.5"><path d="M230 28 425 125 230 222 35 125Z" fill="#ffc36b" fill-opacity=".08"/><path d="M35 125v48l195 97 195-97v-48M230 222v48"/><path d="M35 195 230 292 425 195M35 195v42l195 97 195-97v-42M230 292v42" stroke-opacity=".65"/><path d="M230 28v-18M425 125h25M35 125H10" stroke-dasharray="4 5"/><rect x="146" y="83" width="168" height="82" rx="12" fill="#25272c"/><path d="m195 108-18 16 18 16m70-32 18 16-18 16m-25-38-20 44" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="230" cy="334" r="6" fill="#ffc36b"/></g><g fill="#e4e0d9" font-family="monospace" font-size="12"><text x="230" y="365" text-anchor="middle">CODE / RUNTIME / INFRASTRUCTURE</text><text x="52" y="166">01</text><text x="52" y="229">02</text></g></svg></header>
@@ -75,7 +75,7 @@
 <tr><th scope="row">Scaling</th><td>Hardware or additional servers</td><td>Resize or add resources</td><td>Platform-dependent scaling</td></tr>
 <tr><th scope="row">Best for</th><td>Hardware isolation</td><td>Infrastructure flexibility</td><td>Application-focused teams</td></tr>
 </tbody></table></div></section>
-<section class="marketing-plans paas-section paas-capabilities"><div class="marketing-section-heading"><span class="paas-kicker">03 / CAPABILITIES</span><h2>What to look for in a PaaS platform</h2><p>Explore these capabilities during your configuration discussion. Availability is confirmed in your quote.</p></div><div class="paas-feature-grid">
+<section class="marketing-plans paas-section paas-capabilities"><div class="marketing-section-heading"><span class="paas-kicker">03 / CAPABILITIES</span><h2>What to look for in a PaaS hosting platform</h2><p>Explore these capabilities during your configuration discussion. Availability is confirmed in your quote.</p></div><div class="paas-feature-grid">
 <?php foreach ([
 'Application deployment'=>'Discuss source-based or container-based deployment and supported build workflows.',
 'Flexible scaling'=>'Evaluate vertical and horizontal scaling, resource limits and traffic requirements.',
