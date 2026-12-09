@@ -2444,3 +2444,24 @@ html:has(> body.site-theme > .pml-creative-footer) { background-color: #191b1f; 
 .pml-support-hero{margin-bottom:24px}
 @media(max-width:991px){.site-theme .site-main :is(.public-page-hero,.about-hero,.ai-stop-hero,.go-live-hero,.saas-hero,.mobility-hero,.communication-hero,.crm-hero,.ecommerce-hero,.blogs-hero,.discuss-page-hero,.fix-support-hero,.work-page-hero,.client-works-hero,.insights-hero,.issue-report-hero,.legal-policy-hero,.web-hosting-hero,.cl-hero,.ds-hero,.paas-hero,.pml-support-hero){grid-template-columns:minmax(0,1fr);min-height:0}.site-theme .site-main :is(.public-page-hero,.about-hero,.ai-stop-hero,.go-live-hero,.saas-hero,.mobility-hero,.communication-hero,.crm-hero,.ecommerce-hero,.blogs-hero,.discuss-page-hero,.fix-support-hero,.work-page-hero,.client-works-hero,.insights-hero,.issue-report-hero,.legal-policy-hero,.web-hosting-hero,.cl-hero,.ds-hero,.paas-hero,.pml-support-hero) h1{font-size:clamp(2.6rem,7vw,4.5rem)}.site-theme .site-main :is(.public-page-hero,.about-hero,.ai-stop-hero,.go-live-hero,.saas-hero,.mobility-hero,.communication-hero,.crm-hero,.ecommerce-hero,.blogs-hero,.discuss-page-hero,.fix-support-hero,.work-page-hero,.client-works-hero,.insights-hero,.issue-report-hero,.legal-policy-hero,.web-hosting-hero,.cl-hero,.ds-hero,.paas-hero,.pml-support-hero) > svg{max-width:300px}}
 @media(max-width:575px){.site-theme .site-main :is(.public-page-hero,.about-hero,.ai-stop-hero,.go-live-hero,.saas-hero,.mobility-hero,.communication-hero,.crm-hero,.ecommerce-hero,.blogs-hero,.discuss-page-hero,.fix-support-hero,.work-page-hero,.client-works-hero,.insights-hero,.issue-report-hero,.legal-policy-hero,.web-hosting-hero,.cl-hero,.ds-hero,.paas-hero,.pml-support-hero){padding:24px 20px;border-radius:16px;gap:20px}.site-theme .site-main :is(.public-page-hero,.about-hero,.ai-stop-hero,.go-live-hero,.saas-hero,.mobility-hero,.communication-hero,.crm-hero,.ecommerce-hero,.blogs-hero,.discuss-page-hero,.fix-support-hero,.work-page-hero,.client-works-hero,.insights-hero,.issue-report-hero,.legal-policy-hero,.web-hosting-hero,.cl-hero,.ds-hero,.paas-hero,.pml-support-hero) h1{font-size:clamp(2.2rem,10vw,3.4rem)}}
+
+/* Homepage-only promotional carousel, with stacked content when JS is unavailable. */
+.pml-hero-slider .pml-slider-track{display:grid;gap:12px}
+.pml-hero-slider .pml-slider-slide{min-width:0}
+.pml-hero-slider.is-enhanced .pml-slider-track{grid-template-columns:minmax(0,1fr);gap:0}
+.pml-hero-slider.is-enhanced .pml-slider-slide{grid-area:1/1;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.pml-hero-slider.is-enhanced .pml-slider-slide.is-active{visibility:visible;opacity:1;pointer-events:auto}
+.pml-hero-slider .marketing-hero-box{height:100%}
+.pml-hero-slider h2{margin:0;color:#191b1f;font-size:clamp(2.6rem,5.8vw,5.6rem);line-height:1.02;letter-spacing:-.065em;font-weight:650}
+.pml-hero-slider h2 em{color:#82500b;font-style:normal}
+.pml-slider-controls:not([hidden]){display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}
+.pml-slider-controls button{border:1px solid #b9aa95;background:#f6f0e5;color:#191b1f;border-radius:999px;min-width:44px;min-height:44px;padding:8px 12px;font:inherit;cursor:pointer}
+.pml-slider-controls button:hover{background:#ffc36b}
+.pml-slider-controls button:focus-visible{outline:2px solid #82500b;outline-offset:3px}
+.pml-slider-dots{display:flex;align-items:center;gap:2px}
+.pml-slider-dots button{position:relative;border:0;background:transparent;padding:0}
+.pml-slider-dots button::after{content:"";display:block;width:10px;height:10px;border-radius:50%;background:#a99a85;margin:auto}
+.pml-slider-dots button[aria-current="true"]::after{background:#82500b;width:22px;border-radius:8px}
+@media(max-width:991px){.pml-hero-slider h2{font-size:clamp(2.6rem,7vw,4.5rem)}}
+@media(max-width:575px){.pml-hero-slider h2{font-size:clamp(2.2rem,10vw,3.4rem)}.pml-slider-controls:not([hidden]){gap:4px}}
+@media(prefers-reduced-motion:reduce){.pml-hero-slider.is-enhanced .pml-slider-slide{transition:none}}
