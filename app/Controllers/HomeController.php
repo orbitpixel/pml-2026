@@ -52,7 +52,7 @@ final class HomeController extends Controller
     public function sitemap(): void
     {
         $paths = [
-            '/', '/web-hosting', '/cloud', '/dedicated-server', '/ai-development', '/website-deployment', '/design', '/saas', '/mobility', '/business-communication', '/crm', '/ecommerce', '/blogs', '/partner', '/website-maintenance-support', '/clients', '/work',
+            '/', '/web-hosting', '/cloud', '/paas', '/dedicated-server', '/ai-development', '/website-deployment', '/design', '/saas', '/mobility', '/business-communication', '/crm', '/ecommerce', '/blogs', '/partner', '/website-maintenance-support', '/clients', '/work',
             '/about', '/insights', '/lets-discuss', '/report-issue', '/support', '/terms-and-conditions',
             '/refund-policy', '/privacy-policy', '/cookie-policy',
         ];
@@ -110,6 +110,15 @@ final class HomeController extends Controller
                 'serviceType' => 'Web hosting',
                 'offers' => $offers,
             ],
+        ]);
+    }
+
+    public function paas(): void
+    {
+        $this->view('store/paas', [
+            'title' => 'PaaS – Platform as a Service', 'nav' => 'paas',
+            'metaDescription' => 'Explore platform as a service for application deployment, managed runtimes, scaling and migration. Discuss your PaaS requirements with Paper Mug Lab.',
+            'serviceSchema' => ['name' => 'Platform as a Service', 'serviceType' => 'Application platform and deployment enquiries', 'areaServed' => 'Worldwide'],
         ]);
     }
 
