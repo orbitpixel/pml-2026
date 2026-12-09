@@ -52,15 +52,8 @@
 .pml-paas .paas-callout{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;background:radial-gradient(ellipse at 100% 0%,#664c2d,transparent 65%),#191b1f;color:white;border-radius:24px;padding:clamp(28px,6vw,64px)}
 .pml-paas .paas-callout h2{color:inherit;font-size:clamp(1.8rem,4vw,3.4rem);letter-spacing:-.045em}
 .pml-paas .paas-callout p{color:#e4e0d9;margin-bottom:0}
-.pml-paas .paas-faq-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px;align-items:start}
-.pml-paas .paas-faq{border:1px solid var(--paas-line);border-radius:12px;padding:18px 20px;margin-bottom:10px;background:white;color:#191b1f}
-.pml-paas .paas-faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;cursor:pointer;list-style:none}
-.pml-paas .paas-faq summary::-webkit-details-marker{display:none}
-.pml-paas .paas-faq summary::after{content:"+";font-size:1.4rem;color:#82500b;flex:none}
-.pml-paas .paas-faq[open] summary::after{content:"−"}
-.pml-paas .paas-faq p{margin:12px 0 0;color:#4c4b49}
 .pml-paas :is(a,summary,[tabindex]):focus-visible{outline:3px solid #a36b22;outline-offset:4px}
-@media(max-width:991px){.pml-paas .paas-hero,.pml-paas .paas-faq-layout{grid-template-columns:1fr}.pml-paas .paas-art{max-width:360px}.pml-paas .paas-grid,.pml-paas .paas-fit .paas-grid,.pml-paas .paas-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pml-paas .paas-fit .paas-card:last-child{grid-column:1/-1}}
+@media(max-width:991px){.pml-paas .paas-hero{grid-template-columns:1fr}.pml-paas .paas-art{max-width:360px}.pml-paas .paas-grid,.pml-paas .paas-fit .paas-grid,.pml-paas .paas-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pml-paas .paas-fit .paas-card:last-child{grid-column:1/-1}}
 @media(max-width:575px){.pml-paas .paas-grid,.pml-paas .paas-fit .paas-grid,.pml-paas .paas-feature-grid,.pml-paas .paas-callout{grid-template-columns:1fr}.pml-paas .paas-feature:nth-child(n){grid-column:auto}.pml-paas .paas-stack{grid-template-columns:1fr}.pml-paas .paas-actions .btn{width:100%}}
 </style>
 <article class="web-hosting-page pml-paas">
@@ -107,7 +100,7 @@
 <section class="marketing-plans paas-section paas-pricing"><div class="marketing-section-heading"><span class="paas-kicker">06 / PRICING</span><h2>How pricing works</h2><p>Request a tailored estimate based on your application rather than a generic server specification.</p></div><div class="paas-grid"><article class="paas-card"><h3>Compute &amp; runtime</h3><p>CPU, memory, instances and runtime duration.</p></article><article class="paas-card"><h3>Storage &amp; network</h3><p>Database capacity, backups and data transfer.</p></article><article class="paas-card"><h3>Platform &amp; support</h3><p>Management scope, optional services and billing terms.</p></article></div><p class="mt-3">Rates, billing units, taxes and any minimum commitments are confirmed in your quote.</p></section>
 <section class="marketing-plans paas-section paas-audience"><div class="marketing-section-heading"><span class="paas-kicker">07 / BUILT FOR</span><h2>Who is it for?</h2></div><div class="paas-grid"><article class="paas-card"><h3>Developers &amp; startups</h3><p>Focus on building APIs, web applications and new products.</p></article><article class="paas-card"><h3>Agencies &amp; site owners</h3><p>Discuss repeatable deployment and maintenance workflows.</p></article><article class="paas-card"><h3>Teams migrating to cloud</h3><p>Evaluate a platform-based approach to existing applications.</p></article></div></section>
 <section class="paas-callout paas-section"><div><p class="site-eyebrow" style="color:#ffc36b">08 / YOUR NEXT DEPLOYMENT</p><h2>Build with Paper Mug Lab.</h2><p>Tell us what you want to deploy. We will discuss your requirements, platform options and next steps.</p></div><a class="btn btn-light" href="<?= e(url('/lets-discuss')) ?>">Talk to us</a></section>
-<section class="marketing-plans paas-section paas-faq-layout"><div class="marketing-section-heading"><span class="paas-kicker">09 / QUESTIONS</span><h2>Frequently asked questions</h2><p>Everything you need to know before planning your application platform.</p></div><div><?php foreach ([
+<section class="marketing-plans paas-section pml-faq-layout"><div class="marketing-section-heading"><span class="pml-faq-kicker">09 / QUESTIONS</span><h2>Frequently asked questions</h2><p>Everything you need to know before planning your application platform.</p></div><div><?php foreach ([
 'What is PaaS?'=>'Platform as a Service provides an application environment that abstracts some infrastructure management. The provider and customer responsibilities depend on the service.',
 'Which languages and frameworks are supported?'=>'Share your stack and required versions. Compatibility is confirmed before ordering.',
 'Can I deploy from Git?'=>'Git-based deployment can be discussed as part of your platform requirements.',
@@ -116,5 +109,5 @@
 'How is PaaS priced?'=>'Pricing is quoted based on resources, platform features and support requirements.',
 'Is a free trial available?'=>'Trial availability has not been established. Ask about evaluation options during your enquiry.',
 'Should I choose PaaS or cloud hosting?'=>'Choose PaaS when application-focused workflows are the priority, or cloud hosting when you need greater infrastructure control.'
-] as $q=>$a): ?><details class="paas-faq"><summary><?= e($q) ?></summary><p><?= e($a) ?></p></details><?php endforeach; ?></div></section>
+] as $q=>$a): ?><details class="pml-faq"><summary><?= e($q) ?></summary><p><?= e($a) ?></p></details><?php endforeach; ?></div></section>
 </article>
