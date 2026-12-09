@@ -2358,3 +2358,17 @@ html:has(> body.site-theme > .pml-creative-footer) { background-color: #191b1f; 
 .site-theme .pml-creative-footer a.pml-footer-social-icon { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid #55565a; border-radius:50%; color:#e4e0d9 !important; text-decoration:none; }
 .pml-footer-social-icon svg { width:19px; height:19px; }
 .site-theme .pml-creative-footer a.pml-footer-social-icon:hover { color:#191b1f !important; background:#ffc36b; border-color:#ffc36b; text-decoration:none; }
+
+/* Shared editorial FAQ — based on the PaaS landing page. */
+.site-theme .pml-faq-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px;align-items:start}
+.site-theme .pml-faq-layout .marketing-section-heading{display:block;text-align:left;margin:0;max-width:75ch}
+.site-theme .pml-faq-layout .marketing-section-heading h2{font-size:clamp(1.8rem,3.5vw,3.2rem);letter-spacing:-.045em;line-height:1.1;margin:10px 0}
+.site-theme .pml-faq-kicker{display:inline-block;color:#82500b;font:600 .75rem/1.5 "IBM Plex Mono",monospace;letter-spacing:.09em;margin-bottom:12px}
+.site-theme .pml-faq{border:1px solid #dedad2;border-radius:12px;padding:18px 20px;margin:0 0 10px;background:#fff;color:#191b1f;min-width:0}
+.site-theme .pml-faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;cursor:pointer;list-style:none}
+.site-theme .pml-faq summary::-webkit-details-marker{display:none}
+.site-theme .pml-faq summary::after{content:"+";font-size:1.4rem;color:#82500b;flex:none}
+.site-theme .pml-faq[open] summary::after{content:"−"}
+.site-theme .pml-faq p{margin:12px 0 0!important;color:#4c4b49;line-height:1.65}
+.site-theme .pml-faq summary:focus-visible{outline:3px solid #a36b22;outline-offset:4px}
+@media(max-width:991px){.site-theme .pml-faq-layout{grid-template-columns:1fr;gap:20px}}
