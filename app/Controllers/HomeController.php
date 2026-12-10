@@ -28,6 +28,7 @@ final class HomeController extends Controller
         ]);
     }
 
+    public function legacyPrivacyPolicy(): never { $this->redirectPermanent('/privacy-policy'); }
     public function legacyAiStop(): never { $this->redirectPermanent('/ai-development'); }
     public function legacyGoLive(): never { $this->redirectPermanent('/website-deployment'); }
     public function legacyFixSupport(): never { $this->redirectPermanent('/website-maintenance-support'); }
