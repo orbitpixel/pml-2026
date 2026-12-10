@@ -80,7 +80,6 @@
 </style>
 <article class="web-hosting-page ds-page">
 <header class="ds-hero"><div class="ds-hero-copy">
-<p class="site-eyebrow"><span></span> PAPER MUG LAB / DEDICATED INFRASTRUCTURE</p>
 <h1>Dedicated server hosting. Unlimited ambition.</h1>
 <p>Explore dedicated server configurations for your applications, websites and demanding workloads. Get a tailored quote based on your hardware, location and management requirements.</p>
 <div class="ds-hero-actions"><a class="btn btn-primary" href="#dedicated-plans">Explore plans</a>
