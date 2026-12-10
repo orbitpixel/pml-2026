@@ -126,6 +126,10 @@ final class InsightsRepository
 
     // Editorial clusters: canonical service paths and curated article relationships.
     private const CLUSTERS = [
+        'building-with-ai-engineering' => [['/ai-development', '/website-deployment'], ['ai-assisted-software-development', 'building-ai-applications-that-solve-problems']],
+        'building-ai-applications-that-solve-problems' => [['/ai-development', '/saas'], ['ai-agents-small-businesses', 'building-with-ai-engineering']],
+        'react-for-a-website' => [['/saas', '/website-deployment'], ['javascript-async-await-dos-and-donts', 'website-performance-why-slow']],
+        'website-performance-why-slow' => [['/website-maintenance-support', '/web-hosting'], ['react-for-a-website', 'shared-hosting-vs-cloud-hosting']],
         'shared-hosting-vs-cloud-hosting' => [['/web-hosting/starter-hosting', '/cloud'], ['cloud-cost-optimization-small-businesses', 'ai-powered-web-hosting']],
         'website-security-tips-small-businesses' => [['/website-maintenance-support', '/web-hosting/small-business-hosting'], ['website-cybersecurity-incident-response', 'wordpress-automation-small-business']],
         'javascript-async-await-dos-and-donts' => [['/saas', '/website-deployment'], ['ai-assisted-software-development']],
