@@ -1,7 +1,6 @@
 <div class="saas-page">
   <section class="saas-hero">
     <div class="saas-hero-copy">
-      <p class="site-eyebrow"><span></span> SAAS PRODUCT DEVELOPMENT</p>
       <h1>Build a SaaS product<br><em>ready to scale.</em></h1>
       <p class="saas-hero-description">We design and develop secure, maintainable SaaS platforms for ambitious businesses—from the first working product through subscriptions, integrations, analytics and ongoing growth.</p>
       <div class="store-hero-actions">
