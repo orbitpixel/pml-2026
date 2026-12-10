@@ -129,13 +129,13 @@ final class InsightsRepository
 
     // Editorial clusters: canonical service paths and curated article relationships.
     private const CLUSTERS = [
-        'shared-hosting-vs-cloud-hosting' => [['/starter-hosting', '/cloud'], ['cloud-cost-optimization-small-businesses', 'ai-powered-web-hosting']],
-        'website-security-tips-small-businesses' => [['/website-maintenance-support', '/small-business-hosting'], ['website-cybersecurity-incident-response', 'wordpress-automation-small-business']],
+        'shared-hosting-vs-cloud-hosting' => [['/web-hosting/starter-hosting', '/cloud'], ['cloud-cost-optimization-small-businesses', 'ai-powered-web-hosting']],
+        'website-security-tips-small-businesses' => [['/website-maintenance-support', '/web-hosting/small-business-hosting'], ['website-cybersecurity-incident-response', 'wordpress-automation-small-business']],
         'javascript-async-await-dos-and-donts' => [['/saas', '/website-deployment'], ['ai-assisted-software-development']],
-        'cloud-cost-optimization-small-businesses' => [['/cloud', '/startup-hosting'], ['shared-hosting-vs-cloud-hosting', 'ai-powered-web-hosting']],
+        'cloud-cost-optimization-small-businesses' => [['/cloud', '/web-hosting/startup-hosting'], ['shared-hosting-vs-cloud-hosting', 'ai-powered-web-hosting']],
         'ai-powered-web-hosting' => [['/web-hosting', '/cloud'], ['cloud-cost-optimization-small-businesses', 'website-security-tips-small-businesses']],
         'ai-agents-small-businesses' => [['/ai-development', '/saas'], ['ai-assisted-software-development']],
-        'wordpress-automation-small-business' => [['/wordpress-hosting', '/website-maintenance-support'], ['website-security-tips-small-businesses', 'website-cybersecurity-incident-response']],
+        'wordpress-automation-small-business' => [['/web-hosting/wordpress-hosting', '/website-maintenance-support'], ['website-security-tips-small-businesses', 'website-cybersecurity-incident-response']],
         'website-cybersecurity-incident-response' => [['/website-maintenance-support', '/web-hosting'], ['website-security-tips-small-businesses', 'wordpress-automation-small-business']],
         'ai-assisted-software-development' => [['/ai-development', '/website-deployment'], ['javascript-async-await-dos-and-donts', 'ai-agents-small-businesses']],
     ];
@@ -147,11 +147,11 @@ final class InsightsRepository
         '/website-deployment' => 'Website and application deployment',
         '/ai-development' => 'AI application development',
         '/paas' => 'Application platform hosting (PaaS)',
-        '/wordpress-hosting' => 'WordPress hosting',
-        '/starter-hosting' => 'Starter web hosting',
-        '/small-business-hosting' => 'Small business hosting',
-        '/php-hosting' => 'PHP and MySQL hosting',
-        '/startup-hosting' => 'Startup hosting',
+        '/web-hosting/wordpress-hosting' => 'WordPress hosting',
+        '/web-hosting/starter-hosting' => 'Starter web hosting',
+        '/web-hosting/small-business-hosting' => 'Small business hosting',
+        '/web-hosting/php-hosting' => 'PHP and MySQL hosting',
+        '/web-hosting/startup-hosting' => 'Startup hosting',
     ];
     private const CATEGORY_SERVICES = [
         'cloud' => ['/cloud', '/web-hosting'],
