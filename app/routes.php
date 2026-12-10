@@ -57,6 +57,7 @@ $r->post('/report-issue', [HomeController::class, 'submitIssueReport']);
 $r->get('/support', [HomeController::class, 'support']);
 $r->get('/terms-and-conditions', [HomeController::class, 'terms']);
 $r->get('/refund-policy', [HomeController::class, 'refundPolicy']);
+$r->get('/privacy-policy.php', [HomeController::class, 'legacyPrivacyPolicy']);
 $r->get('/privacy-policy', [HomeController::class, 'privacyPolicy']);
 $r->get('/cookie-policy', [HomeController::class, 'cookiePolicy']);
 
