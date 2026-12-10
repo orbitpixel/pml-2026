@@ -1,4 +1,32 @@
 slug,category,category_label,category_title,label,title,summary,featured,content
+building-with-ai-engineering,ai,ARTIFICIAL INTELLIGENCE,Artificial Intelligence,AI Engineering,Building with AI doesn’t mean ignoring engineering.,"AI can accelerate development, but the resulting application still needs thoughtful architecture, testing, security, performance and maintainability.",0,"AI coding tools can help turn an idea into a working prototype quickly. They can generate interfaces, connect APIs and suggest implementation details. But producing code is only one part of building a dependable product.
+
+An application still needs an architecture that fits its purpose. Data flows, permissions, error handling and integrations need to be understood as a system, not just as separate generated files. Without that context, a feature that looks complete can behave unpredictably when real users and real data arrive.
+
+Engineering practice remains essential: review changes, test important paths, protect sensitive information, measure performance and make failures observable. AI can support the work, but people still need to decide what should be built and verify that it works.
+
+The useful question is not whether AI was involved. It is whether the product solves a real problem and can be operated, improved and maintained responsibly."
+building-ai-applications-that-solve-problems,ai,AI,AI & Application Engineering,AI,Building AI Applications That Actually Solve Problems,AI is useful when it solves a real user or business problem.,0,"An AI feature should start with a problem, not with a model. Identify who has the problem, what they are trying to accomplish and where the current process falls short. That gives the team a way to judge whether AI is appropriate at all.
+
+Then define what a good result means. Is the feature helping someone find information, summarize material or complete a repetitive task? Decide how users will review the result, what happens when the system is uncertain and when a person should take over.
+
+Prototype the smallest useful workflow and test it with realistic examples. Measure usefulness and failure modes alongside response quality, latency and operating cost. A demo can look impressive while leaving the underlying task just as difficult.
+
+The best AI applications fit into an existing product journey. They make a specific task easier without hiding limitations or adding complexity that users do not need."
+react-for-a-website,development,DEVELOPMENT,Building Better Applications,FRONTEND,When Should You Use React for a Website?,Understand when a React-based frontend makes sense—and when it doesn’t.,0,"React can be a good fit when an interface has many interactive states, reusable components or a substantial client-side workflow. It is commonly useful for application-like experiences where parts of the page update frequently without a full navigation.
+
+For a mostly informational site, a simpler server-rendered approach may be easier to build, faster to load and less demanding to maintain. Adding a framework brings build tooling, dependencies and architectural choices that should earn their place.
+
+Consider the team’s experience, the content model, accessibility needs, performance budget and how the site will be maintained. Also decide which pages truly need rich interaction; a project can use different rendering strategies where appropriate.
+
+Choose React because the product needs its strengths—not because every modern website must use the same stack. The best choice is the one that meets user needs while keeping delivery and future changes practical."
+website-performance-why-slow,quality,QUALITY,Performance & Quality,WEB VITALS,Why Your Website Feels Slow,Common technical causes behind slow websites and where to start looking.,0,"A slow website can have several causes: large images, render-blocking assets, expensive scripts, slow server responses or third-party services. The experience may also differ between a fast desktop connection and a mobile device.
+
+Measure before changing things. Use browser performance tools and real-user data where available to identify whether the delay happens before the first response, during rendering or after the page becomes interactive. Check the pages and tasks users care about most.
+
+Optimize the source of the delay. That may mean resizing images, loading nonessential code later, reducing expensive work, improving caching or investigating database and server behavior. Avoid adding optimization layers without evidence that they address the bottleneck.
+
+Recheck the same measurements after changes and test on representative devices and connections. Performance work is most useful when it improves a meaningful user task and stays healthy as the product changes."
 "shared-hosting-vs-cloud-hosting","cloud","CLOUD COMPUTING","Cloud Computing","Cloud Computing","Shared Hosting vs Cloud Hosting: Which Should You Choose?","Compare shared and cloud hosting costs, scalability, management and reliability to choose the right infrastructure for your website or application.","1","Shared hosting is often the simplest starting point for a small business website, while cloud hosting can provide more control and flexibility for applications with changing resource requirements. The right choice depends on your workload, budget and ability to manage infrastructure.
 
 What is shared hosting? Multiple websites use resources on a common hosting environment. The provider typically manages the underlying server, and customers manage their website through a control panel. This can be a practical option for portfolios, informational websites and modest WordPress installations. Check CPU, memory, storage, bandwidth and backup limits before purchasing.
