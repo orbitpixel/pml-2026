@@ -1,7 +1,6 @@
 <div class="mobility-page">
   <section class="mobility-hero">
     <div class="mobility-hero-copy">
-      <p class="site-eyebrow"><span></span> MOBILITY PLATFORM DEVELOPMENT</p>
       <h1>Software for<br><em>moving people.</em></h1>
       <p class="mobility-hero-description">We develop mobility and transportation platforms that connect customers, drivers, vehicles, fleets and operations in reliable digital experiences.</p>
       <div class="store-hero-actions">
