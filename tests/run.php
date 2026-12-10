@@ -27,7 +27,7 @@ ob_start();
 $seoController->sitemap();
 $sitemapOutput = (string) ob_get_clean();
 check('robots endpoint permits public crawling, blocks admin, and links sitemap', str_contains($robotsOutput, 'User-agent: *') && str_contains($robotsOutput, 'Disallow: /admin') && str_contains($robotsOutput, 'Sitemap: https://localhost/pml-website/sitemap.xml'), true);
-check('sitemap emits clean SEO URLs for public pages and insight articles', str_starts_with($sitemapOutput, '<?xml version="1.0" encoding="UTF-8"?>') && str_contains($sitemapOutput, '<loc>https://localhost/pml-website/</loc>') && str_contains($sitemapOutput, '/web-hosting</loc>') && str_contains($sitemapOutput, '/ai-development</loc>') && str_contains($sitemapOutput, '/about</loc>') && str_contains($sitemapOutput, '/clients</loc>') && !str_contains($sitemapOutput, '/works</loc>') && !str_contains($sitemapOutput, '.php</loc>') && str_contains($sitemapOutput, '/insights/building-ai-applications-that-solve-problems</loc>') && str_ends_with(trim($sitemapOutput), '</urlset>'), true);
+check('sitemap emits clean SEO URLs for public pages and insight articles', str_starts_with($sitemapOutput, '<?xml version="1.0" encoding="UTF-8"?>') && str_contains($sitemapOutput, '<loc>https://localhost/pml-website/</loc>') && str_contains($sitemapOutput, '/web-hosting</loc>') && str_contains($sitemapOutput, '/ai-development</loc>') && str_contains($sitemapOutput, '/about</loc>') && str_contains($sitemapOutput, '/clients</loc>') && !str_contains($sitemapOutput, '/works</loc>') && !str_contains($sitemapOutput, '.php</loc>') && str_contains($sitemapOutput, '/insights/' . I::featured()['slug'] . '</loc>') && str_ends_with(trim($sitemapOutput), '</urlset>'), true);
 
 echo "TaxService\n";
 $percentCoupon = ['discount_type' => 'percentage', 'discount_value' => '10.00'];
@@ -146,6 +146,19 @@ $latest = $articles[count($articles) - 1];
 check('latest appended insight is featured automatically', $featured['slug'], $latest['slug']);
 check('detail lookup returns CSV article content', I::findBySlug($latest['slug']), $latest);
 check('unknown insight slug is not found', I::findBySlug('missing-insight'), null);
+$clusterRoutes = file_get_contents(BASE_PATH . '/app/routes.php');
+foreach ($articles as $article) {
+    $links = I::serviceLinks($article);
+    foreach ($links as $path => $label) {
+        check('cluster service route exists: ' . $path, str_contains($clusterRoutes, "'" . $path . "'"), true);
+    }
+    $related = I::related($article);
+    $relatedSlugs = array_column($related, 'slug');
+    check('related insights exclude self and duplicates: ' . $article['slug'], !in_array($article['slug'], $relatedSlugs, true) && count($relatedSlugs) === count(array_unique($relatedSlugs)) && count($relatedSlugs) <= 2, true);
+}
+check('hosting cluster includes relevant guides', count(I::forService('/web-hosting')) > 0 && count(I::forService('/web-hosting')) <= 3, true);
+check('unknown service has no recommendations', I::forService('/missing-service'), []);
+
 $listHtml = App\Core\View::capture('store/insights', ['featured' => $featured, 'groups' => $groups]);
 check('insights list renders every non-featured article', substr_count($listHtml, 'class="insights-article-card"'), count($articles) - 1);
 $detailHtml = App\Core\View::capture('store/insight', ['insight' => $latest]);
