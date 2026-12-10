@@ -56,6 +56,8 @@ final class HomeController extends Controller
             '/about', '/insights', '/lets-discuss', '/report-issue', '/support', '/terms-and-conditions',
             '/refund-policy', '/privacy-policy', '/cookie-policy',
         ];
+        $paths[] = '/tools';
+        foreach (\App\Services\FreeTools::PAGES as $slug => $tool) { $paths[] = '/tools/' . $slug; }
         foreach (InsightsRepository::all() as $article) {
             $paths[] = '/insights/' . rawurlencode($article['slug']);
         }
@@ -68,6 +70,29 @@ final class HomeController extends Controller
             echo '  <url><loc>' . htmlspecialchars(url($path), ENT_XML1 | ENT_QUOTES, 'UTF-8') . '</loc></url>' . "\n";
         }
         echo "</urlset>\n";
+    }
+
+    public function tools(): void
+    {
+        $this->view('store/tools', ['title' => 'Free Website and Developer Tools', 'nav' => 'tools', 'metaDescription' => 'Free DNS, SSL, SEO metadata and JSON utilities for website owners and developers.', 'toolSlug' => '']);
+    }
+
+    public function tool(string $slug): void
+    {
+        $page = \App\Services\FreeTools::PAGES[$slug] ?? null;
+        if (!$page) { http_response_code(404); echo 'Tool not found'; return; }
+        $this->view('store/tools', ['title' => $page[0], 'nav' => 'tools', 'metaDescription' => $page[1], 'toolSlug' => $slug]);
+    }
+
+    public function toolCertificate(): void
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        $last = (int) ($_SESSION['pml_tls_check'] ?? 0);
+        if (time() - $last < 10) { http_response_code(429); echo json_encode(['error' => 'Wait 10 seconds before checking again.']); return; }
+        $_SESSION['pml_tls_check'] = time();
+        $host = $_POST['domain'] ?? '';
+        echo json_encode(\App\Services\FreeTools::certificate(is_string($host) ? $host : ''));
     }
 
     public function plans(): void
