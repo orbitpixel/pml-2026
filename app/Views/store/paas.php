@@ -58,7 +58,6 @@
 </style>
 <article class="web-hosting-page pml-paas">
 <header class="paas-hero"><div>
-<p class="site-eyebrow">PAPER MUG LAB / APPLICATION PLATFORMS</p>
 <h1>Deploy applications. <em>Not infrastructure.</em></h1>
 <p>Explore Platform as a Service (PaaS) application hosting for developers and startups in India and the USA. Discuss container deployment, Git workflows, managed runtimes and scaling for your website, API or SaaS product.</p>
 <div class="paas-actions"><a class="btn btn-primary" href="<?= e(url('/lets-discuss')) ?>">Request a PaaS quote</a><a class="btn btn-outline-secondary" href="#paas-how">Explore how it works</a></div>
