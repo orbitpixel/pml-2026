@@ -34,3 +34,13 @@ RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
   Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
 </IfModule>
 
+
+# Cache static assets only; never cache personalized HTML or checkout responses here.
+<IfModule mod_headers.c>
+  <FilesMatch "\\.(css|js|svg|png|jpe?g|webp|ico|woff2?)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml text/xml image/svg+xml
+</IfModule>

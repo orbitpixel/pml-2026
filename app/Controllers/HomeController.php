@@ -122,13 +122,12 @@ final class HomeController extends Controller
     private function hostingLanding(string $slug): void
     {
         $page = \App\Services\HostingLandingPages::PAGES[$slug];
-        $plans = Plan::active();
-        $starter = $slug === 'starter-hosting' ? \App\Services\HostingLandingPages::starterOffer($plans) : [];
+        $starter = $slug === 'starter-hosting' ? \App\Services\HostingLandingPages::starterOffer(Plan::active()) : [];
         $this->view('store/hosting-landing', [
             'title' => $page[0], 'nav' => 'web-hosting', 'canonicalUrl' => '/web-hosting/' . $slug,
             'metaDescription' => $page[2], 'landing' => $page, 'landingSlug' => $slug,
             'starterPlans' => $starter,
-            'taxNote' => SettingsService::taxEnabled() ? (SettingsService::taxMode() === 'inclusive' ? 'Prices include GST.' : 'GST is calculated at checkout.') : null,
+            'taxNote' => $starter && SettingsService::taxEnabled() ? (SettingsService::taxMode() === 'inclusive' ? 'Prices include GST.' : 'GST is calculated at checkout.') : null,
             'serviceSchema' => ['name' => $page[0], 'serviceType' => 'Shared web hosting'],
         ]);
     }
