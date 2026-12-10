@@ -249,23 +249,24 @@ if ($ogType === 'article') {
   </div>
 </footer>
 <?php require BASE_PATH . '/app/Views/partials/cookie-consent.php'; ?>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart;
+window.addEventListener('load', function(){
+Tawk_LoadStart=new Date();
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
 s1.async=true;
 s1.src='https://embed.tawk.to/68d7eac38155481949a44876/1j65mq3mh';
 s1.charset='UTF-8';
 s1.setAttribute('crossorigin','*');
 s0.parentNode.insertBefore(s1,s0);
-})();
+}, {once:true});
 </script>
 <!--End of Tawk.to Script-->
 <script>
-(function () {
+document.addEventListener('DOMContentLoaded', function () {
   if (typeof bootstrap !== 'undefined' && bootstrap.Dropdown) return;
   var toggles = document.querySelectorAll('[data-bs-toggle="dropdown"]');
   toggles.forEach(function (toggle) {
@@ -294,7 +295,7 @@ s0.parentNode.insertBefore(s1,s0);
       });
     }
   });
-})();
+}, {once:true});
 </script>
 
 </body></html>
