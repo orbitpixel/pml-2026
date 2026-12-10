@@ -146,6 +146,15 @@ $starter = ['name' => 'Spark', 'price' => '500.00', 'duration_value' => 1, 'dura
 check('annual starter offer matches exact price and duration', count(\App\Services\HostingLandingPages::starterOffer([$starter])), 1);
 check('monthly starter offer is not advertised as annual', \App\Services\HostingLandingPages::starterOffer([array_replace($starter, ['duration_unit' => 'month'])]), []);
 echo "InsightsRepository\n";
+$performanceSlugs = ['improve-core-web-vitals', 'wordpress-speed-optimization', 'php-mysql-performance-optimization', 'react-website-performance-optimization', 'reduce-server-response-time-ttfb', 'cdn-website-caching-guide'];
+$performancePillar = I::findBySlug('website-performance-why-slow');
+check('performance pillar links all six guides', array_column(I::related($performancePillar), 'slug'), $performanceSlugs);
+foreach ($performanceSlugs as $slug) {
+    $guide = I::findBySlug($slug);
+    check('performance guide links pillar: ' . $slug, $guide !== null && in_array('website-performance-why-slow', array_column(I::related($guide), 'slug'), true), true);
+    check('performance guide sitemap and cover: ' . $slug, str_contains($sitemapOutput, '/insights/' . $slug . '</loc>') && is_file(BASE_PATH . '/content/insight-images/' . $slug . '.svg'), true);
+}
+
 $articles = I::all();
 $groups = I::grouped();
 $featured = I::featured();
@@ -163,7 +172,7 @@ foreach ($articles as $article) {
     }
     $related = I::related($article);
     $relatedSlugs = array_column($related, 'slug');
-    check('related insights exclude self and duplicates: ' . $article['slug'], !in_array($article['slug'], $relatedSlugs, true) && count($relatedSlugs) === count(array_unique($relatedSlugs)) && count($relatedSlugs) <= 2, true);
+    check('related insights exclude self and duplicates: ' . $article['slug'], !in_array($article['slug'], $relatedSlugs, true) && count($relatedSlugs) === count(array_unique($relatedSlugs)) && count($relatedSlugs) <= ($article['slug'] === 'website-performance-why-slow' ? 6 : 2), true);
 }
 check('hosting cluster includes relevant guides', count(I::forService('/web-hosting')) > 0 && count(I::forService('/web-hosting')) <= 3, true);
 check('unknown service has no recommendations', I::forService('/missing-service'), []);
