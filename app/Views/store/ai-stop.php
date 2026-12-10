@@ -1,7 +1,6 @@
 <div class="ai-stop-page">
   <section class="ai-stop-hero">
     <div class="ai-stop-hero-copy">
-      <p class="site-eyebrow"><span></span> AI APPLICATION ENGINEERING</p>
       <h1>AI application development.<br><em>Build it. Fix it.<br>Improve it.</em></h1>
       <p class="ai-stop-hero-description">AI applications move fast. Codebases, integrations and production systems can get complicated just as quickly. We help you build AI products, fix existing ones, review AI-generated code and keep applications running.</p>
       <div class="store-hero-actions">
