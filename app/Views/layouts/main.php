@@ -69,6 +69,7 @@ if (!empty($serviceSchema) && is_array($serviceSchema)) {
 }
 // Use one breadcrumb trail for both visible navigation and structured data.
 $publicLabels = [
+    '/tools' => 'Free Tools',
     '/web-hosting' => 'Web Hosting', '/cloud' => 'Cloud Hosting', '/dedicated-server' => 'Dedicated Servers', '/paas' => 'PaaS',
     '/about' => 'About', '/ai-development' => 'AI Development', '/website-deployment' => 'Website Deployment',
     '/design' => 'Design', '/saas' => 'SaaS', '/mobility' => 'Mobility', '/business-communication' => 'Business Communication',
@@ -83,6 +84,8 @@ if (!$isPrivatePage && http_response_code() < 400) {
         $breadcrumbs = [['Home', url('/')], [$publicLabels[$path], $pageUrl]];
     } elseif (preg_match('#^/web-hosting/([^/]+)$#D', $path, $match) && isset(\App\Services\HostingLandingPages::PAGES[$match[1]])) {
         $breadcrumbs = [['Home', url('/')], ['Web Hosting', canonical_url('/web-hosting')], [\App\Services\HostingLandingPages::PAGES[$match[1]][0], $pageUrl]];
+    } elseif (preg_match('#^/tools/([^/]+)$#D', $path, $match) && isset(\App\Services\FreeTools::PAGES[$match[1]])) {
+        $breadcrumbs = [['Home', url('/')], ['Free Tools', canonical_url('/tools')], [\App\Services\FreeTools::PAGES[$match[1]][0], $pageUrl]];
     } elseif ($ogType === 'article' && str_starts_with($path, '/insights/')) {
         $breadcrumbs = [['Home', url('/')], ['Insights', canonical_url('/insights')], [(string) $title, $pageUrl]];
     }
@@ -243,7 +246,7 @@ if ($ogType === 'article') {
       <?php foreach ([
         '01 / HOSTING' => ['/web-hosting' => 'Web Hosting', '/cloud' => 'Cloud Hosting', '/dedicated-server' => 'Dedicated Servers', '/paas' => 'PAAS (Platform as a Service)'],
         '02 / DEVELOPMENT' => ['/ai-development' => 'AI Development', '/website-deployment' => 'Website Deployment', '/design' => 'Design & UI/UX', '/website-maintenance-support' => 'Maintenance & Support'],
-        '03 / COMPANY' => ['/about' => 'About', '/clients' => 'Our Clients', '/work' => 'Products', '/insights' => 'Insights', '/partner' => 'Become a Partner'],
+        '03 / COMPANY' => ['/about' => 'About', '/clients' => 'Our Clients', '/work' => 'Products', '/insights' => 'Insights', '/tools' => 'Free Tools', '/partner' => 'Become a Partner'],
         '04 / SUPPORT' => ['/support' => 'Customer support', '/report-issue' => 'Report an issue', '/lets-discuss' => 'Contact Us', ($u ? '/account' : '/login') => ($u ? 'My Account' : 'Client Login')],
       ] as $group => $links): ?>
         <nav class="pml-footer-nav" aria-label="<?= e(substr($group, 5)) ?>">
