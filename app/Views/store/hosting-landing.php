@@ -26,7 +26,6 @@ $icons = ['M4 12h16M12 4v16M5 5h14v14H5z','M12 3l8 4v5c0 5-8 9-8 9s-8-4-8-9V7z M
 </style>
 <article class="web-hosting-page pml-hosting-creative">
   <header class="marketing-hero pml-minimal-hero"><div class="marketing-hero-box"><div class="marketing-hero-copy">
-    <p class="site-eyebrow"><span></span> PAPER MUG LAB / HOSTING</p>
     <?php $heroWords = explode(' ', rtrim($landing[1], '.'), 3); ?>
     <h1><?= e(implode(' ', array_slice($heroWords, 0, 2))) ?><br><em><?= e($heroWords[2] ?? '') ?>.</em></h1>
     <p class="marketing-hero-description"><?= e($landing[3]) ?></p>
@@ -55,11 +54,11 @@ $icons = ['M4 12h16M12 4v16M5 5h14v14H5z','M12 3l8 4v5c0 5-8 9-8 9s-8-4-8-9V7z M
     </section>
   <?php endif; ?>
   <section class="pml-landing-section pml-why-panel" aria-labelledby="landing-why">
-    <div><p class="pml-landing-kicker">01 / WHY</p><h2 id="landing-why"><?= e($whyTitle) ?></h2></div>
+    <div><h2 id="landing-why">Why choose <?= e($landing[0]) ?>?</h2><p><?= e($whyTitle) ?></p></div>
     <p><?= e($whyCopy) ?></p>
   </section>
   <section class="pml-landing-section" aria-labelledby="landing-what">
-    <p class="pml-landing-kicker">02 / WHAT</p><h2 id="landing-what">What to look for in your hosting plan</h2>
+    <h2 id="landing-what">What to look for in your hosting plan</h2>
     <div class="pml-feature-grid">
       <?php foreach ($landing[4] as $i => [$heading, $copy]): ?>
         <div class="pml-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="<?= e($icons[$i]) ?>"/></svg><h3 class="h5"><?= e($heading) ?></h3><p class="mb-0"><?= e($copy) ?></p></div>
@@ -67,7 +66,7 @@ $icons = ['M4 12h16M12 4v16M5 5h14v14H5z','M12 3l8 4v5c0 5-8 9-8 9s-8-4-8-9V7z M
     </div>
   </section>
   <section class="pml-landing-section" aria-labelledby="landing-where">
-    <p class="pml-landing-kicker">03 / WHERE</p><h2 id="landing-where">Where this hosting fits</h2>
+    <h2 id="landing-where">Where this hosting fits</h2>
     <div class="pml-use-grid">
       <?php foreach ($uses as $use): ?><div class="pml-use"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14l3 3 5-5"/></svg><h3 class="h6 mb-0"><?= e($use) ?></h3></div><?php endforeach; ?>
     </div>
