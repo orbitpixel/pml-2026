@@ -45,6 +45,7 @@
       result.textContent = JSON.stringify(data, null, 2);
       result.hidden = false;
       status.textContent = 'Check complete.';
+      window.pmlTrack?.('tool_usage', form.dataset.tool);
     } catch (error) {
       status.textContent = error.message || 'Unable to complete the check.';
     } finally { button.disabled = false; }

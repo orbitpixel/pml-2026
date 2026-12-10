@@ -58,7 +58,7 @@ $emailShare = 'mailto:?subject=' . rawurlencode($shareTitle) . '&body=' . rawurl
       <?php endforeach; ?>
       <?php $serviceLinks = \App\Services\InsightsRepository::serviceLinks($insight); ?>
       <?php if ($serviceLinks): ?>
-        <p>Explore relevant services: <?php $separator = ''; foreach ($serviceLinks as $path => $label): ?><?= e($separator) ?><a class="text-decoration-underline" href="<?= e(url($path)) ?>"><?= e($label) ?></a><?php $separator = ' · '; endforeach; ?>.</p>
+        <p>Explore relevant services: <?php $separator = ''; foreach ($serviceLinks as $path => $label): ?><?= e($separator) ?><a class="text-decoration-underline" data-pml-service="<?= e(str_starts_with($path, '/web-hosting') ? 'hosting' : ($path === '/cloud' ? 'cloud' : ($path === '/website-maintenance-support' ? 'maintenance' : (in_array($path, ['/ai-development','/saas','/website-deployment'], true) ? 'development' : 'other')))) ?>" href="<?= e(url($path)) ?>"><?= e($label) ?></a><?php $separator = ' · '; endforeach; ?>.</p>
       <?php endif; ?>
       <?php $relatedInsights = \App\Services\InsightsRepository::related($insight); ?>
       <?php if ($relatedInsights): ?>

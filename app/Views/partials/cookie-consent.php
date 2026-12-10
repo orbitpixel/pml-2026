@@ -1,3 +1,8 @@
+<?php
+$leadEvent = $_SESSION['pml_lead_event'] ?? '';
+unset($_SESSION['pml_lead_event']);
+if (!in_array($leadEvent, ['cloud','dedicated_server','partner','project'], true)) $leadEvent = '';
+?>
 <section class="cookie-consent" data-cookie-consent role="region" aria-label="Cookie consent" aria-live="polite" aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description" hidden>
   <div class="cookie-consent-copy">
     <h2 id="cookie-consent-title">Your cookie choice</h2>
@@ -8,4 +13,4 @@
     <button class="cookie-consent-reject" type="button" data-cookie-reject>Cancel</button>
   </div>
 </section>
-<script defer src="<?= e(asset('cookie-consent.js')) ?>?v=20261209-session-consent" data-ga-id="<?= e($analyticsId ?? '') ?>" data-gtm-id="<?= e($gtmId ?? '') ?>"></script>
+<script defer src="<?= e(asset('cookie-consent.js')) ?>?v=20261210-events" data-lead="<?= e($leadEvent) ?>" data-ga-id="<?= e($analyticsId ?? '') ?>" data-gtm-id="<?= e($gtmId ?? '') ?>"></script>
