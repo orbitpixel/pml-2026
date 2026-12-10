@@ -263,6 +263,7 @@ final class HomeController extends Controller
             Logger::error('Cloud enquiry email exception', ['id' => $id, 'error' => $e->getMessage()]);
         }
         if (!$sent) { Logger::error('Cloud enquiry saved; mail failed', ['id' => $id]); }
+        $_SESSION['pml_lead_event'] = 'cloud';
         flash($sent ? 'success' : 'warning', $sent ? 'Your enquiry has been saved and submitted. Reference: ' . $id : 'Your enquiry was saved, but email notification could not be confirmed. Reference: ' . $id);
         redirect('/cloud');
     }
@@ -391,6 +392,7 @@ final class HomeController extends Controller
             Logger::error('Dedicated enquiry email exception', ['id' => $id, 'error' => $e->getMessage()]);
         }
         if (!$sent) { Logger::error('Dedicated enquiry saved; mail failed', ['id' => $id]); }
+        $_SESSION['pml_lead_event'] = 'dedicated_server';
         flash($sent ? 'success' : 'warning', $sent ? 'Your enquiry has been saved and submitted. Reference: ' . $id : 'Your enquiry was saved, but email notification could not be confirmed. Reference: ' . $id);
         redirect('/dedicated-server');
     }
@@ -600,6 +602,7 @@ final class HomeController extends Controller
             redirect('/partner');
         }
 
+        $_SESSION['pml_lead_event'] = 'partner';
         flash('success', 'Thank you. Your partnership enquiry has been saved and sent to our team.');
         redirect('/partner');
     }
@@ -823,6 +826,7 @@ final class HomeController extends Controller
             redirect('/lets-discuss');
         }
 
+        $_SESSION['pml_lead_event'] = 'project';
         flash('success', 'Thanks for getting in touch. Your enquiry has been saved and sent to our team.');
         redirect('/lets-discuss');
     }
