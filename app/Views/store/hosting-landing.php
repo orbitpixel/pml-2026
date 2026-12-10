@@ -10,8 +10,6 @@ $creative = [
 $icons = ['M4 12h16M12 4v16M5 5h14v14H5z','M12 3l8 4v5c0 5-8 9-8 9s-8-4-8-9V7z M8 12l3 3 5-6','M3 19h18M5 15l5-5 4 4 6-8'];
 ?>
 <style>
-.pml-hosting-creative .pml-landing-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:32px}
-.pml-hosting-creative .pml-landing-art{width:100%;max-width:420px;justify-self:center;display:block;height:auto}
 .pml-hosting-creative .pml-landing-section{margin:clamp(28px,5vw,64px) 0}
 .pml-hosting-creative .pml-landing-kicker{font-size:.75rem;font-weight:700;letter-spacing:.12em;color:#82500b}
 .pml-hosting-creative .pml-why-panel{background:#191b1f;color:#fff9ed;border-radius:24px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
@@ -24,22 +22,24 @@ $icons = ['M4 12h16M12 4v16M5 5h14v14H5z','M12 3l8 4v5c0 5-8 9-8 9s-8-4-8-9V7z M
 .pml-hosting-creative .pml-use-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .pml-hosting-creative .pml-use{display:flex;align-items:center;gap:14px;border:1px solid #ded4c4;border-radius:14px;padding:20px}
 .pml-hosting-creative .pml-use svg{width:28px;height:28px;flex-shrink:0;color:#82500b}
-@media(max-width:767px){.pml-hosting-creative .pml-landing-hero,.pml-hosting-creative .pml-why-panel,.pml-hosting-creative .pml-feature-grid,.pml-hosting-creative .pml-use-grid{grid-template-columns:minmax(0,1fr)}.pml-hosting-creative .pml-landing-art{max-width:280px}}
+@media(max-width:767px){.pml-hosting-creative .pml-why-panel,.pml-hosting-creative .pml-feature-grid,.pml-hosting-creative .pml-use-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <article class="web-hosting-page pml-hosting-creative">
-  <header class="web-hosting-hero pml-landing-hero"><div>
+  <header class="marketing-hero pml-minimal-hero"><div class="marketing-hero-box"><div class="marketing-hero-copy">
     <p class="site-eyebrow"><span></span> PAPER MUG LAB / HOSTING</p>
-    <h1><?= e($landing[1]) ?></h1>
-    <p><?= e($landing[3]) ?></p>
-    <a class="btn btn-primary" href="<?= e(url('/web-hosting')) ?>#web-hosting-plans">Compare hosting plans</a>
+    <?php $heroWords = explode(' ', rtrim($landing[1], '.'), 3); ?>
+    <h1><?= e(implode(' ', array_slice($heroWords, 0, 2))) ?><br><em><?= e($heroWords[2] ?? '') ?>.</em></h1>
+    <p class="marketing-hero-description"><?= e($landing[3]) ?></p>
+    <div class="store-hero-actions"><a class="btn btn-primary" href="<?= e(url('/web-hosting')) ?>#web-hosting-plans">Compare hosting plans</a></div>
     </div>
-    <svg class="pml-landing-art" viewBox="0 0 240 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <circle cx="120" cy="100" r="91" fill="#ffc36b"/>
-      <circle cx="120" cy="100" r="98" fill="none" stroke="#82500b" stroke-dasharray="3 6"/>
+    <div class="pml-hero-art" aria-hidden="true"><svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <circle cx="210" cy="166" r="139" fill="#ffc36b"/>
+      <circle cx="210" cy="166" r="154" fill="none" stroke="#b89b70" stroke-dasharray="3 8"/><g transform="translate(30 16) scale(1.5)">
       <rect x="28" y="28" width="184" height="138" rx="12" fill="#191b1f"/>
       <path d="<?= e($heroPath) ?>" fill="none" stroke="#fff9ed" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="120" y="192" text-anchor="middle" font-size="10" font-weight="700" fill="#82500b" letter-spacing="2"><?= e($heroLabel) ?></text>
-    </svg>
+      </g>
+    </svg></div></div>
   </header>
   <?php if ($landingSlug === 'starter-hosting'): ?>
     <section class="marketing-plans">
