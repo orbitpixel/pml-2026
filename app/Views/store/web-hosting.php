@@ -172,6 +172,7 @@
     <p class="small mt-3">Feature availability varies by hosting plan.</p>
   </section>
 
+  <?php $insightServicePath = '/web-hosting'; require BASE_PATH . '/app/Views/partials/service-insights.php'; ?>
   <section class="web-hosting-help" aria-labelledby="web-hosting-help-title">
     <div class="web-hosting-help-copy">
       <p class="site-eyebrow">NEED A DIFFERENT SETUP?</p>
