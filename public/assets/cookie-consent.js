@@ -43,7 +43,7 @@
     if (ga) window['ga-disable-' + ga] = false;
     window.gtag('consent', 'default', {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     window.gtag('consent', 'update', {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    const page = {page_title:document.title,page_location:location.origin+location.pathname,page_path:location.pathname};
+    const page = {page_title:document.title,page_location:location.origin+location.pathname,page_path:location.pathname,page_referrer:safeReferrer()};
     const tag = document.createElement('script');
     tag.async = true;
     if (gtm) {
@@ -58,7 +58,47 @@
       tag.src = 'https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ga);
     }
     document.head.appendChild(tag);
+    const lead = script.dataset.lead;
+    if (lead) { delete script.dataset.lead; window.pmlTrack('generate_lead',lead); }
   };
+  // Only fixed event names and enumerated values are accepted; never forward form data.
+  const allowed = {
+    hosting_plan_click: ['shared_hosting'],
+    generate_lead: ['cloud','dedicated_server','partner','project'],
+    tool_usage: ['dns-lookup','ssl-checker','meta-tag-checker','json-formatter'],
+    article_to_service_click: ['hosting','cloud','development','maintenance','other'],
+    contact_click: ['contact_page','email','phone'],
+    article_share_click: ['x','linkedin','instagram','email']
+  };
+  const recent = new Map();
+  window.pmlTrack = (name, category) => {
+    if (!loaded || choice?.choice !== 'accepted' || choice.until <= Date.now() ||
+        !Object.hasOwn(allowed,name) || !allowed[name].includes(category)) return;
+    const signature = name + ':' + category;
+    const now = Date.now();
+    if (now - (recent.get(signature) || 0) < 1000) return;
+    recent.set(signature, now);
+    const params = {pml_category:category,page_location:location.origin+location.pathname,page_referrer:safeReferrer()};
+    if (gtm) window.dataLayer.push({event:'pml_'+name,...params});
+    else window.gtag('event',name,params);
+  };
+  const safeReferrer = () => {
+    try { return document.referrer ? new URL(document.referrer).origin : ''; } catch { return ''; }
+  };
+  document.addEventListener('click', event => {
+    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!link) return;
+    if (link.matches('.insight-share-action')) { window.pmlTrack('article_share_click',link.dataset.platform); return; }
+    const href = link.getAttribute('href') || '';
+    if (href.startsWith('mailto:')) { window.pmlTrack('contact_click','email'); return; }
+    if (href.startsWith('tel:')) { window.pmlTrack('contact_click','phone'); return; }
+    const target = new URL(link.href,location.href);
+    if (target.origin !== location.origin) return;
+    const path = target.pathname.replace(/\/$/,'');
+    if (/\/checkout\/[1-9][0-9]*$/.test(path)) window.pmlTrack('hosting_plan_click','shared_hosting');
+    else if (path.endsWith('/lets-discuss')) window.pmlTrack('contact_click','contact_page');
+    else if (link.hasAttribute('data-pml-service')) window.pmlTrack('article_to_service_click',link.dataset.pmlService);
+  });
   const expire = () => {
     if (!choice || choice.until > Date.now()) return;
     choice = null;
@@ -77,7 +117,7 @@
     if (banner) banner.hidden = true;
     arm();
     if (accepted) load();
-    else { stop(); if (loaded) location.reload(); }
+    else { delete script.dataset.lead; stop(); if (loaded) location.reload(); }
   };
   if (!banner || !accept || !reject) return;
   accept.addEventListener('click',()=>select(true));
