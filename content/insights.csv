@@ -208,3 +208,95 @@ Check dependencies and licensing. Confirm that suggested packages exist, are mai
 Measure outcomes. Compare review time, defect rates and delivery lead time rather than counting generated lines of code. Use AI where it reduces repetitive work and preserve human review for architectural and high-impact decisions.
 
 A practical workflow is requirements, implementation plan, focused change, review, tests and manual approval. Paper Mug Lab can discuss AI-assisted application development and deployment requirements through its AI Development and Website Deployment services."
+"improve-core-web-vitals","quality","QUALITY","Performance & Quality","Core Web Vitals","How to Improve Core Web Vitals","Improve LCP, INP and CLS with practical measurement, rendering and interaction fixes for real website visitors.","0","Core Web Vitals measure three aspects of the user experience: Largest Contentful Paint (LCP), Interaction to Next Paint (INP) and Cumulative Layout Shift (CLS). Aim for LCP of 2.5 seconds or less, INP of 200 milliseconds or less and CLS of 0.1 or less at the 75th percentile of visits, evaluated separately for mobile and desktop.
+
+Start with field data in PageSpeed Insights or Search Console. Field data reflects real visits over a rolling period; Lighthouse lab tests help reproduce problems but do not replace field INP. Low-traffic sites may lack sufficient field data. Use your own privacy-conscious real-user measurements if needed.
+
+Improve LCP by identifying the actual largest visible element in a performance trace. For a hero image, serve an appropriately sized responsive image, avoid lazy-loading it, and consider fetchpriority=""high"" when it is genuinely critical. Reduce server delay and avoid hiding the element behind unnecessary JavaScript.
+
+Improve INP by profiling slow clicks and typing. Break long tasks into smaller units, avoid synchronous expensive calculations in event handlers and defer nonessential work. A loading indicator helps communicate progress but does not by itself reduce interaction latency.
+
+Improve CLS by reserving space for images, embeds and banners. Specify image dimensions or aspect ratios and avoid inserting promotional content above existing text. Check font swaps and dynamic content on narrow screens.
+
+Example: a product page with a late-loading hero and a shifting review widget needs two different fixes. Prioritize the hero resource for LCP and reserve the review widget's space for CLS. Measure both before and after deployment.
+
+Test representative templates, not only the homepage. Record device, network conditions, release version and baseline metrics. Review field trends after enough visits accumulate. Good scores support usability but do not guarantee higher search rankings.
+
+For definitions and measurement guidance, consult web.dev/vitals and PageSpeed Insights. Paper Mug Lab's website maintenance service can help investigate rendering and interaction bottlenecks."
+"wordpress-speed-optimization","quality","QUALITY","Performance & Quality","WordPress","WordPress Speed Optimization: A Practical Guide","Speed up WordPress with page caching, optimized images, plugin profiling and safe database maintenance.","0","WordPress speed optimization starts with identifying whether the delay comes from PHP execution, database queries, media or browser rendering. Test a representative public page and an uncached request before installing another optimization plugin.
+
+Create a staging copy and verified backup. Record response time, transferred bytes and page behavior. Change one setting at a time so that improvements and regressions can be attributed to a specific change.
+
+Use page caching for public content when supported by your hosting environment. Exclude logged-in sessions, carts, checkout and personalized pages. Test cache invalidation after editing a post or changing a product. Avoid running multiple overlapping page-cache systems without understanding their interaction.
+
+Review plugins using a staging environment and a profiler such as Query Monitor. Identify expensive database calls, repeated external requests and scripts loaded on pages that do not need them. Disable or replace a plugin only after checking its business function and dependencies.
+
+Serve responsive images in suitable formats, compress uploads and lazy-load below-the-fold images. Keep the main visible image discoverable early. Review theme scripts and fonts rather than blindly combining every file; bundling can change execution order and break functionality.
+
+Review database overhead and scheduled tasks. Remove expired transient data using supported tools, investigate excessive autoloaded options and check overdue scheduled jobs. Do not delete tables or options simply because their names look unfamiliar. Back up first.
+
+Check the PHP version supported by your theme and plugins, available memory and hosting resource limits. Object caching can reduce repeated database work when a compatible persistent cache is available. It is not a substitute for page caching or efficient queries.
+
+For an online store, verify login, cart, coupons, checkout and payment callbacks after every cache change. Compare uncached and cached timings and monitor errors after release. Paper Mug Lab offers WordPress hosting and maintenance options; confirm plan-specific cache and runtime capabilities before purchase."
+"php-mysql-performance-optimization","quality","QUALITY","Performance & Quality","PHP / MySQL","PHP and MySQL Performance Optimization","Diagnose PHP execution and MySQL query bottlenecks using profiling, indexes, OPcache and efficient data access.","0","A slow PHP application may spend most of its time waiting for database queries, external APIs or filesystem operations rather than executing PHP code. Measure each layer before upgrading infrastructure.
+
+Instrument request duration and query counts in a staging environment. Record slow routes and representative data volumes. Avoid logging credentials, personal information or full sensitive query parameters.
+
+Use MySQL EXPLAIN to inspect query plans. Look for excessive rows examined, missing useful indexes and expensive sorts. For a query filtering orders by customer_id and ordering by created_at, a composite index on those columns may help; verify the actual plan and workload before adding it. Indexes consume storage and add write overhead.
+
+Eliminate N+1 queries by fetching related records in bounded batches or suitable joins. Select only needed columns and paginate large results. For deep pagination, consider keyset pagination with a stable unique ordering. Keep prepared statements and authorization checks intact while optimizing.
+
+Enable and configure PHP OPcache where your hosting environment supports it. It caches compiled bytecode, not database results. Confirm deployment invalidation behavior so updated scripts are loaded reliably. Review PHP-FPM worker limits with memory usage and queueing data rather than increasing workers indiscriminately.
+
+Set reasonable timeouts for external services and move suitable long-running tasks into a background queue when the architecture supports it. Make retries bounded and idempotent. Cache expensive public or appropriately scoped data only with a clear invalidation policy.
+
+Example: a dashboard making 101 queries for 100 rows can often reduce round trips by fetching related records in one batch. Measure query time and total request time before and after, and test permission boundaries.
+
+Review slow-query logs, p95 request duration, memory usage and error rates after deployment. Consult the PHP OPcache manual and MySQL EXPLAIN documentation for version-specific behavior. Paper Mug Lab's PHP and MySQL hosting and deployment services can help evaluate runtime compatibility and resource requirements."
+"react-website-performance-optimization","quality","QUALITY","Performance & Quality","React","React Website Performance Optimization","Optimize React rendering, JavaScript bundles and data fetching with profiling and measurable frontend improvements.","0","React performance work should distinguish network loading, JavaScript execution and component rendering. A large bundle and an expensive rerender require different remedies.
+
+Start with a production build and browser Performance and Network panels. Use React DevTools Profiler in an appropriate profiling environment to identify expensive commits. Development-mode behavior is not a reliable production timing baseline.
+
+Reduce initial JavaScript by splitting routes and deferring rarely used features with dynamic imports and React.lazy where appropriate. Provide meaningful Suspense fallbacks and handle loading failures. Avoid splitting tiny modules into excessive network requests.
+
+Keep state close to the components that need it. Avoid storing derived values as separate state when they can be calculated during rendering. Profile before adding memo, useMemo or useCallback; unnecessary memoization adds complexity and can retain stale assumptions. React Compiler behavior depends on the project configuration.
+
+For large lists, use pagination or virtualization when measurements justify it. Preserve keyboard navigation, focus and accessible semantics. Use stable keys based on record identity rather than array indexes for reorderable lists.
+
+Avoid request waterfalls by loading independent data concurrently when safe. Cancel obsolete requests or ignore stale responses, and use a cache with explicit freshness rules. Never share private cached data across users.
+
+Choose rendering strategy by route. A content-heavy marketing page may benefit from server rendering or static generation, while an authenticated dashboard may need rich client interaction. Server rendering can improve initial content delivery but hydration still costs CPU.
+
+Example: if typing into a search box rerenders a large results table, profile the commit, isolate input state and consider deferred rendering of results. Measure input responsiveness and verify that the displayed results remain correct.
+
+Track bundle size, interaction latency and errors across releases. Consult react.dev/reference/react/Profiler for profiling guidance. Paper Mug Lab's application deployment and maintenance services can help evaluate build output and hosting requirements."
+"reduce-server-response-time-ttfb","quality","QUALITY","Performance & Quality","TTFB","How to Reduce Server Response Time (TTFB)","Diagnose high time to first byte using request timing, origin profiling, caching and hosting capacity checks.","0","Time to first byte (TTFB) measures the time from navigation initiation until the first response byte arrives. It includes network and connection costs as well as server processing; it is not a pure measure of PHP or database execution. A useful general target is 800 milliseconds or less, not a Core Web Vital threshold.
+
+Use browser Network timing to distinguish DNS lookup, connection setup, TLS negotiation and waiting for the response. Compare repeated requests from representative locations in India and other target markets. Separate cold connections from reused connections and cached responses from origin responses.
+
+For command-line diagnostics, curl -s -o /dev/null -w '%{time_starttransfer}\n' https://example.com/ reports elapsed seconds to the first byte for that request. It does not measure browser rendering or real-user distributions.
+
+Investigate redirects first. Unnecessary redirect chains add round trips before the final page responds. Use canonical internal links and verify HTTPS and hostname redirects without weakening transport security.
+
+Profile the origin. Measure application execution, database calls and external API latency. Server-Timing headers can expose coarse non-sensitive timing categories for diagnostics. Check worker queues, CPU, memory and disk latency during peak periods.
+
+Cache public responses when appropriate. A reverse proxy or CDN may serve cached content without reaching the origin. Exclude authenticated and personalized pages, and test invalidation. A fast cache hit can conceal a slow origin, so monitor both.
+
+Evaluate hosting capacity only after measuring bottlenecks. If requests queue because workers are saturated, additional capacity or more efficient code may help. If a third-party API dominates latency, upgrading CPU alone may not solve the problem.
+
+Compare p50 and p95 timings before and after changes under similar load. Check error rates and correctness alongside latency. Paper Mug Lab offers shared hosting and cloud server enquiries; select capacity based on measured workload and management needs."
+"cdn-website-caching-guide","quality","QUALITY","Performance & Quality","CDN / Caching","CDN and Website Caching: A Practical Guide","Learn how browser caching, CDN edge caching and origin cache rules work together without exposing private content.","0","A content delivery network (CDN) can serve eligible resources from edge locations closer to visitors. Browser caching avoids repeated downloads on the same device, while origin caching reduces repeated application work. Each layer has different freshness and security requirements.
+
+Inventory resources by type. Versioned CSS, JavaScript and images can usually use long-lived public caching. HTML may need shorter freshness periods or revalidation. Account pages, carts and private API responses should not be stored in shared caches.
+
+For fingerprinted static assets, a typical response is Cache-Control: public, max-age=31536000, immutable. Use a new filename when the content changes. For frequently updated public HTML, choose a shorter lifetime or revalidation policy based on publication needs. Do not apply immutable to unversioned HTML.
+
+Understand cache keys. Host, path, query parameters and selected headers can affect which response is reused. Respect Vary and provider-specific rules. Never configure a shared cache to ignore authentication or session differences for personalized content.
+
+Use HTTPS between the visitor, CDN and origin. Verify certificates and avoid configurations that silently downgrade origin security. Restrict direct origin access where supported and keep a recovery procedure for DNS or CDN outages.
+
+Test cache behavior with response headers such as Age and provider-specific cache status. Compare first and repeated requests from representative regions. Test content edits, logout, cart changes and different user accounts to confirm that no private data leaks.
+
+Plan invalidation. Purge affected URLs when public content changes or deploy versioned asset names. Avoid purging the entire cache routinely because it can create sudden origin load. Monitor cache hit ratio, origin traffic, latency and transfer charges.
+
+A CDN is not a replacement for efficient application code or sufficient hosting capacity. Compare provider features, regional coverage and costs for your actual audience. Paper Mug Lab's web hosting and cloud services can help evaluate the origin infrastructure needed alongside a CDN."
