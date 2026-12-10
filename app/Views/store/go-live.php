@@ -1,7 +1,6 @@
 <div class="go-live-page">
   <section class="go-live-hero">
     <div class="go-live-hero-copy">
-      <p class="site-eyebrow"><span></span> INFRASTRUCTURE &amp; DEPLOYMENT</p>
       <h1>Website deployment.<br><em>From server to production.</em></h1>
       <p class="go-live-hero-description">Your application is ready. Now it needs somewhere reliable to run. We help you choose, configure, deploy and support the infrastructure behind your digital product.</p>
       <div class="store-hero-actions">
