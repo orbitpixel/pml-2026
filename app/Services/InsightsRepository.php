@@ -126,10 +126,16 @@ final class InsightsRepository
 
     // Editorial clusters: canonical service paths and curated article relationships.
     private const CLUSTERS = [
+        'improve-core-web-vitals' => [['/website-maintenance-support', '/web-hosting'], ['website-performance-why-slow', 'react-website-performance-optimization']],
+        'wordpress-speed-optimization' => [['/web-hosting/wordpress-hosting', '/website-maintenance-support'], ['website-performance-why-slow', 'cdn-website-caching-guide']],
+        'php-mysql-performance-optimization' => [['/web-hosting/php-hosting', '/website-deployment'], ['website-performance-why-slow', 'reduce-server-response-time-ttfb']],
+        'react-website-performance-optimization' => [['/website-deployment', '/website-maintenance-support'], ['website-performance-why-slow', 'improve-core-web-vitals']],
+        'reduce-server-response-time-ttfb' => [['/web-hosting', '/cloud'], ['website-performance-why-slow', 'php-mysql-performance-optimization']],
+        'cdn-website-caching-guide' => [['/web-hosting', '/cloud'], ['website-performance-why-slow', 'wordpress-speed-optimization']],
         'building-with-ai-engineering' => [['/ai-development', '/website-deployment'], ['ai-assisted-software-development', 'building-ai-applications-that-solve-problems']],
         'building-ai-applications-that-solve-problems' => [['/ai-development', '/saas'], ['ai-agents-small-businesses', 'building-with-ai-engineering']],
         'react-for-a-website' => [['/saas', '/website-deployment'], ['javascript-async-await-dos-and-donts', 'website-performance-why-slow']],
-        'website-performance-why-slow' => [['/website-maintenance-support', '/web-hosting'], ['react-for-a-website', 'shared-hosting-vs-cloud-hosting']],
+        'website-performance-why-slow' => [['/website-maintenance-support', '/web-hosting'], ['improve-core-web-vitals', 'wordpress-speed-optimization', 'php-mysql-performance-optimization', 'react-website-performance-optimization', 'reduce-server-response-time-ttfb', 'cdn-website-caching-guide']],
         'shared-hosting-vs-cloud-hosting' => [['/web-hosting/starter-hosting', '/cloud'], ['cloud-cost-optimization-small-businesses', 'ai-powered-web-hosting']],
         'website-security-tips-small-businesses' => [['/website-maintenance-support', '/web-hosting/small-business-hosting'], ['website-cybersecurity-incident-response', 'wordpress-automation-small-business']],
         'javascript-async-await-dos-and-donts' => [['/saas', '/website-deployment'], ['ai-assisted-software-development']],
