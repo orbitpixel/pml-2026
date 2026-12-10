@@ -7,6 +7,9 @@ use App\Controllers\Admin\{CouponController, CustomerController, DashboardContro
 /** @var App\Core\Router $r */
 
 // Public
+$r->get('/tools', [HomeController::class, 'tools']);
+$r->get('/tools/{slug}', [HomeController::class, 'tool']);
+$r->post('/tools/ssl-checker', [HomeController::class, 'toolCertificate']);
 $r->get('/', [HomeController::class, 'index']);
 $r->get('/robots.txt', [HomeController::class, 'robots']);
 $r->get('/sitemap.xml', [HomeController::class, 'sitemap']);
