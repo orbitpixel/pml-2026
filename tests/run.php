@@ -140,7 +140,7 @@ echo "Hosting landing pages\n";
 $hostingPages = \App\Services\HostingLandingPages::PAGES;
 check('five distinct hosting landing titles', count(array_unique(array_column($hostingPages, 0))), 5);
 foreach ($hostingPages as $slug => $page) {
-    check('hosting landing sitemap entry: ' . $slug, str_contains($sitemapOutput, '/' . $slug . '</loc>'), true);
+    check('hosting landing sitemap entry: ' . $slug, str_contains($sitemapOutput, '/web-hosting/' . $slug . '</loc>'), true);
 }
 $starter = ['name' => 'Spark', 'price' => '500.00', 'duration_value' => 1, 'duration_unit' => 'year'];
 check('annual starter offer matches exact price and duration', count(\App\Services\HostingLandingPages::starterOffer([$starter])), 1);
