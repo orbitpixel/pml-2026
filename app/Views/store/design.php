@@ -1,6 +1,5 @@
 <div class="design-services-page">
   <section class="public-page-hero">
-    <p class="site-eyebrow"><span></span> DESIGN SERVICES</p>
     <h1>Design for what<br><em>you’re building.</em></h1>
     <p>From visual identity and digital experiences to detailed engineering models, we help turn ideas into clear, considered designs that are ready for what comes next.</p>
     <a class="btn btn-primary" href="<?= e(url('/lets-discuss')) ?>">Discuss a design project</a>
