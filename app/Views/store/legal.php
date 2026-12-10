@@ -1,6 +1,5 @@
 <article class="legal-policy">
   <header class="legal-policy-hero">
-    <p class="site-eyebrow"><span></span> CUSTOMER INFORMATION / <?= e($policy['title']) ?></p>
     <h1><?= e($policy['title']) ?></h1>
     <p><?= e($policy['intro']) ?></p>
     <p class="small mb-0">Last updated: <?= e($legalDetails['updatedAt'] ?? '14 November 2026') ?></p>
