@@ -1,7 +1,6 @@
 <div class="discuss-page">
   <section class="discuss-page-hero">
     <div>
-      <p class="site-eyebrow"><span></span> LET’S DISCUSS</p>
       <h1>Have something<br><em>to build?</em></h1>
       <p>Tell us what you’re trying to build, fix, improve or take live. You don’t need to have everything figured out before starting the conversation.</p>
       <ol class="discuss-intent-list">

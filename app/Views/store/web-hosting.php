@@ -1,6 +1,5 @@
 <article class="web-hosting-page">
   <header class="marketing-hero pml-minimal-hero"><div class="marketing-hero-box"><div class="marketing-hero-copy">
-    <p class="site-eyebrow"><span></span> PAPER MUG LAB / THE GROWTH SERIES</p>
     <h1>Compare web hosting<br><em>plans and pricing.</em></h1>
     <p class="marketing-hero-description">Start small and grow with Paper Mug Lab. Compare our current shared hosting plans, billing periods, and included features. Choose a plan to see the order details and applicable taxes before checkout.</p>
     <div class="store-hero-actions"><a class="btn btn-primary" href="#web-hosting-plans">Compare hosting plans</a></div>

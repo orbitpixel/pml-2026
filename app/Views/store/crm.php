@@ -1,7 +1,6 @@
 <div class="crm-page">
   <section class="crm-hero">
     <div class="crm-hero-copy">
-      <p class="site-eyebrow"><span></span> CRM SOFTWARE DEVELOPMENT</p>
       <h1>Turn customer data<br><em>into better action.</em></h1>
       <p class="crm-hero-description">We design and build custom CRM platforms that help sales, marketing and support teams manage relationships, automate work and make better decisions.</p>
       <div class="store-hero-actions">

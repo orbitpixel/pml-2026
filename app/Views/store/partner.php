@@ -1,7 +1,6 @@
 <div class="discuss-page partner-page">
   <section class="discuss-page-hero">
     <div>
-      <p class="site-eyebrow"><span></span> PARTNERSHIP WITH PAPER MUG LAB</p>
       <h1>Build better<br><em>together.</em></h1>
       <p>We welcome partnerships with agencies, technology teams, consultants, marketers, independent professionals and businesses interested in creating long-term value through collaboration.</p>
       <ol class="discuss-intent-list">

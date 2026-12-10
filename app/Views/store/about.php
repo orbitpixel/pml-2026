@@ -1,6 +1,5 @@
 <article class="about-page">
   <header class="about-hero">
-    <p class="site-eyebrow"><span></span> ABOUT PAPER MUG LAB</p>
     <h1>Digital products, built with engineering at the center.</h1>
     <p>Paper Mug Lab is a digital product engineering studio working across web applications, AI, product design, deployment, and technical support.</p>
   </header>

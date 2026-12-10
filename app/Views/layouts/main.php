@@ -67,15 +67,33 @@ if (!empty($serviceSchema) && is_array($serviceSchema)) {
         ...(!empty($serviceSchema['offers']) ? ['offers' => $serviceSchema['offers']] : []),
     ];
 }
-if (in_array($path, ['/web-hosting', '/cloud', '/dedicated-server', '/paas'], true)) {
-    $breadcrumbNames = ['/web-hosting' => 'Web Hosting', '/cloud' => 'Cloud Hosting', '/dedicated-server' => 'Dedicated Servers', '/paas' => 'PAAS (Platform as a Service)'];
-    $websiteSchema['@graph'][] = [
-        '@type' => 'BreadcrumbList',
-        'itemListElement' => [
-            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => url('/')],
-            ['@type' => 'ListItem', 'position' => 2, 'name' => $breadcrumbNames[$path], 'item' => $pageUrl],
-        ],
-    ];
+// Use one breadcrumb trail for both visible navigation and structured data.
+$publicLabels = [
+    '/web-hosting' => 'Web Hosting', '/cloud' => 'Cloud Hosting', '/dedicated-server' => 'Dedicated Servers', '/paas' => 'PaaS',
+    '/about' => 'About', '/ai-development' => 'AI Development', '/website-deployment' => 'Website Deployment',
+    '/design' => 'Design', '/saas' => 'SaaS', '/mobility' => 'Mobility', '/business-communication' => 'Business Communication',
+    '/crm' => 'CRM', '/ecommerce' => 'eCommerce', '/blogs' => 'Blogs', '/partner' => 'Partner',
+    '/website-maintenance-support' => 'Maintenance and Support', '/clients' => 'Clients', '/work' => 'Products',
+    '/insights' => 'Insights', '/lets-discuss' => 'Contact', '/report-issue' => 'Report an Issue', '/support' => 'Support',
+    '/terms-and-conditions' => 'Terms and Conditions', '/refund-policy' => 'Refund Policy', '/privacy-policy' => 'Privacy Policy', '/cookie-policy' => 'Cookie Policy',
+];
+$breadcrumbs = [];
+if (!$isPrivatePage && http_response_code() < 400) {
+    if (isset($publicLabels[$path])) {
+        $breadcrumbs = [['Home', url('/')], [$publicLabels[$path], $pageUrl]];
+    } elseif (preg_match('#^/web-hosting/([^/]+)$#D', $path, $match) && isset(\App\Services\HostingLandingPages::PAGES[$match[1]])) {
+        $breadcrumbs = [['Home', url('/')], ['Web Hosting', canonical_url('/web-hosting')], [\App\Services\HostingLandingPages::PAGES[$match[1]][0], $pageUrl]];
+    } elseif ($ogType === 'article' && str_starts_with($path, '/insights/')) {
+        $breadcrumbs = [['Home', url('/')], ['Insights', canonical_url('/insights')], [(string) $title, $pageUrl]];
+    }
+}
+if ($breadcrumbs) {
+    $items = [];
+    foreach ($breadcrumbs as $index => [$label, $href]) {
+        $items[] = ['@type' => 'ListItem', 'position' => $index + 1, 'name' => $label, 'item' => $href];
+    }
+    $websiteSchema['@graph'][2]['breadcrumb'] = ['@id' => $pageUrl . '#breadcrumb'];
+    $websiteSchema['@graph'][] = ['@type' => 'BreadcrumbList', '@id' => $pageUrl . '#breadcrumb', 'itemListElement' => $items];
 }
 if ($ogType === 'article') {
     $websiteSchema['@graph'][] = [
@@ -125,9 +143,10 @@ if ($ogType === 'article') {
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <?php if ($isCustomerDashboard): ?><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet"><?php endif; ?>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="<?= e(asset('app.css')) ?>?v=20261210-hero-spacing" rel="stylesheet">
+<link href="<?= e(asset('app.css')) ?>?v=20261210-accessibility" rel="stylesheet">
 </head><body class="site-theme d-flex flex-column min-vh-100 <?= $path === '/' ? 'site-home' : '' ?> <?= $isCustomerDashboard ? 'customer-dashboard-theme' : '' ?>">
-<nav class="navbar navbar-expand-xxl site-navbar">
+<a class="pml-skip-link" href="#main-content">Skip to main content</a>
+<nav class="navbar navbar-expand-xxl site-navbar" aria-label="Primary navigation">
   <div class="container site-navbar-inner">
     <a class="navbar-brand site-brand" href="<?= e(url('/')) ?>"><img class="site-brand-logo" src="<?= e(asset('pml-logo.svg')) ?>" alt=""><span class="site-brand-copy"><?= e($biz) ?><small>HOST. BUILD. SCALE.</small></span></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-primary-nav" aria-controls="site-primary-nav" aria-expanded="false" aria-label="Toggle navigation">
@@ -193,7 +212,17 @@ if ($ogType === 'article') {
     </div>
   </div>
 </nav>
-<main class="site-main container flex-grow-1">
+<main id="main-content" tabindex="-1" class="site-main container flex-grow-1">
+  <?php if ($breadcrumbs): ?>
+    <nav class="pml-breadcrumb" aria-label="Breadcrumb">
+      <ol role="list">
+        <?php foreach ($breadcrumbs as $index => [$label, $href]): ?>
+          <li><?php if ($index > 0): ?><span aria-hidden="true" class="pml-breadcrumb-separator">/</span><?php endif; ?>
+          <?php if ($index === count($breadcrumbs) - 1): ?><span aria-current="page"><?= e($label) ?></span><?php else: ?><a href="<?= e($href) ?>"><?= e($label) ?></a><?php endif; ?></li>
+        <?php endforeach; ?>
+      </ol>
+    </nav>
+  <?php endif; ?>
   <?php if ($u && $u['role'] === 'user' && str_starts_with(\App\Core\Request::path(), '/account') && !str_starts_with(\App\Core\Request::path(), '/account/renew')): ?>
     <ul class="nav nav-pills site-account-nav mb-4">
       <?php foreach (['dashboard' => ['/account', 'My subscriptions'], 'history' => ['/account/purchases', 'Purchase history'], 'profile' => ['/account/profile', 'Profile'], 'password' => ['/account/password', 'Password']] as $k => [$href, $label]): ?>

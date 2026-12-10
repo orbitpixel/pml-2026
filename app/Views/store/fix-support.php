@@ -1,7 +1,6 @@
 <div class="fix-support-page">
   <section class="fix-support-hero">
     <div class="fix-support-hero-copy">
-      <p class="site-eyebrow"><span></span> WEBSITE &amp; APPLICATION SUPPORT</p>
       <h1>Website maintenance &amp; support.<br><em>We fix what’s broken.</em></h1>
       <p class="fix-support-hero-description">Websites slow down. Applications break. Old code becomes difficult to maintain. Bugs appear where nobody expected them. We investigate the problem, fix it and help make the product more reliable.</p>
       <div class="store-hero-actions">
