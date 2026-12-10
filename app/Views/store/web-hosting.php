@@ -174,7 +174,7 @@
 
   <section class="marketing-plans">
     <h2>Find hosting for your needs</h2>
-    <ul><?php foreach (\App\Services\HostingLandingPages::PAGES as $slug => $page): ?><li><a href="<?= e(url('/' . $slug)) ?>"><?= e($page[0]) ?></a></li><?php endforeach; ?></ul>
+    <ul><?php foreach (\App\Services\HostingLandingPages::PAGES as $slug => $page): ?><li><a href="<?= e(url('/web-hosting/' . $slug)) ?>"><?= e($page[0]) ?></a></li><?php endforeach; ?></ul>
   </section>
   <?php $insightServicePath = '/web-hosting'; require BASE_PATH . '/app/Views/partials/service-insights.php'; ?>
   <section class="web-hosting-help" aria-labelledby="web-hosting-help-title">
