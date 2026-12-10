@@ -13,7 +13,6 @@ $listingImage = static function (array $article): string {
 <div class="insights-page">
   <section class="insights-hero">
     <div>
-      <p class="site-eyebrow"><span></span> INSIGHTS</p>
       <h1>Technology worth<br><em>thinking about.</em></h1>
       <p>Practical thoughts on building, fixing and improving websites, applications, AI products and digital systems.</p>
     </div>
