@@ -52,7 +52,7 @@ final class HomeController extends Controller
     public function sitemap(): void
     {
         $paths = [
-            '/', '/web-hosting', '/cloud', '/paas', '/dedicated-server', '/ai-development', '/website-deployment', '/design', '/saas', '/mobility', '/business-communication', '/crm', '/ecommerce', '/blogs', '/partner', '/website-maintenance-support', '/clients', '/work',
+            '/', '/web-hosting', '/web-hosting/wordpress-hosting', '/web-hosting/starter-hosting', '/web-hosting/small-business-hosting', '/web-hosting/php-hosting', '/web-hosting/startup-hosting', '/cloud', '/paas', '/dedicated-server', '/ai-development', '/website-deployment', '/design', '/saas', '/mobility', '/business-communication', '/crm', '/ecommerce', '/blogs', '/partner', '/website-maintenance-support', '/clients', '/work',
             '/about', '/insights', '/lets-discuss', '/report-issue', '/support', '/terms-and-conditions',
             '/refund-policy', '/privacy-policy', '/cookie-policy',
         ];
@@ -100,7 +100,7 @@ final class HomeController extends Controller
             ],
         ], $plans);
         $this->view('store/web-hosting', [
-            'title' => 'Affordable Web Hosting & WordPress Plans',
+            'title' => 'Web Hosting Plans & Pricing',
             'nav' => 'web-hosting',
             'metaDescription' => 'Compare shared web hosting plans for WordPress, business websites and startups. Review pricing, renewal terms and features before choosing your plan.',
             'plans' => $plans,
@@ -110,6 +110,26 @@ final class HomeController extends Controller
                 'serviceType' => 'Web hosting',
                 'offers' => $offers,
             ],
+        ]);
+    }
+
+    public function wordpressHosting(): void { $this->hostingLanding('wordpress-hosting'); }
+    public function starterHosting(): void { $this->hostingLanding('starter-hosting'); }
+    public function smallBusinessHosting(): void { $this->hostingLanding('small-business-hosting'); }
+    public function phpHosting(): void { $this->hostingLanding('php-hosting'); }
+    public function startupHosting(): void { $this->hostingLanding('startup-hosting'); }
+
+    private function hostingLanding(string $slug): void
+    {
+        $page = \App\Services\HostingLandingPages::PAGES[$slug];
+        $plans = Plan::active();
+        $starter = $slug === 'starter-hosting' ? \App\Services\HostingLandingPages::starterOffer($plans) : [];
+        $this->view('store/hosting-landing', [
+            'title' => $page[0], 'nav' => 'web-hosting', 'canonicalUrl' => '/web-hosting/' . $slug,
+            'metaDescription' => $page[2], 'landing' => $page, 'landingSlug' => $slug,
+            'starterPlans' => $starter,
+            'taxNote' => SettingsService::taxEnabled() ? (SettingsService::taxMode() === 'inclusive' ? 'Prices include GST.' : 'GST is calculated at checkout.') : null,
+            'serviceSchema' => ['name' => $page[0], 'serviceType' => 'Shared web hosting'],
         ]);
     }
 

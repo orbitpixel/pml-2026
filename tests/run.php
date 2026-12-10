@@ -136,6 +136,15 @@ check('renewal blocked when plan inactive', S::renewalState($sub + ['plan_status
 check('access in grace', S::hasAccess($sub, $d('2026-02-10')), true);
 check('no access when expired', S::hasAccess($sub, $d('2026-02-20')), false);
 
+echo "Hosting landing pages\n";
+$hostingPages = \App\Services\HostingLandingPages::PAGES;
+check('five distinct hosting landing titles', count(array_unique(array_column($hostingPages, 0))), 5);
+foreach ($hostingPages as $slug => $page) {
+    check('hosting landing sitemap entry: ' . $slug, str_contains($sitemapOutput, '/web-hosting/' . $slug . '</loc>'), true);
+}
+$starter = ['name' => 'Spark', 'price' => '500.00', 'duration_value' => 1, 'duration_unit' => 'year'];
+check('annual starter offer matches exact price and duration', count(\App\Services\HostingLandingPages::starterOffer([$starter])), 1);
+check('monthly starter offer is not advertised as annual', \App\Services\HostingLandingPages::starterOffer([array_replace($starter, ['duration_unit' => 'month'])]), []);
 echo "InsightsRepository\n";
 $articles = I::all();
 $groups = I::grouped();
