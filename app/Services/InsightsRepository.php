@@ -10,6 +10,7 @@ final class InsightsRepository
     private const HEADERS = ['slug', 'category', 'category_label', 'category_title', 'label', 'title', 'summary', 'featured', 'content'];
 
     private static ?array $cache = null;
+    private static ?array $bySlug = null;
 
     public static function all(): array
     {
@@ -119,12 +120,8 @@ final class InsightsRepository
 
     public static function findBySlug(string $slug): ?array
     {
-        foreach (self::all() as $article) {
-            if ($article['slug'] === $slug) {
-                return $article;
-            }
-        }
-        return null;
+        self::$bySlug ??= array_column(self::all(), null, 'slug');
+        return self::$bySlug[$slug] ?? null;
     }
 
     // Editorial clusters: canonical service paths and curated article relationships.
@@ -197,6 +194,7 @@ final class InsightsRepository
         foreach (array_reverse(self::all()) as $article) {
             if (isset(self::serviceLinks($article)[$path])) {
                 $matches[] = $article;
+                if (count($matches) === 3) { break; }
             }
         }
         return array_slice($matches, 0, 3);
