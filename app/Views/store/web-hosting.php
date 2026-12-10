@@ -1,9 +1,10 @@
 <article class="web-hosting-page">
-  <header class="web-hosting-hero">
+  <header class="marketing-hero pml-minimal-hero"><div class="marketing-hero-box"><div class="marketing-hero-copy">
     <p class="site-eyebrow"><span></span> PAPER MUG LAB / THE GROWTH SERIES</p>
-    <h1>Compare web hosting plans and pricing.</h1>
-    <p>Start small and grow with Paper Mug Lab. Compare our current shared hosting plans, billing periods, and included features. Choose a plan to see the order details and applicable taxes before checkout.</p>
-    <a class="btn btn-primary" href="#web-hosting-plans">Compare hosting plans</a>
+    <h1>Compare web hosting<br><em>plans and pricing.</em></h1>
+    <p class="marketing-hero-description">Start small and grow with Paper Mug Lab. Compare our current shared hosting plans, billing periods, and included features. Choose a plan to see the order details and applicable taxes before checkout.</p>
+    <div class="store-hero-actions"><a class="btn btn-primary" href="#web-hosting-plans">Compare hosting plans</a></div>
+    </div><div class="pml-hero-art" aria-hidden="true"><svg viewBox="0 0 420 340" fill="none"><circle cx="210" cy="166" r="139" fill="#ffc36b"/><circle cx="210" cy="166" r="154" stroke="#b89b70" stroke-dasharray="3 8"/><g stroke="#191b1f" stroke-width="3" stroke-linejoin="round"><path d="m83 204 127-58 127 58-127 62z" fill="#fff9ed"/><path d="M83 204v25l127 62 127-62v-25l-127 62z" fill="#191b1f"/><path d="m83 154 127-58 127 58-127 62z" fill="#fff9ed"/><path d="M83 154v25l127 62 127-62v-25l-127 62z" fill="#191b1f"/><path d="m83 104 127-58 127 58-127 62z" fill="#fff9ed"/><path d="M83 104v25l127 62 127-62v-25l-127 62z" fill="#191b1f"/></g></svg></div></div>
   </header>
 
   <?php require BASE_PATH . '/app/Views/store/hosting-subscriptions.php'; ?>
