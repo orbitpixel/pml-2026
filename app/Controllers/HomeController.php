@@ -52,7 +52,7 @@ final class HomeController extends Controller
     public function sitemap(): void
     {
         $paths = [
-            '/', '/web-hosting', '/wordpress-hosting', '/starter-hosting', '/small-business-hosting', '/php-hosting', '/startup-hosting', '/cloud', '/paas', '/dedicated-server', '/ai-development', '/website-deployment', '/design', '/saas', '/mobility', '/business-communication', '/crm', '/ecommerce', '/blogs', '/partner', '/website-maintenance-support', '/clients', '/work',
+            '/', '/web-hosting', '/web-hosting/wordpress-hosting', '/web-hosting/starter-hosting', '/web-hosting/small-business-hosting', '/web-hosting/php-hosting', '/web-hosting/startup-hosting', '/cloud', '/paas', '/dedicated-server', '/ai-development', '/website-deployment', '/design', '/saas', '/mobility', '/business-communication', '/crm', '/ecommerce', '/blogs', '/partner', '/website-maintenance-support', '/clients', '/work',
             '/about', '/insights', '/lets-discuss', '/report-issue', '/support', '/terms-and-conditions',
             '/refund-policy', '/privacy-policy', '/cookie-policy',
         ];
@@ -125,7 +125,7 @@ final class HomeController extends Controller
         $plans = Plan::active();
         $starter = $slug === 'starter-hosting' ? \App\Services\HostingLandingPages::starterOffer($plans) : [];
         $this->view('store/hosting-landing', [
-            'title' => $page[0], 'nav' => 'web-hosting', 'canonicalUrl' => '/' . $slug,
+            'title' => $page[0], 'nav' => 'web-hosting', 'canonicalUrl' => '/web-hosting/' . $slug,
             'metaDescription' => $page[2], 'landing' => $page, 'landingSlug' => $slug,
             'starterPlans' => $starter,
             'taxNote' => SettingsService::taxEnabled() ? (SettingsService::taxMode() === 'inclusive' ? 'Prices include GST.' : 'GST is calculated at checkout.') : null,
