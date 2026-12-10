@@ -93,6 +93,7 @@
     </ol>
   </section>
 
+  <?php $insightServicePath = '/saas'; require BASE_PATH . '/app/Views/partials/service-insights.php'; ?>
   <section class="saas-closing">
     <div>
       <p class="site-eyebrow">HAVE A SAAS IDEA?</p>

@@ -66,6 +66,7 @@
     </div>
   </section>
 
+  <?php $insightServicePath = '/ai-development'; require BASE_PATH . '/app/Views/partials/service-insights.php'; ?>
   <section class="ai-stop-closing">
     <p class="site-eyebrow">AI STOP</p>
     <h2>Have an AI application<br>to build or fix?<br><em>Let’s talk.</em></h2>

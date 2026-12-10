@@ -104,6 +104,7 @@
     </div>
   </section>
 
+  <?php $insightServicePath = '/website-deployment'; require BASE_PATH . '/app/Views/partials/service-insights.php'; ?>
   <section class="go-live-closing">
     <div>
       <p class="site-eyebrow">READY TO LAUNCH?</p>

@@ -126,4 +126,74 @@ final class InsightsRepository
         }
         return null;
     }
+
+    // Editorial clusters: canonical service paths and curated article relationships.
+    private const CLUSTERS = [
+        'shared-hosting-vs-cloud-hosting' => [['/web-hosting', '/cloud'], ['cloud-cost-optimization-small-businesses', 'ai-powered-web-hosting']],
+        'website-security-tips-small-businesses' => [['/website-maintenance-support', '/web-hosting'], ['website-cybersecurity-incident-response', 'wordpress-automation-small-business']],
+        'javascript-async-await-dos-and-donts' => [['/saas', '/website-deployment'], ['ai-assisted-software-development']],
+        'cloud-cost-optimization-small-businesses' => [['/cloud', '/web-hosting'], ['shared-hosting-vs-cloud-hosting', 'ai-powered-web-hosting']],
+        'ai-powered-web-hosting' => [['/web-hosting', '/cloud'], ['cloud-cost-optimization-small-businesses', 'website-security-tips-small-businesses']],
+        'ai-agents-small-businesses' => [['/ai-development', '/saas'], ['ai-assisted-software-development']],
+        'wordpress-automation-small-business' => [['/web-hosting', '/website-maintenance-support'], ['website-security-tips-small-businesses', 'website-cybersecurity-incident-response']],
+        'website-cybersecurity-incident-response' => [['/website-maintenance-support', '/web-hosting'], ['website-security-tips-small-businesses', 'wordpress-automation-small-business']],
+        'ai-assisted-software-development' => [['/ai-development', '/website-deployment'], ['javascript-async-await-dos-and-donts', 'ai-agents-small-businesses']],
+    ];
+    private const SERVICES = [
+        '/web-hosting' => 'Shared web hosting',
+        '/cloud' => 'Cloud hosting and servers',
+        '/website-maintenance-support' => 'Website maintenance and support',
+        '/saas' => 'SaaS application development',
+        '/website-deployment' => 'Website and application deployment',
+        '/ai-development' => 'AI application development',
+        '/paas' => 'Application platform hosting (PaaS)',
+    ];
+    private const CATEGORY_SERVICES = [
+        'cloud' => ['/cloud', '/web-hosting'],
+        'security' => ['/website-maintenance-support'],
+        'development' => ['/saas', '/website-deployment'],
+        'ai' => ['/ai-development'],
+    ];
+
+    public static function serviceLinks(array $article): array
+    {
+        $paths = self::CLUSTERS[$article['slug']][0] ?? self::CATEGORY_SERVICES[$article['category']] ?? [];
+        $links = [];
+        foreach ($paths as $path) {
+            if (isset(self::SERVICES[$path])) {
+                $links[$path] = self::SERVICES[$path];
+            }
+        }
+        return $links;
+    }
+
+    public static function related(array $article): array
+    {
+        $related = [];
+        foreach (self::CLUSTERS[$article['slug']][1] ?? [] as $slug) {
+            if ($slug !== $article['slug'] && ($candidate = self::findBySlug($slug)) !== null) {
+                $related[$slug] = $candidate;
+            }
+        }
+        foreach (array_reverse(self::all()) as $candidate) {
+            if (count($related) >= 2) {
+                break;
+            }
+            if ($candidate['slug'] !== $article['slug'] && $candidate['category'] === $article['category']) {
+                $related[$candidate['slug']] = $candidate;
+            }
+        }
+        return array_values($related);
+    }
+
+    public static function forService(string $path): array
+    {
+        $matches = [];
+        foreach (array_reverse(self::all()) as $article) {
+            if (isset(self::serviceLinks($article)[$path])) {
+                $matches[] = $article;
+            }
+        }
+        return array_slice($matches, 0, 3);
+    }
 }

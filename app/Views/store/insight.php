@@ -56,6 +56,17 @@ $emailShare = 'mailto:?subject=' . rawurlencode($shareTitle) . '&body=' . rawurl
       <?php foreach ($insight['paragraphs'] as $paragraph): ?>
         <p><?= e($paragraph) ?></p>
       <?php endforeach; ?>
+      <?php $serviceLinks = \App\Services\InsightsRepository::serviceLinks($insight); ?>
+      <?php if ($serviceLinks): ?>
+        <p>Explore relevant services: <?php $separator = ''; foreach ($serviceLinks as $path => $label): ?><?= e($separator) ?><a class="text-decoration-underline" href="<?= e(url($path)) ?>"><?= e($label) ?></a><?php $separator = ' · '; endforeach; ?>.</p>
+      <?php endif; ?>
+      <?php $relatedInsights = \App\Services\InsightsRepository::related($insight); ?>
+      <?php if ($relatedInsights): ?>
+        <section aria-label="Related insights" class="mb-4">
+          <h2 class="h5">Related insights</h2>
+          <ul><?php foreach ($relatedInsights as $related): ?><li><a class="text-decoration-underline" href="<?= e(url('/insights/' . rawurlencode($related['slug']))) ?>"><?= e($related['title']) ?></a></li><?php endforeach; ?></ul>
+        </section>
+      <?php endif; ?>
       <a class="insight-detail-contact" href="<?= e(url('/lets-discuss')) ?>">Have a question about this topic? Let’s talk</a>
     </div>
   </div>
