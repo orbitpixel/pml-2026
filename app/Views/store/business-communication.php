@@ -1,7 +1,6 @@
 <div class="communication-page">
   <section class="communication-hero">
     <div class="communication-hero-copy">
-      <p class="site-eyebrow"><span></span> BUSINESS COMMUNICATION SOFTWARE</p>
       <h1>Connect teams.<br><em>Keep work moving.</em></h1>
       <p class="communication-hero-description">We develop secure communication platforms that bring conversations, calls, meetings, notifications and collaboration into reliable business workflows.</p>
       <div class="store-hero-actions">
