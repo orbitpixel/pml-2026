@@ -1,6 +1,5 @@
 <div class="issue-report-page">
   <header class="issue-report-hero">
-    <p class="site-eyebrow"><span></span> PAPER MUG LAB / CUSTOMER SUPPORT</p>
     <h1>Report an issue.</h1>
     <p>Tell us what went wrong and attach up to five screenshots or photos. Your report will be emailed directly to our support team.</p>
   </header>
