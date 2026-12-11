@@ -18,11 +18,14 @@ $emailShare = 'mailto:?subject=' . rawurlencode($shareTitle) . '&body=' . rawurl
 .insight-detail .insight-share-actions a.insight-share-action svg{color:inherit;display:block;pointer-events:none}
 .insight-detail .insight-share-actions a.insight-share-action:is(:hover,:focus-visible) svg{color:#fff}
 
+.insight-detail{max-width:970px;margin-inline:auto;padding-inline:24px;box-sizing:border-box}
+.insight-detail .insight-detail-footer{padding-inline:0}
+@media(max-width:767.98px){.insight-detail{padding-inline:5px}}
 .insight-detail .insight-title-header{padding:0;margin:0 0 1.5rem;background:none;border:0;box-shadow:none}
 .insight-detail .insight-title-header h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.15;margin:0;color:inherit}
 .insight-detail .insight-svg-banner{width:100%;overflow:hidden;border-radius:12px;margin-bottom:1.5rem}
 .insight-detail .insight-svg-banner img{display:block;width:100%;height:clamp(180px,30vw,360px);object-fit:cover;object-position:center}
-.insight-detail .insight-detail-layout{display:block}
+.insight-detail .insight-detail-layout{display:block;width:100%;max-width:none;padding-inline:0}
 .insight-detail .insight-detail-content{width:100%;max-width:none}
 .insight-detail .insight-share{margin-bottom:1.5rem}
 @media(prefers-reduced-motion:reduce){.insight-detail .insight-share-action{transition:none}.insight-detail .insight-share-actions a.insight-share-action:is(:hover,:focus-visible){transform:none}}
