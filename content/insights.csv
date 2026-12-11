@@ -300,3 +300,20 @@ Test cache behavior with response headers such as Age and provider-specific cach
 Plan invalidation. Purge affected URLs when public content changes or deploy versioned asset names. Avoid purging the entire cache routinely because it can create sudden origin load. Monitor cache hit ratio, origin traffic, latency and transfer charges.
 
 A CDN is not a replacement for efficient application code or sufficient hosting capacity. Compare provider features, regional coverage and costs for your actual audience. Paper Mug Lab's web hosting and cloud services can help evaluate the origin infrastructure needed alongside a CDN."
+"wordpress-backup-restore-guide","development","SOFTWARE DEVELOPMENT","Software Development","WordPress","WordPress Backups: How to Protect and Restore Your Site","Build a reliable WordPress backup plan with database and file backups, off-site storage, recovery testing and practical schedules for small businesses.","0","A WordPress backup is useful only if you can restore it when your website fails. For an Indian small business accepting enquiries or orders online, losing even one busy afternoon of records can matter. Build your backup plan around the data you can afford to lose and the time you can afford to be offline.
+
+What to back up: WordPress stores posts, settings, users and many plugin records in its database. Uploaded media, themes, plugins and configuration files live in the filesystem. Keep both a database export and the relevant files from the same recovery point. Document external services such as payment gateways and email separately; a WordPress backup does not automatically include their records.
+
+Choose a schedule: A brochure website that changes weekly may need a different schedule from a WooCommerce store receiving orders throughout the day. Set a recovery point objective (RPO), the maximum acceptable data loss, and a recovery time objective (RTO), the target time to restore service. A daily backup can leave nearly a day of changes unprotected if the last backup succeeded. More frequent backups may be necessary for transactional sites.
+
+Keep independent copies: Store backups outside the production hosting account, with separate credentials and restricted access. A practical starting point is the 3-2-1 approach: three copies of important data including the original, two storage types, and one off-site copy. Consider immutable or offline copies where appropriate. Encrypt sensitive backups and keep recovery keys accessible to authorized staff.
+
+Automate and monitor: Use a trusted backup plugin or hosting backup facility, confirm which files and database tables are included, and set alerts for failed jobs. Check retention periods and storage charges. Do not assume a hosting snapshot is an independent backup or that every hosting plan includes restoration assistance.
+
+Test restoration: Restore a recent backup into a protected staging environment. Check login, pages, images, forms and database records. Disable outgoing customer emails, live payment processing and search indexing in staging. Measure the recovery time and record the steps. Delete temporary copies securely when finished.
+
+Before restoring production: Identify the cause of the outage, preserve evidence if compromise is suspected, and choose a known-good recovery point. For an active store, reconcile orders and payments created after that point before reopening. Rotate compromised credentials and patch the underlying vulnerability rather than simply restoring an infected site.
+
+A practical checklist: assign a backup owner, document the schedule and retention policy, verify off-site access, review alerts and perform a restore drill after significant infrastructure changes. Keep a copy of the recovery instructions outside the website itself.
+
+Further reading: WordPress documentation on WordPress Backups (wordpress.org/documentation/article/wordpress-backups/) and CISA StopRansomware guidance (cisa.gov/stopransomware/ransomware-guide). Confirm your hosting provider's actual backup scope and restoration terms before choosing a plan."
