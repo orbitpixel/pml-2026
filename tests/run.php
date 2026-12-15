@@ -274,6 +274,22 @@ $designHtml = App\Core\View::capture('store/design');
 check('design capabilities use new layout, retain requested disciplines, and omit arrow icons', substr_count($designHtml, 'class="design-capability"') === 7 && str_contains($designHtml, 'design-capabilities-heading') && str_contains($designHtml, 'Graphics Design') && str_contains($designHtml, 'Web &amp; Application Design') && str_contains($designHtml, 'CAD &amp; CATIA') && str_contains($designHtml, 'Mechanical Design') && str_contains($designHtml, 'Civil &amp; Structural Design') && str_contains($designHtml, 'Automotive Design') && str_contains($designHtml, 'Industrial &amp; Manufacturing Design') && str_contains($designHtml, '/lets-discuss') && !str_contains($designHtml, '&nearr;') && !str_contains($designHtml, 'design-capability-arrow'), true);
 $homeHeroHtml = App\Core\View::capture('store/marketing-home', ['plans' => [], 'taxNote' => null]);
 $homeHeroMarkup = strstr($homeHeroHtml, '</section>', true);
+$renderStarterHero = static fn (array $activePlans): string => App\Core\View::capture('store/marketing-home', [
+    'hasStarterOffer' => \App\Services\HostingLandingPages::starterOffer($activePlans) !== [],
+]);
+$starterHeroPrice = static fn (string $markup): bool =>
+    str_contains($markup, '₹500/year.') && str_contains($markup, '>₹500</text>') && str_contains($markup, '>PER YEAR</text>');
+$yearlyStarterHero = $renderStarterHero([$starter]);
+$twelveMonthStarterHero = $renderStarterHero([array_replace($starter, ['duration_unit' => 'month', 'duration_value' => 12])]);
+check('homepage advertises the ₹500 starter offer for both annual billing formats', $starterHeroPrice($yearlyStarterHero) && $starterHeroPrice($twelveMonthStarterHero), true);
+$unavailableStarterHero = $renderStarterHero([array_replace($starter, ['price' => '599.00'])]);
+check('homepage hides the starter price in the heading and art when the offer is unavailable',
+    !str_contains($unavailableStarterHero, '₹500') && !str_contains($unavailableStarterHero, '>PER YEAR</text>')
+        && str_contains($unavailableStarterHero, 'Start small.') && !str_contains($homeHeroHtml, '₹500'), true);
+$starterLink = 'href="' . e(url('/web-hosting/starter-hosting')) . '">View Starter Hosting</a>';
+check('homepage starter CTA links to its offer page without changing the general hosting CTA',
+    str_contains($yearlyStarterHero, $starterLink) && str_contains($unavailableStarterHero, $starterLink)
+        && str_contains($yearlyStarterHero, 'href="' . e(url('/web-hosting')) . '">Explore Hosting</a>'), true);
 check('homepage hero fills the viewport with creative boxed content and no horizontal overflow', $homeHeroMarkup !== false && !str_contains($homeHeroMarkup, '&nearr;') && str_contains($homeHeroMarkup, 'Let’s Talk') && str_contains($homeHeroMarkup, 'marketing-hero-box') && str_contains(file_get_contents(BASE_PATH . '/public/assets/app.css'), '.marketing-hero-box::before') && str_contains(file_get_contents(BASE_PATH . '/public/assets/app.css'), '.site-theme.site-home { overflow-x: hidden; overflow-x: clip; }'), true);
 $viewFiles = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(BASE_PATH . '/app/Views', FilesystemIterator::SKIP_DOTS));
 $diagonalArrowFound = false;

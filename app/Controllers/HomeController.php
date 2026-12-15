@@ -7,6 +7,7 @@ use App\Core\Logger;
 use App\Core\Validator;
 use App\Models\Plan;
 use App\Services\EmailService;
+use App\Services\HostingLandingPages;
 use App\Services\InsightsRepository;
 use App\Services\ProjectEnquiryRepository;
 use App\Services\PartnershipEnquiryRepository;
@@ -17,7 +18,15 @@ final class HomeController extends Controller
 {
     public function index(): void
     {
+        $hasStarterOffer = false;
+        try {
+            $hasStarterOffer = HostingLandingPages::starterOffer(Plan::active()) !== [];
+        } catch (\PDOException $e) {
+            Logger::warning('Homepage starter hosting price could not be verified');
+        }
+
         $this->view('store/marketing-home', [
+            'hasStarterOffer' => $hasStarterOffer,
             'title' => 'Web Hosting & Cloud for India and USA',
             'nav' => 'home',
             'metaDescription' => 'Compare affordable web hosting, WordPress-ready plans, cloud servers and application hosting options for small businesses in India and the USA.',
