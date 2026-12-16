@@ -126,6 +126,7 @@ final class InsightsRepository
 
     // Editorial clusters: canonical service paths and curated article relationships.
     private const CLUSTERS = [
+        'utm-tracking-small-business-guide' => [['/website-deployment', '/website-maintenance-support'], ['website-performance-why-slow', 'saas-onboarding-user-activation']],
         'improve-core-web-vitals' => [['/website-maintenance-support', '/web-hosting'], ['website-performance-why-slow', 'react-website-performance-optimization']],
         'wordpress-speed-optimization' => [['/web-hosting/wordpress-hosting', '/website-maintenance-support'], ['website-performance-why-slow', 'cdn-website-caching-guide']],
         'php-mysql-performance-optimization' => [['/web-hosting/php-hosting', '/website-deployment'], ['website-performance-why-slow', 'reduce-server-response-time-ttfb']],
