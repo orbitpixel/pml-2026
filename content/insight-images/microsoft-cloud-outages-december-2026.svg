@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="cover-title cover-desc">
+  <title id="cover-title">Microsoft cloud outages: December 2026</title>
+  <desc id="cover-desc">An abstract cloud, storage nodes and monitoring signals showing a disrupted connection and an alternative recovery route.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101c30"/><stop offset="1" stop-color="#20415b"/></linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#8dbbc9" stroke-opacity=".09"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#grid)"/>
+  <rect x="44" y="44" width="1112" height="542" rx="28" fill="none" stroke="#52718b" stroke-opacity=".55" stroke-width="2"/>
+  <g font-family="sans-serif">
+    <text x="88" y="128" fill="#81e0db" font-size="20" letter-spacing="3">CLOUD COMPUTING · DECEMBER 2026</text>
+    <text x="88" y="222" fill="#fff" font-size="60" font-weight="700">Microsoft</text>
+    <text x="88" y="290" fill="#fff" font-size="60" font-weight="700">cloud outages</text>
+    <text x="90" y="350" fill="#b8d1dd" font-size="26">Lessons in business continuity</text>
+    <rect x="88" y="417" width="340" height="5" rx="2.5" fill="#efb769"/>
+    <text x="88" y="542" fill="#b8d1dd" font-size="18" letter-spacing="3">PAPER MUG LAB / INSIGHTS</text>
+  </g>
+  <g transform="translate(665 122)">
+    <path d="M82 146a66 66 0 0 1 11-131 92 92 0 0 1 174 28 53 53 0 0 1 8 105Z" fill="#294965" stroke="#81e0db" stroke-width="4"/>
+    <path d="M90 147v76m135-76v76" stroke="#819bab" stroke-width="4" stroke-dasharray="9 10"/>
+    <path d="M90 223h135" stroke="#efb769" stroke-width="4" stroke-dasharray="10 12"/>
+    <circle cx="158" cy="223" r="25" fill="#25394b" stroke="#efb769" stroke-width="3"/>
+    <path d="m150 211 16 24m0-24-16 24" stroke="#efb769" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#172b42" stroke-width="3">
+      <rect x="8" y="260" width="164" height="102" rx="18" stroke="#efb769"/>
+      <rect x="188" y="260" width="164" height="102" rx="18" stroke="#81e0db"/>
+    </g>
+    <g stroke-linecap="round" stroke-width="5" fill="none">
+      <path d="M35 287h110M35 310h110M35 333h110" stroke="#b99a76"/>
+      <path d="M215 287h110M215 310h110M215 333h110" stroke="#81e0db"/>
+      <path d="M270 365v25H90v-25" stroke="#81e0db"/>
+    </g>
+    <path d="m80 377 10-12 10 12" fill="none" stroke="#81e0db" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
