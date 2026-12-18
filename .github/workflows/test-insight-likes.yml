@@ -29,7 +29,7 @@ jobs:
           MYSQL_USER: pml_test
           MYSQL_PASSWORD: local-test-only
         ports:
-          - 3306/tcp
+          - '33060:3306'
         options: >-
           --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
           --health-interval=5s
@@ -41,7 +41,7 @@ jobs:
       APP_DEBUG: 'false'
       FORCE_HTTPS: 'false'
       DB_HOST: 127.0.0.1
-      DB_PORT: ${{ job.services.mysql.ports[3306] }}
+      DB_PORT: '33060'
       DB_NAME: pml_likes_test
       DB_USER: pml_test
       DB_PASS: local-test-only
