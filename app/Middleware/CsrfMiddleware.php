@@ -9,7 +9,8 @@ final class CsrfMiddleware
 {
     public static function handle(): void
     {
-        if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+        $token = $_POST['_csrf'] ?? null;
+        if (!Csrf::verify(is_string($token) ? $token : null)) {
             Logger::warning('CSRF validation failed', [
                 'host' => $_SERVER['HTTP_HOST'] ?? '',
                 'proto' => $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '',
