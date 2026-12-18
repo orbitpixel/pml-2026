@@ -43,6 +43,7 @@ $r->get('/works', [HomeController::class, 'legacyWorks']);
 $r->get('/work', [HomeController::class, 'work']);
 $r->get('/insights', [HomeController::class, 'insights']);
 $r->get('/insights/{slug}', [HomeController::class, 'insight']);
+$r->post('/insights/{slug}/like', [\App\Controllers\InsightLikesController::class, 'update']);
 $r->get('/insight-image/{slug}', [HomeController::class, 'insightImage']);
 $r->get('/insight-cover/{slug}', [HomeController::class, 'insightCover']);
 $r->get('/ai-stop', [HomeController::class, 'legacyAiStop']);

@@ -9,6 +9,7 @@ use App\Models\Plan;
 use App\Services\EmailService;
 use App\Services\HostingLandingPages;
 use App\Services\InsightsRepository;
+use App\Services\InsightLikes;
 use App\Services\ProjectEnquiryRepository;
 use App\Services\PartnershipEnquiryRepository;
 use App\Services\Recaptcha;
@@ -664,12 +665,20 @@ final class HomeController extends Controller
 
     public function insights(): void
     {
+        header('Cache-Control: private, no-store');
+        try {
+            $likeCounts = InsightLikes::counts();
+        } catch (\PDOException $e) {
+            Logger::warning('Could not load insight like counts');
+            $likeCounts = null;
+        }
         $this->view('store/insights', [
             'title' => 'Insights',
             'nav' => 'insights',
             'metaDescription' => 'Read practical insights on software development, AI applications, product design, hosting, and digital services.',
             'featured' => InsightsRepository::featured(),
             'groups' => InsightsRepository::grouped(),
+            'likeCounts' => $likeCounts,
         ]);
     }
 
@@ -678,6 +687,13 @@ final class HomeController extends Controller
         $insight = InsightsRepository::findBySlug($slug);
         if ($insight === null) {
             abort(404);
+        }
+        header('Cache-Control: private, no-store');
+        try {
+            $likeState = InsightLikes::state($slug, InsightLikes::browserToken());
+        } catch (\PDOException $e) {
+            Logger::warning('Could not load insight like state');
+            $likeState = null;
         }
         $this->view('store/insight', [
             'title' => $insight['title'],
@@ -688,6 +704,7 @@ final class HomeController extends Controller
             'insightCover' => is_file(BASE_PATH . '/content/insight-images/' . $insight['slug'] . '.svg') ? canonical_url('/insight-cover/' . rawurlencode($insight['slug'])) : null,
             'canonicalUrl' => '/insights/' . rawurlencode($insight['slug']),
             'insight' => $insight,
+            'likeState' => $likeState,
         ]);
     }
 
@@ -1071,7 +1088,7 @@ final class HomeController extends Controller
             ['title' => 'Service providers and disclosures', 'body' => 'Cashfree processes payments and returns transaction information to us. Google reCAPTCHA is used on login, registration, enquiry, and issue-report forms to prevent abuse and may receive technical and interaction data. Issue reports and their attached images are sent to info@papermuglab.com through the server’s PHP mail service; uploaded images are held temporarily for email processing and removed from temporary storage after the send attempt. Email and hosting providers may process information as needed to deliver their services. If you accept analytics cookies, Google Analytics receives public-page usage data. We may also disclose data where required by law or necessary to protect people, rights, or security. We do not sell personal data. Each provider may process data under its own terms and privacy notice.'],
             ['title' => 'Retention and security', 'body' => 'We retain account, order, payment, invoice, enquiry, and security information for as long as needed to provide services, handle support or disputes, protect the service, and meet legal, tax, and accounting requirements. Retention periods vary by record type; information is deleted or de-identified when it is no longer needed, unless law requires retention. We use reasonable safeguards, but no online service can guarantee absolute security.'],
             ['title' => 'Your privacy requests', 'body' => 'Subject to applicable law and its commencement, you may request information about your personal data, correction or completion of inaccurate data, erasure where retention is no longer required, and grievance redressal; you may also withdraw consent where consent is the basis for processing. You can submit a request to atul@papermuglab.com, attention Atul Bhalerao, Grievance Officer. We may verify your identity before acting and may retain records where legally required.'],
-            ['title' => 'Cookies and third-party tools', 'body' => 'The site uses a session cookie for login and security. Google reCAPTCHA is loaded on protected forms and may use its own technologies. Google Analytics cookies are optional and are loaded only after you accept; analytics is not loaded on account, checkout, payment, or admin pages. See the Cookie Policy for cookie names, choices, and configured lifetimes.'],
+            ['title' => 'Cookies and third-party tools', 'body' => 'The site uses a session cookie for login and security. If you choose to like an Insight, a first-party reaction cookie remembers your choice and an article-specific hashed identifier is saved with the article slug and reaction time. This is used for the public count and to allow you to remove your reaction, not for analytics or advertising. Google reCAPTCHA is loaded on protected forms and may use its own technologies. Google Analytics cookies are optional and are loaded only after you accept; analytics is not loaded on account, checkout, payment, or admin pages. See the Cookie Policy for cookie names, choices, and configured lifetimes.'],
             ['title' => 'Children and changes', 'body' => 'The services are not designed to solicit personal data from children. If you believe a child’s personal data was submitted without required authorization, contact the Grievance Officer. We may update this notice when our data practices or legal requirements change; the current version and update date appear on this page.'],
         ]);
     }
@@ -1080,6 +1097,7 @@ final class HomeController extends Controller
     {
         $this->legalPolicy('cookie-policy', 'Cookie Policy', 'This policy explains the website’s cookies and similar technologies, including Google reCAPTCHA and optional Google Analytics.', [
             ['title' => 'Essential session cookie', 'body' => 'The first-party sms_session cookie maintains session, sign-in, and security state. It is HttpOnly, SameSite=Lax, and has a browser-session lifetime. It is necessary for account, checkout, and security functions and is not controlled by the optional analytics choice.'],
+            ['title' => 'Insight reaction cookie', 'body' => 'When you choose to like an Insight, the first-party pml_insight_reaction cookie remembers that browser’s reaction for up to 180 days from its last like action. It is HttpOnly, SameSite=Lax and Secure on HTTPS. The database stores an article-specific hashed identifier, the article slug and reaction time, not your email, IP address or raw cookie value. You can remove a reaction with the Like button while the browser still recognises it. Clearing the cookie or ending its lifetime may prevent the site from recognising that previous reaction, but does not automatically remove the saved count. This requested website function is independent of optional Analytics consent.'],
             ['title' => 'Consent preference cookie', 'body' => 'When you select Accept all or Cancel, the site stores your choice in tab-scoped session storage for up to 24 hours. Closing the tab normally clears it; browser session restoration may restore it until the deadline. It is not used to identify you.'],
             ['title' => 'Google reCAPTCHA', 'body' => 'Login, registration, enquiry, and issue-report forms load Google reCAPTCHA v2 to help prevent automated abuse. It may process IP address, browser, and interaction data and may use cookies or similar technologies. It loads when the protected form is used, independently of the optional analytics choice. Google’s privacy notice and terms apply to its processing.'],
             ['title' => 'Optional Google Analytics', 'body' => 'Google Analytics loads only after you select Accept all. It may set first-party _ga and _ga_* cookies to distinguish visits and measure public-page use. The direct Google Analytics tag uses session cookies without rolling expiry. Consent expires after 24 hours and the site attempts to remove analytics cookies when consent expires or is withdrawn. Browser session restoration may retain session cookies. If configured, Google Tag Manager loads only after acceptance and must use equivalent analytics consent and cookie settings. Analytics is not loaded on account, checkout, payment, or admin pages, and the site sends page paths without query strings. We do not intentionally send form contents, account details, or payment information to Analytics. Google may process data under its own privacy terms.'],
@@ -1108,7 +1126,7 @@ final class HomeController extends Controller
                 'supportHours' => setting('support_hours', ''),
                 'grievanceOfficer' => 'Atul Bhalerao',
                 'grievanceEmail' => 'atul@papermuglab.com',
-                'updatedAt' => '14 November 2026',
+                'updatedAt' => in_array($slug, ['privacy-policy', 'cookie-policy'], true) ? '18 December 2026' : '14 November 2026',
             ],
         ]);
     }

@@ -1,0 +1,79 @@
+name: Test Insights likes
+
+on:
+  pull_request:
+    paths:
+      - 'app/Controllers/HomeController.php'
+      - 'app/Controllers/InsightLikesController.php'
+      - 'app/Services/InsightLikes.php'
+      - 'app/Middleware/CsrfMiddleware.php'
+      - 'app/routes.php'
+      - 'app/Views/store/insight*.php'
+      - 'database/**'
+      - 'public/assets/insight-likes.js'
+      - 'tests/insight_likes_e2e.py'
+      - '.github/workflows/test-insight-likes.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: test-root-only
+          MYSQL_DATABASE: pml_likes_test
+          MYSQL_USER: pml_test
+          MYSQL_PASSWORD: local-test-only
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      APP_ENV: local
+      APP_URL: http://127.0.0.1:8000
+      APP_DEBUG: 'false'
+      FORCE_HTTPS: 'false'
+      DB_HOST: 127.0.0.1
+      DB_PORT: ${{ job.services.mysql.ports[3306] }}
+      DB_NAME: pml_likes_test
+      DB_USER: pml_test
+      DB_PASS: local-test-only
+      MYSQL_PWD: local-test-only
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PHP and MySQL client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y php8.3-cli php8.3-mysql php8.3-curl php8.3-mbstring mysql-client
+      - name: Lint changed PHP files and JavaScript
+        run: |
+          php -l app/Controllers/HomeController.php
+          php -l app/Controllers/InsightLikesController.php
+          php -l app/Services/InsightLikes.php
+          php -l app/Middleware/CsrfMiddleware.php
+          php -l app/routes.php
+          php -l app/Views/store/insight.php
+          php -l app/Views/store/insights.php
+          node --check public/assets/insight-likes.js
+      - name: Set up isolated database
+        run: |
+          mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" < database/schema.sql
+          mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" < database/migrations/20261218_add_insight_likes.sql
+      - name: Exercise the public reaction flow
+        run: |
+          php -S 127.0.0.1:8000 -t public public/index.php > /tmp/pml-likes-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; cat /tmp/pml-likes-server.log' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8000/insights >/dev/null; then break; fi
+            sleep 1
+          done
+          python3 tests/insight_likes_e2e.py
+          test "$(mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" -N -B -e 'SELECT COUNT(*) FROM insight_likes')" = 0

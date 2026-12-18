@@ -1,6 +1,7 @@
 <?php
 $shareUrl = canonical_url('/insights/' . rawurlencode($insight['slug']));
 $shareTitle = $insight['title'];
+$likeState = $likeState ?? null;
 $xShare = 'https://twitter.com/intent/tweet?' . http_build_query(['text' => $shareTitle, 'url' => $shareUrl], '', '&', PHP_QUERY_RFC3986);
 $linkedinShare = 'https://www.linkedin.com/sharing/share-offsite/?' . http_build_query(['url' => $shareUrl], '', '&', PHP_QUERY_RFC3986);
 $emailShare = 'mailto:?subject=' . rawurlencode($shareTitle) . '&body=' . rawurlencode($shareTitle . "\n\n" . $shareUrl);
@@ -33,17 +34,40 @@ $emailShare = 'mailto:?subject=' . rawurlencode($shareTitle) . '&body=' . rawurl
 .insight-detail .insight-share-action svg{width:18px;height:18px;flex:none}
 .insight-detail .insight-share-status{flex-basis:100%;font-size:.85rem;margin:0}
 .insight-detail .insight-share-status:empty{display:none}
+.insight-detail .insight-reaction{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:0 0 1.5rem;padding:0}
+.insight-detail .insight-like-button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:0 1rem;border:1px solid var(--bs-border-color,#cbd5e1);border-radius:999px;background:var(--bs-body-bg,#fff);color:var(--bs-body-color,#222);font:inherit;font-weight:650;cursor:pointer}
+.insight-detail .insight-like-button svg{width:20px;height:20px;flex:none}
+.insight-detail .insight-like-button[aria-pressed="true"]{color:#ad2445;border-color:#ad2445}
+.insight-detail .insight-like-button[aria-pressed="true"] svg{fill:currentColor}
+.insight-detail .insight-like-button:is(:hover,:focus-visible){border-color:currentColor}
+.insight-detail .insight-like-button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.insight-detail .insight-like-button:disabled{cursor:wait;opacity:.65}
+.insight-detail .insight-like-count,.insight-detail .insight-like-status{font-size:.9rem;color:inherit;margin:0}
+.insight-detail .insight-like-status{flex-basis:100%}
+.insight-detail .insight-like-status:empty{display:none}
 </style>
 <article class="insight-detail">
   <header class="insight-title-header">
     <h1><?= e($insight['title']) ?></h1>
   </header>
   <div class="insight-svg-banner">
-    <img src="<?= e($insightCover ?? $insightImage) ?>" alt="<?= e($insight['title']) ?> — article cover" width="1200" height="630" decoding="async">
+    <img src="<?= e($insightCover ?? $insightImage ?? url('/insight-image/' . rawurlencode($insight['slug']))) ?>" alt="<?= e($insight['title']) ?> — article cover" width="1200" height="630" decoding="async">
   </div>
 
   <div class="insight-detail-layout">
     <div class="insight-detail-content">
+
+    <?php if ($likeState !== null): ?>
+      <form class="insight-reaction" data-insight-like-form method="post" action="<?= e(url('/insights/' . rawurlencode($insight['slug']) . '/like')) ?>">
+        <?= csrf_field() ?>
+        <input type="hidden" name="liked" value="<?= $likeState['liked'] ? '0' : '1' ?>">
+        <button class="insight-like-button" type="submit" aria-label="Like this insight" aria-pressed="<?= $likeState['liked'] ? 'true' : 'false' ?>" aria-describedby="insight-like-count"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>Like</span></button>
+        <span class="insight-like-count" id="insight-like-count" data-like-count="<?= (int) $likeState['count'] ?>"><?= (int) $likeState['count'] ?> <?= $likeState['count'] === 1 ? 'like' : 'likes' ?></span>
+        <p class="insight-like-status" data-like-status role="status" aria-live="polite"></p>
+      </form>
+    <?php else: ?>
+      <p class="insight-like-status">Likes temporarily unavailable.</p>
+    <?php endif; ?>
 
     <section class="insight-share" aria-label="Share this insight" data-share-url="<?= e($shareUrl) ?>">
       <span class="insight-share-label">Share this insight</span>
@@ -96,3 +120,5 @@ $emailShare = 'mailto:?subject=' . rawurlencode($shareTitle) . '&body=' . rawurl
   share.querySelector('[data-share-instagram]').addEventListener('click', () => copy(true));
 })();
 </script>
+
+<script defer src="<?= e(asset('insight-likes.js')) ?>?v=20261218"></script>

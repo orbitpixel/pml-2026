@@ -3,12 +3,18 @@ $listingImage = static function (array $article): string {
     $slug = $article['slug'];
     return url((is_file(BASE_PATH . '/content/insight-images/' . $slug . '.svg') ? '/insight-cover/' : '/insight-image/') . rawurlencode($slug));
 };
+$likeCounts = $likeCounts ?? null;
 ?>
 <style>
 .insights-page .insights-featured-visual{padding:0;overflow:hidden;min-width:0}
 .insights-page .insights-featured-visual img{display:block;width:100%;height:100%;min-height:180px;object-fit:cover}
 .insights-page .insights-article-thumbnail{display:block;width:100%;aspect-ratio:1200/630;overflow:hidden;border-radius:10px;margin-bottom:1rem}
 .insights-page .insights-article-thumbnail img{display:block;width:100%;height:100%;object-fit:cover}
+.insights-page .insights-featured-footer{flex-wrap:wrap}
+.insights-page .insights-article-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-top:auto;padding-top:12px}
+.insights-page .insights-article-footer .insights-article-link{margin:0;padding:0}
+.insights-page .insight-list-likes{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap;font-size:.75rem;font-weight:600;color:#565b61}
+.insights-page .insight-list-likes svg{width:16px;height:16px;flex:none;color:#ad2445}
 </style>
 <div class="insights-page">
   <section class="insights-hero">
@@ -40,6 +46,9 @@ $listingImage = static function (array $article): string {
       <p><?= e($featured['summary']) ?></p>
       <div class="insights-featured-footer">
         <span><?= e($featured['label']) ?></span>
+        <?php if ($likeCounts !== null): $count = (int) ($likeCounts[$featured['slug']] ?? 0); ?>
+          <span class="insight-list-likes" data-likes-slug="<?= e($featured['slug']) ?>" data-like-count="<?= $count ?>"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span><?= $count ?> <?= $count === 1 ? 'like' : 'likes' ?></span></span>
+        <?php endif; ?>
         <a href="<?= e(url('/insights/' . $featured['slug'])) ?>">Read insight</a>
       </div>
     </div>
@@ -65,7 +74,12 @@ $listingImage = static function (array $article): string {
               <div class="insights-article-meta"><span><?= e($article['label']) ?></span><span><?= str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) ?></span></div>
               <h4><a href="<?= e(url('/insights/' . $article['slug'])) ?>"><?= e($article['title']) ?></a></h4>
               <p><?= e($article['summary']) ?></p>
-              <a class="insights-article-link" href="<?= e(url('/insights/' . $article['slug'])) ?>">Read insight</a>
+              <div class="insights-article-footer">
+                <a class="insights-article-link" href="<?= e(url('/insights/' . $article['slug'])) ?>">Read insight</a>
+                <?php if ($likeCounts !== null): $count = (int) ($likeCounts[$article['slug']] ?? 0); ?>
+          <span class="insight-list-likes" data-likes-slug="<?= e($article['slug']) ?>" data-like-count="<?= $count ?>"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span><?= $count ?> <?= $count === 1 ? 'like' : 'likes' ?></span></span>
+        <?php endif; ?>
+              </div>
             </article>
           <?php endforeach; ?>
         </div>
