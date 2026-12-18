@@ -25,7 +25,7 @@ $emailShare = 'mailto:?subject=' . rawurlencode($shareTitle) . '&body=' . rawurl
 .insight-detail .insight-title-header{padding:0;margin:0 0 1.5rem;background:none;border:0;box-shadow:none}
 .insight-detail .insight-title-header h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.15;margin:0;color:inherit}
 .insight-detail .insight-svg-banner{width:100%;overflow:hidden;border-radius:12px;margin-bottom:1.5rem}
-.insight-detail .insight-svg-banner img{display:block;width:100%;height:clamp(180px,30vw,360px);object-fit:cover;object-position:center}
+.insight-detail .insight-svg-banner img{display:block;width:100%;height:clamp(180px,30vw,480px);object-fit:cover;object-position:center}
 .insight-detail .insight-detail-layout{display:block;width:100%;max-width:none;padding-inline:0}
 .insight-detail .insight-detail-content{width:100%;max-width:none}
 .insight-detail .insight-share{margin-bottom:1.5rem}
