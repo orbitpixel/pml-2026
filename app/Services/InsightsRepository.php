@@ -126,6 +126,7 @@ final class InsightsRepository
 
     // Editorial clusters: canonical service paths and curated article relationships.
     private const CLUSTERS = [
+        'wordpress-plugin-update-checklist' => [['/web-hosting/wordpress-hosting', '/website-maintenance-support'], ['wordpress-backup-restore-guide', 'wordpress-automation-small-business']],
         'https-hsts-website-security' => [['/web-hosting', '/website-maintenance-support', '/website-deployment'], ['website-security-tips-small-businesses', 'dns-migration-checklist']],
         'dns-migration-checklist' => [['/web-hosting', '/website-deployment', '/website-maintenance-support'], ['shared-hosting-vs-cloud-hosting', 'wordpress-backup-restore-guide']],
         'microsoft-cloud-outages-december-2026' => [['/cloud', '/website-maintenance-support', '/website-deployment'], ['aws-azure-cloud-access-security', 'wordpress-backup-restore-guide']],
