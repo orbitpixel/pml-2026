@@ -126,6 +126,7 @@ final class InsightsRepository
 
     // Editorial clusters: canonical service paths and curated article relationships.
     private const CLUSTERS = [
+        'rise-of-forward-deployed-engineer' => [['/ai-development', '/website-deployment', '/saas'], ['building-ai-applications-that-solve-problems', 'building-with-ai-engineering', 'ai-assisted-software-development']],
         'wordpress-plugin-update-checklist' => [['/web-hosting/wordpress-hosting', '/website-maintenance-support'], ['wordpress-backup-restore-guide', 'wordpress-automation-small-business']],
         'https-hsts-website-security' => [['/web-hosting', '/website-maintenance-support', '/website-deployment'], ['website-security-tips-small-businesses', 'dns-migration-checklist']],
         'dns-migration-checklist' => [['/web-hosting', '/website-deployment', '/website-maintenance-support'], ['shared-hosting-vs-cloud-hosting', 'wordpress-backup-restore-guide']],
