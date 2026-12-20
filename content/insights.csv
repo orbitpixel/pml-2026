@@ -446,3 +446,46 @@ Further reading: MDN Strict-Transport-Security documentation (https://developer.
 Paper Mug Lab can help businesses evaluate WordPress hosting and ongoing website maintenance needs. Start with a small checklist that your team can actually follow, then improve it as your website grows.
 
 Further reading: WordPress Advanced Administration Handbook security guidance (https://developer.wordpress.org/advanced-administration/security/) and upgrading guidance (https://developer.wordpress.org/advanced-administration/upgrade/upgrading/)."
+"rise-of-forward-deployed-engineer","ai","ARTIFICIAL INTELLIGENCE","Artificial Intelligence","AI & Engineering","The Rise of the Forward Deployed Engineer","Explore why forward deployed engineers matter in the AI era, what they do, how they differ from DevOps, and the skills needed to enter the role.","0","The next frontier of software engineering is not simply building more technology. It is making technology work inside real businesses, with their existing systems, imperfect data, security requirements and people. That is where the Forward Deployed Engineer (FDE) comes in.
+
+What is a Forward Deployed Engineer?
+
+A Forward Deployed Engineer works close to the people who will use a product, combining software development with technical discovery, implementation and delivery. Rather than receiving a fully defined ticket from a product team, an FDE may begin with a broad business problem, identify the constraints, write the software and help customers bring it into everyday use.
+
+The concept predates the current generative AI wave. Palantir describes forward deployed engineering as a way for engineers to work closely with customers and inform the development of its platforms. OpenAI also describes its FDE role as combining technical delivery with customer collaboration and production adoption. These are examples of how the role works at particular companies; titles and responsibilities differ across employers.
+
+Why the role matters in the AI era
+
+An impressive AI prototype does not necessarily become a dependable application. Companies need to connect models to authorized data, handle incomplete information, measure answer quality, protect customer records and decide when a human must make the final decision. They must also stay within their cost and reliability requirements.
+
+An FDE helps close this gap between possibility and implementation. They translate a business objective into a working system, learn from actual use and share recurring problems with product teams. As technology becomes easier to demonstrate, the ability to deploy it responsibly becomes an important differentiator. This explains the role's relevance without assuming that every organization needs a dedicated FDE.
+
+What does a Forward Deployed Engineer actually do?
+
+Discovery: Understand the user's workflow, identify the bottleneck and agree on a measurable outcome before proposing a solution.
+
+Design and development: Select an appropriate architecture, build integrations and interfaces, and adapt the product without creating unnecessary customization.
+
+Production delivery: Work with the customer and infrastructure teams to test and release changes, monitor failures, protect access and prepare recovery procedures.
+
+Adoption and improvement: Observe whether the solution helps users, collect feedback, document operations and turn repeatable improvements into reusable components or upstream product changes.
+
+For example, imagine an Indian logistics business that receives hundreds of shipment enquiries. An FDE could work with its operations team to connect an existing tracking API to a support interface, introduce an AI assistant for routine questions, and route uncertain or sensitive requests to staff. Success would be assessed using verified resolution quality, handling time, escalation rates and operational cost rather than the number of AI-generated responses. This is an illustrative scenario, not a reported customer project.
+
+How is an FDE different from other engineering roles?
+
+A product software engineer often builds capabilities for many customers through a shared product. An FDE typically begins with the needs of a specific customer, while looking for changes that benefit the wider platform. A solutions architect may focus more on technical design and guidance, whereas an FDE is often expected to implement production-quality software directly. A DevOps or site reliability engineer primarily focuses on delivery infrastructure and the reliability of services, responsibilities that overlap with an FDE's work but do not always involve the same customer-facing discovery. The boundaries vary by organization.
+
+Skills that will help engineers make the transition
+
+Strong JavaScript, TypeScript or Python skills are a useful starting point. Build confidence with APIs, databases, authentication, testing, cloud deployment, monitoring and debugging. Frontend developers already have valuable experience understanding user workflows and building usable interfaces. Adding backend integration and operational ownership can help broaden that foundation.
+
+For AI-focused roles, learn how to evaluate model outputs, design fallback pathways, restrict access to data and understand the trade-offs between latency, cost and quality. Equally important are communication, requirements discovery, technical writing and the judgment to explain limitations honestly. A practical portfolio project should demonstrate not just a working demo, but deployment, evaluation, observability and documentation.
+
+The future of forward deployed engineering
+
+Engineering teams may organize this work under different names, and the market for FDEs will vary across industries. What is likely to remain valuable is the ability to turn complex technology into measurable business results without sacrificing maintainability or security. For experienced developers, learning to own the journey from customer problem to production outcome can open opportunities beyond a traditional coding role.
+
+At Paper Mug Lab, we believe that application development, infrastructure and responsible deployment should work together. Start with a real problem, choose the simplest suitable technology and measure whether the solution improves the workflow.
+
+Further reading: OpenAI's Forward Deployed Engineer role (https://openai.com/careers/forward-deployed-engineer-%28fde%29-seattle-seattle/) and Palantir's architecture overview (https://www.palantir.com/docs/foundry/architecture-center/overview)."
