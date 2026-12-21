@@ -1,7 +1,8 @@
 /* Scoped to the eight hosting landing pages; global navigation and branding are untouched. */
 .site-main .web-hosting-page.pml-hosting-v2 {
   --pml-ink:#191b1f;--pml-cream:#f6f0e5;--pml-gold:#ffc36b;--pml-brown:#82500b;--pml-line:#ded4c4;
-  width:100%;max-width:920px;box-sizing:border-box;margin-inline:auto;padding:0 clamp(12px,2.5vw,24px) 36px;
+  /* The shared .site-main.container supplies the brand width and horizontal gutters. */
+  width:100%;max-width:none;box-sizing:border-box;margin-inline:auto;padding:0 0 36px;
   color:var(--pml-ink);
 }
 .pml-hosting-v2 .pml-landing-section,.pml-hosting-v2 .marketing-plans,.pml-hosting-v2 .cl-section,.pml-hosting-v2 .ds-section {margin-block:clamp(32px,5vw,60px)}
@@ -67,8 +68,8 @@
 }
 @media(prefers-reduced-motion:reduce){.pml-hosting-v2 *, .pml-hosting-v2 *::before,.pml-hosting-v2 *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-/* The catalogue is constrained by content width, not the viewport. */
-@media(min-width:900px){
+/* Intermediate desktop containers need the compact catalogue; wide layouts use the existing full table. */
+@media(min-width:992px) and (max-width:1199px){
   .pml-hosting-v2.ds-page .ds-plan-list{--ds-columns:minmax(0,1.2fr) minmax(0,.75fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(145px,1.3fr)}
   .pml-hosting-v2.ds-page .ds-plan-header,.pml-hosting-v2.ds-page .ds-plan{grid-template-columns:var(--ds-columns);gap:.5rem;padding:.75rem}
   .pml-hosting-v2.ds-page .ds-plan-header{display:grid}
@@ -78,4 +79,5 @@
   .pml-hosting-v2.ds-page .ds-price{font-size:1.2rem}
   .pml-hosting-v2.ds-page .ds-price-action .btn{white-space:normal}
 }
+@media(min-width:1200px){.pml-hosting-v2 .pml-hero-art,.pml-hosting-v2 .cl-art,.pml-hosting-v2 .ds-rack{max-width:440px}}
 @media(max-width:540px){.pml-hosting-v2.ds-page .ds-price-action .ds-price{white-space:normal;overflow-wrap:anywhere}}

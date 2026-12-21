@@ -36,8 +36,19 @@ const paths = ['/web-hosting','/web-hosting/wordpress-hosting','/web-hosting/sta
       if (await reject.isVisible()) await reject.click();
       for (const width of [360,390,768,1024,1440]) {
         await page.setViewportSize({width,height:900});
-        const dimensions = await root.evaluate(el => ({width:el.getBoundingClientRect().width,scroll:el.scrollWidth,client:el.clientWidth}));
-        assert.ok(dimensions.width<=Math.min(width,920)+1, path+' width '+width);
+        const dimensions = await root.evaluate(el => {
+          const container = el.closest('.site-main.container');
+          const style = getComputedStyle(container);
+          const box = container.getBoundingClientRect();
+          const page = el.getBoundingClientRect();
+          const left = parseFloat(style.paddingLeft);
+          const right = parseFloat(style.paddingRight);
+          return {width:page.width, expectedWidth:container.clientWidth-left-right,
+            left:page.left, expectedLeft:box.left+container.clientLeft+left,
+            scroll:el.scrollWidth,client:el.clientWidth};
+        });
+        assert.ok(Math.abs(dimensions.width-dimensions.expectedWidth)<=1, path+' brand container width '+width+' '+JSON.stringify(dimensions));
+        assert.ok(Math.abs(dimensions.left-dimensions.expectedLeft)<=1, path+' brand gutter alignment '+width);
         assert.ok(dimensions.scroll<=dimensions.client+2,path+' content overflows at '+width+'px: '+JSON.stringify(dimensions));
       }
       if (path.startsWith('/web-hosting')) {
