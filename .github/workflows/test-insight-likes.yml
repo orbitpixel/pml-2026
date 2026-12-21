@@ -6,6 +6,8 @@ on:
       - 'app/Controllers/HomeController.php'
       - 'app/Controllers/InsightLikesController.php'
       - 'app/Services/InsightLikes.php'
+      - 'app/Services/InsightsRepository.php'
+      - 'tests/insight-cover.php'
       - 'app/Middleware/CsrfMiddleware.php'
       - 'app/routes.php'
       - 'app/Views/store/insight*.php'
@@ -57,6 +59,9 @@ jobs:
           php -l app/Controllers/HomeController.php
           php -l app/Controllers/InsightLikesController.php
           php -l app/Services/InsightLikes.php
+          php -l app/Services/InsightsRepository.php
+          php -l tests/insight-cover.php
+          php tests/insight-cover.php
           php -l app/Middleware/CsrfMiddleware.php
           php -l app/routes.php
           php -l app/Views/store/insight.php

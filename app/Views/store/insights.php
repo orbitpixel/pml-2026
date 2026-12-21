@@ -1,7 +1,6 @@
 <?php
 $listingImage = static function (array $article): string {
-    $slug = $article['slug'];
-    return url((is_file(BASE_PATH . '/content/insight-images/' . $slug . '.svg') ? '/insight-cover/' : '/insight-image/') . rawurlencode($slug));
+    return \App\Services\InsightsRepository::coverUrl($article['slug']);
 };
 $likeCounts = $likeCounts ?? null;
 ?>
