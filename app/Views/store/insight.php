@@ -80,12 +80,13 @@ $emailShare = 'mailto:?subject=' . rawurlencode($shareTitle) . '&body=' . rawurl
       <p class="insight-share-status" role="status" aria-live="polite"></p>
     </section>
 
+      <?php $contextual = \App\Services\InsightsRepository::contextualLinks($insight); $usedServices = []; ?>
       <?php foreach ($insight['paragraphs'] as $paragraph): ?>
-        <p><?= e($paragraph) ?></p>
+        <p><?= \App\Services\InsightsRepository::linkedParagraph($paragraph, $contextual, $usedServices) ?></p>
       <?php endforeach; ?>
-      <?php $serviceLinks = \App\Services\InsightsRepository::serviceLinks($insight); ?>
+      <?php $serviceLinks = array_slice(array_diff_key(\App\Services\InsightsRepository::serviceLinks($insight), $usedServices), 0, max(0, 3 - count($usedServices)), true); ?>
       <?php if ($serviceLinks): ?>
-        <p>Explore relevant services: <?php $separator = ''; foreach ($serviceLinks as $path => $label): ?><?= e($separator) ?><a class="text-decoration-underline" data-pml-service="<?= e(str_starts_with($path, '/web-hosting') ? 'hosting' : ($path === '/cloud' ? 'cloud' : ($path === '/website-maintenance-support' ? 'maintenance' : (in_array($path, ['/ai-development','/saas','/website-deployment'], true) ? 'development' : 'other')))) ?>" href="<?= e(url($path)) ?>"><?= e($label) ?></a><?php $separator = ' · '; endforeach; ?>.</p>
+        <p>Explore relevant services: <?php $separator = ''; foreach ($serviceLinks as $path => $label): ?><?= e($separator) ?><a class="text-decoration-underline" data-pml-service="<?= e(\App\Services\InsightsRepository::serviceCategory($path)) ?>" href="<?= e(url($path)) ?>"><?= e($label) ?></a><?php $separator = ' · '; endforeach; ?>.</p>
       <?php endif; ?>
       <?php $relatedInsights = \App\Services\InsightsRepository::related($insight); ?>
       <?php if ($relatedInsights): ?>
