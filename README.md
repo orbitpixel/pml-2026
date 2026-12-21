@@ -86,3 +86,9 @@ PDO prepared statements everywhere · `password_hash` + rehash · session ID reg
 - A customer buying the same plan twice gets two subscriptions (they should use *Renew*); change if you prefer to block this.
 - Access control for your actual product: use `SubscriptionService::userHasAccessToPlan($userId, $planId)` (true in `active` and `grace`).
 - Have your CA confirm GSTIN, SAC code, invoice wording and the invoice numbering series before go-live.
+
+### Google Analytics (GA4)
+
+Paper Mug Lab's production measurement ID defaults to `G-1L6296CN7E` on papermuglab.com (including www) when `GA_MEASUREMENT_ID_PRODUCTION` is absent or blank. Local installs remain disabled unless an ID is explicitly configured. To override the default, set the profile-specific measurement ID; to disable the direct GA4 tag, set it to `off` and leave the GTM container ID blank. The existing cookie-consent loader initializes GA4 only after acceptance, sends one explicit page view, and keeps the private-page exclusions. If a GTM container ID is configured, configure this GA4 property in that container instead of installing a second direct tag.
+
+Run `php tests/ga4-config.test.php` and `node tests/clarity-consent.test.js` to test configuration and consent behavior.

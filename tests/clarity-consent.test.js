@@ -58,3 +58,25 @@ for (const options of [{id:''},{search:'?email=test@example.com'},{hash:'#privat
   assert.deepEqual(p.tags,[]);
 }
 console.log('Clarity consent, revocation, deduplication, old-consent reset, GA4 and privacy gates passed.');
+
+const measurement = 'G-1L6296CN7E';
+const googleTag = 'https://www.googletagmanager.com/gtag/js?id=' + measurement;
+p = page({id:'',ga:measurement});
+assert.deepEqual(p.tags,[]);
+p.accept.click();
+p.accept.click();
+assert.deepEqual(p.tags,[googleTag]);
+const googleCommands = Array.from(p.window.dataLayer, args=>Array.from(args));
+assert.equal(googleCommands.filter(a=>a[0]==='config' && a[1]===measurement).length,1);
+assert.equal(googleCommands.find(a=>a[0]==='config')[2].send_page_view,false);
+assert.equal(googleCommands.filter(a=>a[0]==='event' && a[1]==='page_view').length,1);
+p.reject.click();
+assert.equal(p.window['ga-disable-'+measurement],true);
+assert.equal(p.location.reloaded,true);
+p = page({id:'',ga:measurement,gtm:'GTM-TEST'});
+p.accept.click();
+assert.deepEqual(p.tags,['https://www.googletagmanager.com/gtm.js?id=GTM-TEST']);
+assert.equal(p.window.dataLayer.filter(a=>a.event==='pml_analytics_consent').length,1);
+p = page({id:'',ga:measurement,saved:{pml_consent_v3:consent('rejected')}});
+assert.deepEqual(p.tags,[]);
+console.log('GA4 property, single direct page view, consent, and GTM deduplication passed.');
