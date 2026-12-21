@@ -126,6 +126,9 @@ final class InsightsRepository
 
     // Editorial clusters: canonical service paths and curated article relationships.
     private const CLUSTERS = [
+        'wordpress-backup-restore-guide' => [['/web-hosting/wordpress-hosting', '/website-maintenance-support'], ['wordpress-plugin-update-checklist', 'wordpress-speed-optimization']],
+        'aws-azure-cloud-access-security' => [['/cloud', '/website-deployment'], ['cloud-cost-optimization-small-businesses', 'microsoft-cloud-outages-december-2026']],
+        'saas-onboarding-user-activation' => [['/web-hosting/startup-hosting', '/saas'], ['building-ai-applications-that-solve-problems', 'react-website-performance-optimization']],
         'rise-of-forward-deployed-engineer' => [['/ai-development', '/website-deployment', '/saas'], ['building-ai-applications-that-solve-problems', 'building-with-ai-engineering', 'ai-assisted-software-development']],
         'wordpress-plugin-update-checklist' => [['/web-hosting/wordpress-hosting', '/website-maintenance-support'], ['wordpress-backup-restore-guide', 'wordpress-automation-small-business']],
         'https-hsts-website-security' => [['/web-hosting', '/website-maintenance-support', '/website-deployment'], ['website-security-tips-small-businesses', 'dns-migration-checklist']],
@@ -152,7 +155,48 @@ final class InsightsRepository
         'website-cybersecurity-incident-response' => [['/website-maintenance-support', '/web-hosting'], ['website-security-tips-small-businesses', 'wordpress-automation-small-business']],
         'ai-assisted-software-development' => [['/ai-development', '/website-deployment'], ['javascript-async-await-dos-and-donts', 'ai-agents-small-businesses']],
     ];
+    // Exact, editorially reviewed body phrases. Never inject links into unrelated content.
+    // Future articles may add one or two natural phrases from the actual CSV body.
+    private const CONTEXTUAL = [
+        'website-performance-why-slow' => ['/web-hosting' => 'shared web hosting plans'],
+        'shared-hosting-vs-cloud-hosting' => ['/web-hosting/starter-hosting' => 'suitable shared plan', '/cloud' => 'cloud infrastructure', '/dedicated-server' => 'dedicated server configurations'],
+        'website-security-tips-small-businesses' => ['/web-hosting/small-business-hosting' => 'small business hosting'],
+        'javascript-async-await-dos-and-donts' => ['/cloud' => 'cloud hosting requirements'],
+        'cloud-cost-optimization-small-businesses' => ['/cloud' => 'Cloud Hosting', '/web-hosting/startup-hosting' => 'startup hosting options'],
+        'ai-powered-web-hosting' => ['/web-hosting/starter-hosting' => 'annual starter hosting', '/web-hosting' => 'Web Hosting'],
+        'wordpress-automation-small-business' => ['/web-hosting/wordpress-hosting' => 'WordPress hosting'],
+        'website-cybersecurity-incident-response' => ['/web-hosting/small-business-hosting' => 'small business hosting'],
+        'improve-core-web-vitals' => ['/web-hosting' => 'web hosting resources'],
+        'wordpress-speed-optimization' => ['/web-hosting/wordpress-hosting' => 'WordPress hosting'],
+        'php-mysql-performance-optimization' => ['/web-hosting/php-hosting' => 'PHP and MySQL hosting'],
+        'react-website-performance-optimization' => ['/paas' => 'application platform hosting'],
+        'reduce-server-response-time-ttfb' => ['/dedicated-server' => 'dedicated server configurations', '/cloud' => 'cloud server enquiries'],
+        'cdn-website-caching-guide' => ['/web-hosting' => 'web hosting', '/cloud' => 'cloud services'],
+        'wordpress-backup-restore-guide' => ['/web-hosting/wordpress-hosting' => 'WordPress hosting plans'],
+        'aws-azure-cloud-access-security' => ['/cloud' => 'cloud hosting'],
+        'saas-onboarding-user-activation' => ['/web-hosting/startup-hosting' => 'startup hosting plan'],
+        'utm-tracking-small-business-guide' => ['/web-hosting' => 'canonical web hosting page'],
+        'microsoft-cloud-outages-december-2026' => ['/cloud' => 'cloud hosting'],
+        'dns-migration-checklist' => ['/web-hosting/small-business-hosting' => 'small business hosting'],
+        'https-hsts-website-security' => ['/web-hosting' => 'shared web hosting'],
+        'wordpress-plugin-update-checklist' => ['/web-hosting/wordpress-hosting' => 'WordPress hosting'],
+    ];
+
+    // Evergreens first, then a recent article with a matching contextual link.
+    private const HOSTING_RECOMMENDATIONS = [
+        '/web-hosting' => ['shared-hosting-vs-cloud-hosting', 'website-performance-why-slow'],
+        '/web-hosting/wordpress-hosting' => ['wordpress-speed-optimization', 'wordpress-backup-restore-guide'],
+        '/web-hosting/starter-hosting' => ['shared-hosting-vs-cloud-hosting', 'ai-powered-web-hosting'],
+        '/web-hosting/small-business-hosting' => ['website-security-tips-small-businesses', 'dns-migration-checklist'],
+        '/web-hosting/php-hosting' => ['php-mysql-performance-optimization', 'reduce-server-response-time-ttfb'],
+        '/web-hosting/startup-hosting' => ['cloud-cost-optimization-small-businesses', 'saas-onboarding-user-activation'],
+        '/cloud' => ['cloud-cost-optimization-small-businesses', 'aws-azure-cloud-access-security'],
+        '/dedicated-server' => ['shared-hosting-vs-cloud-hosting', 'reduce-server-response-time-ttfb'],
+        '/paas' => ['react-website-performance-optimization', 'saas-onboarding-user-activation'],
+    ];
+
     private const SERVICES = [
+        '/dedicated-server' => 'Dedicated server hosting',
         '/web-hosting' => 'Shared web hosting',
         '/cloud' => 'Cloud hosting and servers',
         '/website-maintenance-support' => 'Website maintenance and support',
@@ -175,7 +219,10 @@ final class InsightsRepository
 
     public static function serviceLinks(array $article): array
     {
-        $paths = self::CLUSTERS[$article['slug']][0] ?? self::CATEGORY_SERVICES[$article['category']] ?? [];
+        $paths = array_unique(array_merge(
+            array_keys(self::contextualLinks($article)),
+            self::CLUSTERS[$article['slug']][0] ?? self::CATEGORY_SERVICES[$article['category']] ?? []
+        ));
         $links = [];
         foreach ($paths as $path) {
             if (isset(self::SERVICES[$path])) {
@@ -185,16 +232,64 @@ final class InsightsRepository
         return $links;
     }
 
+    public static function contextualLinks(array $article): array
+    {
+        $links = [];
+        foreach (self::CONTEXTUAL[$article['slug']] ?? [] as $path => $anchor) {
+            if (isset(self::SERVICES[$path]) && $anchor !== '' && str_contains($article['content'], $anchor)) {
+                $links[$path] = $anchor;
+            }
+        }
+        return array_slice($links, 0, 3, true);
+    }
+
+    public static function serviceCategory(string $path): string
+    {
+        return match (true) {
+            str_starts_with($path, '/web-hosting'), $path === '/dedicated-server' => 'hosting',
+            $path === '/cloud', $path === '/paas' => 'cloud',
+            $path === '/website-maintenance-support' => 'maintenance',
+            in_array($path, ['/ai-development', '/saas', '/website-deployment'], true) => 'development',
+            default => 'other',
+        };
+    }
+
+    // Escape all original prose and link only the first exact occurrence of each
+    // approved phrase. The destination is restricted to canonical service routes.
+    public static function linkedParagraph(string $paragraph, array $links, array &$used): string
+    {
+        $html = '';
+        while ($paragraph !== '') {
+            $next = null;
+            foreach ($links as $path => $anchor) {
+                if (isset($used[$path]) || !isset(self::SERVICES[$path]) || $anchor === '') { continue; }
+                $offset = strpos($paragraph, $anchor);
+                if ($offset !== false && ($next === null || $offset < $next[0])) {
+                    $next = [$offset, $path, $anchor];
+                }
+            }
+            if ($next === null) { return $html . e($paragraph); }
+            [$offset, $path, $anchor] = $next;
+            $html .= e(substr($paragraph, 0, $offset)) . '<a class="text-decoration-underline" data-pml-contextual data-pml-service="'
+                . e(self::serviceCategory($path)) . '" href="' . e(url($path)) . '">' . e($anchor) . '</a>';
+            $used[$path] = true;
+            $paragraph = substr($paragraph, $offset + strlen($anchor));
+        }
+        return $html;
+    }
+
     public static function related(array $article): array
     {
         $related = [];
+        $limit = $article['slug'] === 'website-performance-why-slow' ? 6 : 2;
         foreach (self::CLUSTERS[$article['slug']][1] ?? [] as $slug) {
+            if (count($related) >= $limit) { break; }
             if ($slug !== $article['slug'] && ($candidate = self::findBySlug($slug)) !== null) {
                 $related[$slug] = $candidate;
             }
         }
         foreach (array_reverse(self::all()) as $candidate) {
-            if (count($related) >= 2) {
+            if (count($related) >= $limit) {
                 break;
             }
             if ($candidate['slug'] !== $article['slug'] && $candidate['category'] === $article['category']) {
@@ -207,12 +302,14 @@ final class InsightsRepository
     public static function forService(string $path): array
     {
         $matches = [];
-        foreach (array_reverse(self::all()) as $article) {
-            if (isset(self::serviceLinks($article)[$path])) {
-                $matches[] = $article;
-                if (count($matches) === 3) { break; }
-            }
+        foreach (self::HOSTING_RECOMMENDATIONS[$path] ?? [] as $slug) {
+            if (($article = self::findBySlug($slug)) !== null) { $matches[$slug] = $article; }
         }
-        return array_slice($matches, 0, 3);
+        foreach (array_reverse(self::all()) as $article) {
+            if (count($matches) >= 3) { break; }
+            $links = isset(self::HOSTING_RECOMMENDATIONS[$path]) ? self::contextualLinks($article) : self::serviceLinks($article);
+            if (isset($links[$path])) { $matches[$article['slug']] = $article; }
+        }
+        return array_values($matches);
     }
 }

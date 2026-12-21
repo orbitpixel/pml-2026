@@ -180,7 +180,7 @@ check('unknown service has no recommendations', I::forService('/missing-service'
 $listHtml = App\Core\View::capture('store/insights', ['featured' => $featured, 'groups' => $groups]);
 check('insights list renders every non-featured article', substr_count($listHtml, 'class="insights-article-card"'), count($articles) - 1);
 $detailHtml = App\Core\View::capture('store/insight', ['insight' => $latest]);
-check('insight detail renders CSV paragraphs and title', str_contains($detailHtml, e($latest['paragraphs'][0])) && str_contains($detailHtml, e($latest['title'])), true);
+check('insight detail renders CSV paragraphs and title', str_contains(strip_tags($detailHtml), e($latest['paragraphs'][0])) && str_contains($detailHtml, e($latest['title'])), true);
 $discussHtml = App\Core\View::capture('store/discuss', ['email' => 'support@example.com', 'phone' => '+91 99228 63725', 'hours' => 'Weekdays']);
 check('discussion page renders enquiry fields, configured reCAPTCHA, and next steps', str_contains($discussHtml, 'name="name"') && str_contains($discussHtml, 'name="service"') && str_contains($discussHtml, 'name="details"') && (!App\Services\Recaptcha::enabled() || str_contains($discussHtml, 'Human verification')) && str_contains($discussHtml, 'We Get to Work'), true);
 $loginHtml = App\Core\View::capture('auth/login');

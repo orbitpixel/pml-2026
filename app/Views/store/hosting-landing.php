@@ -69,10 +69,7 @@ $icons = ['M4 12h16M12 4v16M5 5h14v14H5z','M12 3l8 4v5c0 5-8 9-8 9s-8-4-8-9V7z M
     <div class="marketing-section-heading"><h2>Frequently asked questions</h2></div>
     <div><?php foreach ($landing[5] as [$question, $answer]): ?><details class="pml-faq"><summary><?= e($question) ?></summary><p><?= e($answer) ?></p></details><?php endforeach; ?></div>
   </section>
-  <section class="pml-landing-section">
-    <h2>Helpful insights</h2>
-    <ul><?php foreach ($landing[6] as $slug): $guide = \App\Services\InsightsRepository::findBySlug($slug); if (!$guide) continue; ?><li><a href="<?= e(url('/insights/' . rawurlencode($slug))) ?>"><?= e($guide['title']) ?></a></li><?php endforeach; ?></ul>
-  </section>
+  <?php $insightServicePath = '/web-hosting/' . $landingSlug; require BASE_PATH . '/app/Views/partials/service-insights.php'; ?>
   <section class="pml-landing-section">
     <h2>Related hosting services</h2>
     <div class="pml-link-grid"><?php foreach (\App\Services\HostingLandingPages::PAGES as $slug => $page): if ($slug === $landingSlug) continue; ?><a href="<?= e(url('/web-hosting/' . $slug)) ?>"><?= e($page[0]) ?> <span aria-hidden="true">→</span></a><?php endforeach; ?><a href="<?= e(url('/cloud')) ?>">Cloud hosting <span aria-hidden="true">→</span></a></div>
