@@ -1,9 +1,9 @@
-<article class="web-hosting-page">
+<article class="web-hosting-page pml-hosting-v2">
   <header class="marketing-hero pml-minimal-hero"><div class="marketing-hero-box"><div class="marketing-hero-copy">
-    <h1>Compare web hosting<br><em>plans and pricing.</em></h1>
-    <p class="marketing-hero-description">Start small and grow with Paper Mug Lab. Compare our current shared hosting plans, billing periods, and included features. Choose a plan to see the order details and applicable taxes before checkout.</p>
-    <div class="store-hero-actions"><a class="btn btn-primary" href="#web-hosting-plans">Compare hosting plans</a></div>
-    </div><div class="pml-hero-art" aria-hidden="true"><svg viewBox="0 0 420 340" fill="none"><circle cx="210" cy="166" r="139" fill="#ffc36b"/><circle cx="210" cy="166" r="154" stroke="#b89b70" stroke-dasharray="3 8"/><g stroke="#191b1f" stroke-width="3" stroke-linejoin="round"><path d="m83 204 127-58 127 58-127 62z" fill="#fff9ed"/><path d="M83 204v25l127 62 127-62v-25l-127 62z" fill="#191b1f"/><path d="m83 154 127-58 127 58-127 62z" fill="#fff9ed"/><path d="M83 154v25l127 62 127-62v-25l-127 62z" fill="#191b1f"/><path d="m83 104 127-58 127 58-127 62z" fill="#fff9ed"/><path d="M83 104v25l127 62 127-62v-25l-127 62z" fill="#191b1f"/></g></svg></div></div>
+    <h1>Affordable web hosting<br><em>plans in India.</em></h1>
+    <p class="marketing-hero-description">Affordable web hosting plans in India. Start small and grow with Paper Mug Lab. Compare our current shared hosting plans, billing periods, and included features. Choose a plan to see the order details and applicable taxes before checkout.</p>
+    <div class="store-hero-actions"><a class="btn btn-primary" href="#web-hosting-plans" data-pml-hosting-cta="compare">Compare hosting plans</a></div>
+    </div><div class="pml-hero-art"><svg viewBox="0 0 420 340" fill="none" role="img" aria-label="Three shared hosting server layers"><circle cx="210" cy="166" r="139" fill="#ffc36b"/><circle cx="210" cy="166" r="154" stroke="#b89b70" stroke-dasharray="3 8"/><g stroke="#191b1f" stroke-width="3" stroke-linejoin="round"><path d="m83 204 127-58 127 58-127 62z" fill="#fff9ed"/><path d="M83 204v25l127 62 127-62v-25l-127 62z" fill="#191b1f"/><path d="m83 154 127-58 127 58-127 62z" fill="#fff9ed"/><path d="M83 154v25l127 62 127-62v-25l-127 62z" fill="#191b1f"/><path d="m83 104 127-58 127 58-127 62z" fill="#fff9ed"/><path d="M83 104v25l127 62 127-62v-25l-127 62z" fill="#191b1f"/></g></svg></div></div>
   </header>
 
   <?php require BASE_PATH . '/app/Views/store/hosting-subscriptions.php'; ?>
@@ -42,9 +42,9 @@
   <section class="marketing-plans" aria-labelledby="hosting-comparison-title">
     <div class="marketing-section-heading">
       <div>
-        <p class="site-eyebrow">THE GROWTH SERIES / FEATURE COMPARISON</p>
+        
         <h2 id="hosting-comparison-title">Advanced hosting features.</h2>
-        <p>Compare backup options, developer tools, security and resource tiers across our shared hosting packages.</p>
+        <p>Compare backup options, developer tools, security and resource tiers across our shared hosting packages. Confirm the included features in the active plan before ordering.</p>
       </div>
     </div>
     <div class="hosting-comparison-wrap" role="region" aria-labelledby="hosting-comparison-title">
@@ -172,9 +172,14 @@
     <p class="small mt-3">Feature availability varies by hosting plan.</p>
   </section>
 
+  <section class="pml-landing-section">
+    <h2>Start your website in three steps</h2>
+    <ol class="pml-step-grid"><li><h3>Compare plans</h3><p>Choose storage, bandwidth and email resources based on your website.</p></li><li><h3>Review your order</h3><p>Check billing period, taxes, domains and renewal terms before paying.</p></li><li><h3>Launch your site</h3><p>Connect your domain, set up HTTPS and test your website on mobile.</p></li></ol>
+  </section>
+  <section class="marketing-plans pml-faq-layout"><div class="marketing-section-heading"><h2>Web hosting FAQs</h2></div><div><?php foreach (['What is affordable web hosting?' => 'Shared hosting lets several websites use the same server infrastructure. Compare actual resources and total cost rather than price alone.', 'Can I buy hosting for ₹500 per year?' => 'Check our starter hosting page for the current offer. The annual ₹500 price is displayed only when a matching active plan is available.', 'Can I host a WordPress site?' => 'Compare plan-specific WordPress installation, PHP compatibility, backups and staging before ordering.', 'Are taxes and domains included?' => 'Check the plan and checkout details for applicable GST and domain registration or renewal costs.'] as $q => $a): ?><details class="pml-faq"><summary><?= e($q) ?></summary><p><?= e($a) ?></p></details><?php endforeach; ?></div></section>
   <section class="marketing-plans">
     <h2>Find hosting for your needs</h2>
-    <ul><?php foreach (\App\Services\HostingLandingPages::PAGES as $slug => $page): ?><li><a href="<?= e(url('/web-hosting/' . $slug)) ?>"><?= e($page[0]) ?></a></li><?php endforeach; ?></ul>
+    <div class="pml-link-grid"><?php foreach (\App\Services\HostingLandingPages::PAGES as $slug => $page): ?><a href="<?= e(url('/web-hosting/' . $slug)) ?>"><?= e($page[0]) ?> <span aria-hidden="true">→</span></a><?php endforeach; ?><a href="<?= e(url('/cloud')) ?>">Cloud hosting</a><a href="<?= e(url('/dedicated-server')) ?>">Dedicated servers</a></div>
   </section>
   <?php $insightServicePath = '/web-hosting'; require BASE_PATH . '/app/Views/partials/service-insights.php'; ?>
   <section class="web-hosting-help" aria-labelledby="web-hosting-help-title">

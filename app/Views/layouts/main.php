@@ -10,7 +10,10 @@ if (($ogType ?? '') === 'article') {
 }
 $pageDescription = $metaDescription ?? 'Affordable shared hosting, cloud servers, software development and support from Paper Mug Lab.';
 $pageUrl = canonical_url($canonicalUrl ?? \App\Core\Request::path());
-$socialImage = $insightImage ?? asset('pml-logo.svg');
+$hostingLandingPath = \App\Core\Request::path();
+$isHostingLanding = in_array($hostingLandingPath, ['/web-hosting', '/cloud', '/dedicated-server'], true)
+    || (preg_match('#^/web-hosting/([^/]+)$#D', $hostingLandingPath, $hostingMatch) && isset(\App\Services\HostingLandingPages::PAGES[$hostingMatch[1]]));
+$socialImage = $insightImage ?? asset($isHostingLanding ? 'pml-social.png' : 'pml-logo.svg');
 $brandLogo = asset('pml-logo.svg');
 $ogType = ($ogType ?? 'website') === 'article' ? 'article' : 'website';
 $path = \App\Core\Request::path();
@@ -154,6 +157,7 @@ if ($ogType === 'article') {
 <?php if ($isCustomerDashboard): ?><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet"><?php endif; ?>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="<?= e(asset('app.css')) ?>?v=20261210-skip-focus" rel="stylesheet">
+<?php if ($isHostingLanding): ?><link href="<?= e(asset('hosting-landing-v2.css')) ?>?v=1" rel="stylesheet"><?php endif; ?>
 </head><body class="site-theme d-flex flex-column min-vh-100 <?= $path === '/' ? 'site-home' : '' ?> <?= $isCustomerDashboard ? 'customer-dashboard-theme' : '' ?>">
 <a class="pml-skip-link" href="#main-content">Skip to main content</a>
 <nav class="navbar navbar-expand-xxl site-navbar" aria-label="Primary navigation">

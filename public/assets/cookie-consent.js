@@ -92,6 +92,8 @@
   // Only fixed event names and enumerated values are accepted; never forward form data.
   const allowed = {
     hosting_plan_click: ['shared_hosting'],
+    hosting_cta_click: ['compare'],
+    hosting_enquiry_click: ['cloud','dedicated_server'],
     generate_lead: ['cloud','dedicated_server','partner','project'],
     tool_usage: ['dns-lookup','ssl-checker','meta-tag-checker','json-formatter'],
     article_to_service_click: ['hosting','cloud','development','maintenance','other'],
@@ -114,8 +116,15 @@
     try { return document.referrer ? new URL(document.referrer).origin : ''; } catch { return ''; }
   };
   document.addEventListener('click', event => {
-    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!(event.target instanceof Element)) return;
+    const enquiry = event.target.closest('button[data-cl-plan],button[data-ds-plan]');
+    if (enquiry) {
+      window.pmlTrack('hosting_enquiry_click', enquiry.hasAttribute('data-cl-plan') ? 'cloud' : 'dedicated_server');
+      return;
+    }
+    const link = event.target.closest('a[href]');
     if (!link) return;
+    if (link.dataset.pmlHostingCta === 'compare') { window.pmlTrack('hosting_cta_click','compare'); return; }
     if (link.matches('.insight-share-action')) { window.pmlTrack('article_share_click',link.dataset.platform); return; }
     const href = link.getAttribute('href') || '';
     if (href.startsWith('mailto:')) { window.pmlTrack('contact_click','email'); return; }

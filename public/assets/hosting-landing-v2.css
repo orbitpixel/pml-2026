@@ -1,0 +1,81 @@
+/* Scoped to the eight hosting landing pages; global navigation and branding are untouched. */
+.site-main .web-hosting-page.pml-hosting-v2 {
+  --pml-ink:#191b1f;--pml-cream:#f6f0e5;--pml-gold:#ffc36b;--pml-brown:#82500b;--pml-line:#ded4c4;
+  width:100%;max-width:920px;box-sizing:border-box;margin-inline:auto;padding:0 clamp(12px,2.5vw,24px) 36px;
+  color:var(--pml-ink);
+}
+.pml-hosting-v2 .pml-landing-section,.pml-hosting-v2 .marketing-plans,.pml-hosting-v2 .cl-section,.pml-hosting-v2 .ds-section {margin-block:clamp(32px,5vw,60px)}
+.pml-hosting-v2 .pml-landing-section h2,.pml-hosting-v2 .marketing-section-heading h2 {font-size:clamp(1.65rem,3.2vw,2.45rem);line-height:1.14;letter-spacing:-.035em}
+.site-theme .pml-hosting-v2 .marketing-hero-box,.pml-hosting-v2.cl-page .cl-hero,.pml-hosting-v2.ds-page .ds-hero {
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);align-items:center;gap:clamp(16px,3vw,32px);
+  min-height:0;padding:clamp(24px,4vw,44px);border:1px solid var(--pml-line);border-radius:22px;
+  background:radial-gradient(ellipse at 90% 25%,#ffe5bb 0%,transparent 62%),var(--pml-cream);color:var(--pml-ink);box-shadow:none;
+}
+.site-theme .pml-hosting-v2 .marketing-hero h1,.pml-hosting-v2.cl-page .cl-hero h1,.pml-hosting-v2.ds-page .ds-hero h1 {
+  font-size:clamp(2.15rem,4.8vw,3.7rem);line-height:1.05;letter-spacing:-.05em;margin:0 0 18px;color:var(--pml-ink);overflow-wrap:break-word;
+}
+.pml-hosting-v2.cl-page .cl-hero p,.pml-hosting-v2.ds-page .ds-hero p {color:#514b43;line-height:1.65}
+.pml-hosting-v2.cl-page .cl-hero .btn-primary,.pml-hosting-v2.ds-page .ds-hero .btn-primary {background:var(--pml-ink);color:#fff9ed;border-color:var(--pml-ink)}
+.pml-hosting-v2.cl-page .cl-hero .btn-outline-secondary,.pml-hosting-v2.ds-page .ds-hero .btn-outline-secondary {color:var(--pml-ink);border-color:var(--pml-brown)}
+.pml-hosting-v2 .pml-hero-art,.pml-hosting-v2 .cl-art,.pml-hosting-v2 .ds-rack {width:100%;max-width:320px;min-width:0;display:block;margin-inline:auto}
+.pml-hosting-v2 .pml-hero-art svg {display:block;width:100%;height:auto;aspect-ratio:420/340}
+.pml-hosting-v2 .pml-section-head {margin-bottom:18px}
+.pml-hosting-v2 .pml-plan-grid,.pml-hosting-v2 .pml-feature-grid,.pml-hosting-v2 .pml-use-grid,.pml-hosting-v2 .pml-step-grid,.pml-hosting-v2 .pml-link-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pml-hosting-v2 .pml-plan-card,.pml-hosting-v2 .pml-feature,.pml-hosting-v2 .pml-use,.pml-hosting-v2 .pml-step-grid li,.pml-hosting-v2.cl-page .cl-card,.pml-hosting-v2.ds-page .ds-tile {min-width:0;border:1px solid var(--pml-line);border-radius:16px;padding:clamp(16px,2vw,22px);background:#fffaf0;color:var(--pml-ink)}
+.pml-hosting-v2 .pml-plan-card {display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.pml-hosting-v2 .pml-plan-card ul {padding-left:1.2rem;margin-bottom:8px;overflow-wrap:anywhere}
+.pml-hosting-v2 .pml-plan-card .btn {margin-top:auto}
+.pml-hosting-v2 .pml-price {font-size:1.65rem;font-weight:800;line-height:1.18;letter-spacing:-.035em;margin:0}
+.pml-hosting-v2 .pml-price small {font-size:.85rem;font-weight:500;letter-spacing:0}
+.pml-hosting-v2 .pml-feature svg,.pml-hosting-v2 .pml-use svg {width:44px;height:44px;padding:9px;color:var(--pml-ink);background:var(--pml-gold);border-radius:10px;margin-bottom:12px;flex-shrink:0}
+.pml-hosting-v2 .pml-use {display:flex;align-items:center;gap:12px}
+.pml-hosting-v2 .pml-use svg {margin:0;width:36px;height:36px}
+.pml-hosting-v2 .pml-feature h3,.pml-hosting-v2 .pml-step-grid h3,.pml-hosting-v2 .pml-plan-card h3 {font-size:1.12rem;line-height:1.3;margin-bottom:.55rem}
+.pml-hosting-v2 .pml-step-grid {list-style-position:inside;counter-reset:steps;padding:0}
+.pml-hosting-v2 .pml-step-grid li::marker {font-weight:800;color:var(--pml-brown)}
+.pml-hosting-v2 .pml-step-grid p {margin:0}
+.pml-hosting-v2 .pml-why-panel,.pml-hosting-v2.cl-page .cl-callout {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:24px;padding:clamp(24px,4vw,40px);background:var(--pml-ink);color:#fff9ed;border-radius:20px}
+.site-theme .pml-hosting-v2 .pml-why-panel h2,.site-theme .pml-hosting-v2 .pml-why-panel p,.site-theme .pml-hosting-v2 .cl-callout h2,.site-theme .pml-hosting-v2 .cl-callout p {color:#fff9ed;margin:0 0 8px}
+.pml-hosting-v2 .pml-why-panel .btn-primary {background:var(--pml-gold);border-color:var(--pml-gold);color:var(--pml-ink)}
+.pml-hosting-v2 .pml-link-grid a {display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--pml-line);border-radius:12px;background:#fffaf0;padding:16px;min-height:56px;text-decoration:none;color:var(--pml-brown)}
+.site-theme .pml-hosting-v2 .pml-link-grid a:hover {background:#ffe5bb;text-decoration:underline}
+.site-theme .pml-hosting-v2 .marketing-plans {padding:clamp(16px,3vw,28px)}
+.pml-hosting-v2 .marketing-section-heading {gap:12px;flex-wrap:wrap}
+.pml-hosting-v2 .web-hosting-benefits-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.pml-hosting-v2 #web-hosting-plans .hosting-recommended {background:#fffaf0;border:2px solid #b67a26;box-shadow:none;animation:none;--hosting-accent:#82500b}
+.pml-hosting-v2 #web-hosting-plans .hosting-recommended:hover {animation:none;transform:none;box-shadow:0 4px 18px #82500b18}
+.pml-hosting-v2 #web-hosting-plans .marketing-subscription-card {min-width:0;overflow-wrap:anywhere;padding:clamp(16px,2vw,24px)}
+.pml-hosting-v2.cl-page .cl-card .cl-icon,.pml-hosting-v2.ds-page .ds-tile .ds-icon {background:#ffe5bb;color:#82500b}
+.pml-hosting-v2.ds-page .ds-filter[aria-pressed="true"] {border-color:#82500b;box-shadow:inset 0 -3px #82500b;background:#fff2d2}
+.pml-hosting-v2.ds-page .ds-steps .ds-tile,.pml-hosting-v2.ds-page .ds-locations .ds-tile,.pml-hosting-v2.ds-page .ds-options .ds-tile {border-color:var(--pml-line)}
+.pml-hosting-v2 a:focus-visible,.pml-hosting-v2 button:focus-visible,.pml-hosting-v2 summary:focus-visible,.pml-hosting-v2 input:focus-visible,.pml-hosting-v2 select:focus-visible,.pml-hosting-v2 textarea:focus-visible {outline:3px solid #82500b;outline-offset:3px}
+.pml-hosting-v2 .pml-why-panel :focus-visible,.pml-hosting-v2 .cl-callout :focus-visible {outline-color:#ffc36b}
+.pml-hosting-v2 [id] {scroll-margin-top:100px}
+.pml-hosting-v2 .hosting-comparison-wrap {overflow-x:auto}
+.pml-hosting-v2 .hosting-comparison-table {min-width:470px}
+.pml-hosting-v2 .ds-plan,.pml-hosting-v2 .ds-fields,.pml-hosting-v2 .cl-fields {min-width:0}
+@media(hover:hover){.pml-hosting-v2 .pml-plan-card:hover,.pml-hosting-v2 .pml-feature:hover {border-color:#82500b;box-shadow:0 4px 18px #82500b18}}
+@media(max-width:767px){
+  .site-theme .pml-hosting-v2 .marketing-hero-box,.pml-hosting-v2.cl-page .cl-hero,.pml-hosting-v2.ds-page .ds-hero {grid-template-columns:minmax(0,1fr)}
+  .pml-hosting-v2 .pml-hero-art,.pml-hosting-v2 .cl-art,.pml-hosting-v2 .ds-rack {max-width:240px}
+  .pml-hosting-v2 .pml-plan-grid,.pml-hosting-v2 .pml-feature-grid,.pml-hosting-v2 .pml-use-grid,.pml-hosting-v2 .pml-step-grid,.pml-hosting-v2 .pml-link-grid,.pml-hosting-v2 .web-hosting-benefits-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pml-hosting-v2 .pml-why-panel,.pml-hosting-v2.cl-page .cl-callout,.pml-hosting-v2 .web-hosting-help {grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media(max-width:540px){
+  .pml-hosting-v2 .pml-plan-grid,.pml-hosting-v2 .pml-feature-grid,.pml-hosting-v2 .pml-use-grid,.pml-hosting-v2 .pml-step-grid,.pml-hosting-v2 .pml-link-grid,.pml-hosting-v2 .web-hosting-benefits-grid {grid-template-columns:minmax(0,1fr)}
+  .pml-hosting-v2 .btn {white-space:normal;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){.pml-hosting-v2 *, .pml-hosting-v2 *::before,.pml-hosting-v2 *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* The catalogue is constrained by content width, not the viewport. */
+@media(min-width:900px){
+  .pml-hosting-v2.ds-page .ds-plan-list{--ds-columns:minmax(0,1.2fr) minmax(0,.75fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(145px,1.3fr)}
+  .pml-hosting-v2.ds-page .ds-plan-header,.pml-hosting-v2.ds-page .ds-plan{grid-template-columns:var(--ds-columns);gap:.5rem;padding:.75rem}
+  .pml-hosting-v2.ds-page .ds-plan-header{display:grid}
+  .pml-hosting-v2.ds-page .ds-plan[hidden]{display:none}
+  .pml-hosting-v2.ds-page .ds-plan .ds-mobile-label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .pml-hosting-v2.ds-page .ds-price-action{grid-column:auto;flex-direction:column;align-items:flex-start;gap:6px}
+  .pml-hosting-v2.ds-page .ds-price{font-size:1.2rem}
+  .pml-hosting-v2.ds-page .ds-price-action .btn{white-space:normal}
+}
+@media(max-width:540px){.pml-hosting-v2.ds-page .ds-price-action .ds-price{white-space:normal;overflow-wrap:anywhere}}

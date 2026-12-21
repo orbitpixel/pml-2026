@@ -1,0 +1,66 @@
+const assert = require('node:assert/strict');
+const {chromium} = require('playwright');
+const base = process.env.APP_URL || 'http://127.0.0.1:8000';
+const paths = ['/web-hosting','/web-hosting/wordpress-hosting','/web-hosting/starter-hosting','/web-hosting/small-business-hosting','/web-hosting/php-hosting','/web-hosting/startup-hosting','/cloud','/dedicated-server'];
+(async () => {
+  const browser = await chromium.launch({headless:true});
+  try {
+    const context = await browser.newContext({viewport:{width:1440,height:900}});
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const titles = new Set(), descriptions = new Set(), headings = new Set();
+    const sitemap = await (await context.request.get(base+'/sitemap.xml')).text();
+    const robots = await (await context.request.get(base+'/robots.txt')).text();
+    assert.match(robots,/Allow: \/\s/);
+    for (const path of paths) {
+      assert.ok(sitemap.includes(base+path+'</loc>'),path+' sitemap');
+      const response = await page.goto(base+path,{waitUntil:'domcontentloaded'});
+      assert.equal(response.status(),200,path);
+      const root = page.locator('.pml-hosting-v2');
+      assert.equal(await root.count(),1,path);
+      const h1 = root.locator('h1');
+      assert.equal(await h1.count(),1,path+' H1');
+      titles.add(await page.title()); headings.add(await h1.innerText());
+      const description = await page.locator('meta[name=description]').getAttribute('content');
+      assert.ok(description && description.length <= 165,path+' description length');
+      descriptions.add(description);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),base+path);
+      assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/index, follow/);
+      assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),base+'/assets/pml-social.png');
+      const graph=JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent())['@graph'];
+      assert.ok(graph.some(node=>node['@type']==='Service'));
+      assert.ok(graph.some(node=>node['@type']==='BreadcrumbList'));
+      assert.ok(await root.locator('details summary').count()>0,path+' FAQ');
+      const reject=page.locator('[data-cookie-reject]');
+      if (await reject.isVisible()) await reject.click();
+      for (const width of [360,390,768,1024,1440]) {
+        await page.setViewportSize({width,height:900});
+        const dimensions = await root.evaluate(el => ({width:el.getBoundingClientRect().width,scroll:el.scrollWidth,client:el.clientWidth}));
+        assert.ok(dimensions.width<=Math.min(width,920)+1, path+' width '+width);
+        assert.ok(dimensions.scroll<=dimensions.client+2,path+' content overflows at '+width+'px: '+JSON.stringify(dimensions));
+      }
+      if (path.startsWith('/web-hosting')) {
+        assert.ok(await root.locator('a[href*="/checkout/"]').count()>0,path+' checkout');
+      }
+      if (path==='/web-hosting/starter-hosting') {
+        assert.match(await h1.innerText(),/₹500/);
+        assert.equal(await root.locator('a[href*="/checkout/"]').count(),1);
+      }
+      for (const [route,prefix] of [['/cloud','cl'],['/dedicated-server','ds']]) {
+        if(path!==route) continue;
+        const button=root.locator('button[data-'+prefix+'-plan]').first();
+        await button.click();
+        const dialog=root.locator('#'+prefix+'-enquiry');
+        assert.ok(await dialog.evaluate(el=>el.open),path+' open');
+        assert.ok(await dialog.locator('input[name=plan]').inputValue(),path+' selected plan');
+        assert.equal(await dialog.locator('form').getAttribute('method'),'post');
+        await page.keyboard.press('Escape');
+        assert.equal(await dialog.evaluate(el=>el.open),false,path+' close');
+      }
+      console.log('PASS '+path+' (five viewports, metadata and key controls)');
+    }
+    assert.equal(titles.size,8); assert.equal(headings.size,8); assert.equal(descriptions.size,8);
+    assert.deepEqual(errors,[]);
+  } finally { await browser.close(); }
+})().catch(error=>{console.error(error);process.exitCode=1;});
