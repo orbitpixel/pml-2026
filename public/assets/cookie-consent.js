@@ -1,5 +1,5 @@
 (() => {
-  const key = 'pml_consent_v2';
+  const key = 'pml_consent_v3';
   const lifetime = 24 * 60 * 60 * 1000;
   const banner = document.querySelector('[data-cookie-consent]');
   const accept = document.querySelector('[data-cookie-accept]');
@@ -7,9 +7,11 @@
   const script = document.querySelector('script[data-ga-id]');
   const ga = script?.dataset.gaId || '';
   const gtm = script?.dataset.gtmId || '';
+  const clarityId = script?.dataset.clarityId || '';
   let choice = null;
   let timer;
   let loaded = false;
+  let clarityLoaded = false;
   const read = () => {
     try {
       const value = JSON.parse(sessionStorage.getItem(key));
@@ -20,7 +22,7 @@
   };
   const clearCookies = () => {
     const names = document.cookie.split(';').map(c => c.split('=')[0].trim())
-      .filter(n => /^(pml_cookie_consent|_ga(?:_.*)?|_gid|_gat(?:_.*)?|_gcl_.*)$/.test(n));
+      .filter(n => /^(pml_cookie_consent|_ga(?:_.*)?|_gid|_gat(?:_.*)?|_gcl_.*|_clck|_clsk)$/.test(n));
     const parts = location.hostname.split('.');
     for (const name of names) {
       const base = name + '=; Path=/; Max-Age=0; SameSite=Lax';
@@ -33,9 +35,35 @@
     if (loaded && window.gtag) window.gtag('consent', 'update', {
       analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
     });
+    if (clarityLoaded && typeof window.clarity === 'function') {
+      window.clarity('consentv2', {ad_Storage:'denied',analytics_Storage:'denied'});
+    }
     clearCookies();
   };
+  const loadClarity = () => {
+    // Only the server-approved anonymous public pages, without query or fragment data.
+    if (clarityLoaded || !/^[a-z0-9]+$/i.test(clarityId) || location.search || location.hash ||
+        choice?.choice !== 'accepted' || choice.until <= Date.now()) return;
+    // Avoid recording private or query-bearing referrers from our own site.
+    try {
+      if (document.referrer) {
+        const ref = new URL(document.referrer);
+        if (ref.origin === location.origin && (ref.search || ref.hash ||
+            /\/(admin|account|checkout|pay|payment|login|register|forgot-password|reset-password|report-issue|lets-discuss|support|tools)(\/|$)/.test(ref.pathname))) return;
+      }
+    } catch { return; }
+    clarityLoaded = true;
+    // Mask form content present in the DOM before loading the tag.
+    document.querySelectorAll('form').forEach(form => form.setAttribute('data-clarity-mask','True'));
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    window.clarity('consentv2', {ad_Storage:'denied',analytics_Storage:'granted'});
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(clarityId);
+    document.head.appendChild(tag);
+  };
   const load = () => {
+    loadClarity();
     if (loaded || (!ga && !gtm) || choice?.choice !== 'accepted' || choice.until <= Date.now()) return;
     loaded = true;
     window.dataLayer = window.dataLayer || [];
@@ -104,7 +132,7 @@
     choice = null;
     try { sessionStorage.removeItem(key); } catch {}
     stop();
-    if (loaded) location.reload();
+    if (loaded || clarityLoaded) location.reload();
     else if (banner) banner.hidden = false;
   };
   const arm = () => {
@@ -117,7 +145,7 @@
     if (banner) banner.hidden = true;
     arm();
     if (accepted) load();
-    else { delete script.dataset.lead; stop(); if (loaded) location.reload(); }
+    else { delete script.dataset.lead; stop(); if (loaded || clarityLoaded) location.reload(); }
   };
   if (!banner || !accept || !reject) return;
   accept.addEventListener('click',()=>select(true));
@@ -125,6 +153,8 @@
   document.querySelectorAll('[data-cookie-settings]').forEach(b=>b.addEventListener('click',()=>{banner.hidden=false;accept.focus();}));
   document.addEventListener('visibilitychange',expire);
   window.addEventListener('pageshow',expire);
+  // The updated notice includes Clarity; an earlier consent cannot authorize it.
+  try { sessionStorage.removeItem('pml_consent_v2'); } catch {}
   choice = read();
   // Remove obsolete persistent consent; never use it to authorize tracking.
   document.cookie = 'pml_cookie_consent=; Path=/; Max-Age=0; SameSite=Lax';

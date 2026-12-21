@@ -24,6 +24,13 @@ $analyticsId = preg_match('/^G-[A-Z0-9]+$/i', $analyticsId) ? $analyticsId : '';
 $analyticsId = $isPrivatePage ? '' : $analyticsId;
 $gtmId = (string) \App\Core\Config::get('app.gtm_id', '');
 $gtmId = !$isPrivatePage && preg_match('/^GTM-[A-Z0-9]+$/i', $gtmId) ? $gtmId : '';
+// Clarity records interactions: permit only anonymous, successful public content pages.
+$clarityPages = ['/', '/web-hosting', '/paas', '/about', '/ai-development', '/website-deployment', '/design', '/saas', '/mobility', '/business-communication', '/crm', '/ecommerce', '/blogs', '/website-maintenance-support', '/clients', '/work', '/insights'];
+$clarityContentPage = in_array($path, $clarityPages, true)
+    || (preg_match('#^/web-hosting/([^/]+)$#D', $path, $clarityMatch) && isset(\App\Services\HostingLandingPages::PAGES[$clarityMatch[1]]))
+    || ($ogType === 'article' && preg_match('#^/insights/[a-z0-9-]+$#D', $path));
+$clarityId = (!$u && !$isPrivatePage && $clarityContentPage && http_response_code() < 400
+    && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') ? 'zwfpr5d7j5' : '';
 $organizationId = url('/') . '#organization';
 $websiteSchema = [
     '@context' => 'https://schema.org',
