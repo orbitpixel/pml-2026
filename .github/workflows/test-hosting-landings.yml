@@ -1,0 +1,76 @@
+name: Test hosting landing pages
+
+on:
+  pull_request:
+    paths:
+      - 'app/Controllers/HomeController.php'
+      - 'app/Services/HostingLandingPages.php'
+      - 'app/Views/store/**'
+      - 'app/Views/layouts/main.php'
+      - 'app/Views/partials/cookie-consent.php'
+      - 'public/assets/**'
+      - 'public/hosting/index.html'
+      - 'tests/hosting-landings.cjs'
+      - '.github/workflows/test-hosting-landings.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: test-root-only
+          MYSQL_DATABASE: pml_hosting_test
+          MYSQL_USER: pml_test
+          MYSQL_PASSWORD: local-test-only
+        ports:
+          - '33060:3306'
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      APP_ENV: local
+      APP_URL: http://127.0.0.1:8000
+      APP_DEBUG: 'false'
+      FORCE_HTTPS: 'false'
+      DB_HOST: 127.0.0.1
+      DB_PORT: '33060'
+      DB_NAME: pml_hosting_test
+      DB_USER: pml_test
+      DB_PASS: local-test-only
+      MYSQL_PWD: local-test-only
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PHP and MySQL client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y php8.3-cli php8.3-mysql php8.3-curl php8.3-mbstring mysql-client
+      - name: Lint hosting PHP and analytics
+        run: |
+          for file in app/Controllers/HomeController.php app/Services/HostingLandingPages.php app/Views/store/{web-hosting,hosting-landing,cloud,dedicated-server}.php app/Views/layouts/main.php app/Views/partials/cookie-consent.php; do php -l "$file" || exit 1; done
+          node --check public/assets/cookie-consent.js
+          node --check tests/hosting-landings.cjs
+      - name: Seed isolated plans
+        run: |
+          mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" < database/schema.sql
+          mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" -e "INSERT INTO plans (name,description,features,price,duration_value,duration_unit) VALUES ('Spark','Test starter','SSL,Backups',500,1,'year'),('Ignite','Test business','Email,SSL',999,1,'year')"
+      - name: Install Chromium browser test
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Verify eight pages, metadata, layout and enquiry dialogs
+        run: |
+          php -S 127.0.0.1:8000 -t public public/index.php > /tmp/pml-hosting-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; cat /tmp/pml-hosting-server.log' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8000/web-hosting >/dev/null; then break; fi
+            sleep 1
+          done
+          node tests/hosting-landings.cjs

@@ -117,10 +117,9 @@ final class HomeController extends Controller
         ]);
     }
 
-    public function webHosting(): void
+    private function hostingOffers(array $plans): array
     {
-        $plans = array_map(fn($p) => $p + ['feature_list' => Plan::featureList($p['features'])], Plan::active());
-        $offers = array_map(static fn(array $plan): array => [
+        return array_map(static fn(array $plan): array => [
             '@type' => 'Offer',
             'name' => $plan['name'],
             'description' => $plan['description'] ?: $plan['name'] . ' web hosting plan',
@@ -135,10 +134,16 @@ final class HomeController extends Controller
                 'unitText' => duration_label($plan['duration_value'], $plan['duration_unit']),
             ],
         ], $plans);
+    }
+
+    public function webHosting(): void
+    {
+        $plans = array_map(fn($p) => $p + ['feature_list' => Plan::featureList($p['features'])], Plan::active());
+        $offers = $this->hostingOffers($plans);
         $this->view('store/web-hosting', [
-            'title' => 'Web Hosting Plans & Pricing',
+            'title' => 'Affordable Web Hosting India',
             'nav' => 'web-hosting',
-            'metaDescription' => 'Compare shared web hosting plans for WordPress, business websites and startups. Review pricing, renewal terms and features before choosing your plan.',
+            'metaDescription' => 'Compare affordable web hosting plans in India with INR pricing, billing periods and included features. Choose the right shared hosting for your website.',
             'plans' => $plans,
             'taxNote' => SettingsService::taxEnabled() ? (SettingsService::taxMode() === 'inclusive' ? 'Prices include GST.' : 'GST is calculated and shown at checkout.') : null,
             'serviceSchema' => [
@@ -158,13 +163,16 @@ final class HomeController extends Controller
     private function hostingLanding(string $slug): void
     {
         $page = \App\Services\HostingLandingPages::PAGES[$slug];
-        $starter = $slug === 'starter-hosting' ? \App\Services\HostingLandingPages::starterOffer(Plan::active()) : [];
+        $activePlans = Plan::active();
+        $starter = $slug === 'starter-hosting' ? \App\Services\HostingLandingPages::starterOffer($activePlans) : [];
+        $displayPlans = $slug === 'starter-hosting' ? $starter : $activePlans;
+        $displayPlans = array_map(fn($p) => $p + ['feature_list' => Plan::featureList($p['features'])], $displayPlans);
         $this->view('store/hosting-landing', [
-            'title' => $page[0], 'nav' => 'web-hosting', 'canonicalUrl' => '/web-hosting/' . $slug,
+            'title' => $slug === 'starter-hosting' && $starter ? '₹500/Year Starter Hosting' : $page[0], 'nav' => 'web-hosting', 'canonicalUrl' => '/web-hosting/' . $slug,
             'metaDescription' => $page[2], 'landing' => $page, 'landingSlug' => $slug,
-            'starterPlans' => $starter,
-            'taxNote' => $starter && SettingsService::taxEnabled() ? (SettingsService::taxMode() === 'inclusive' ? 'Prices include GST.' : 'GST is calculated at checkout.') : null,
-            'serviceSchema' => ['name' => $page[0], 'serviceType' => 'Shared web hosting'],
+            'starterPlans' => $starter, 'landingPlans' => $displayPlans,
+            'taxNote' => $displayPlans && SettingsService::taxEnabled() ? (SettingsService::taxMode() === 'inclusive' ? 'Prices include GST.' : 'GST is calculated at checkout.') : null,
+            'serviceSchema' => ['name' => $page[0], 'serviceType' => 'Shared web hosting', 'offers' => $this->hostingOffers($displayPlans)],
         ]);
     }
 
@@ -180,8 +188,8 @@ final class HomeController extends Controller
     public function cloud(): void
     {
         $this->view('store/cloud', [
-            'title' => 'Cloud Hosting & Pay-as-you-go Servers', 'nav' => 'cloud',
-            'metaDescription' => 'Request cloud hosting quotes for India or the USA. Compare usage-based compute, storage, scaling and management options for your business workload.',
+            'title' => 'Cloud Hosting India', 'nav' => 'cloud',
+            'metaDescription' => 'Explore cloud hosting in India for websites, APIs and SaaS. Request a tailored quote for compute, storage, networking and management.',
             'serviceSchema' => ['name' => 'Cloud hosting', 'serviceType' => 'Cloud hosting and virtual infrastructure enquiries', 'areaServed' => 'Worldwide'],
             'cloudPlans' => $this->cloudPlans(),
         ]);
@@ -320,8 +328,8 @@ final class HomeController extends Controller
     public function dedicatedServer(): void
     {
         $this->view('store/dedicated-server', [
-            'title' => 'Dedicated Servers for India & USA', 'nav' => 'dedicated-server',
-            'metaDescription' => 'Request dedicated server hosting quotes for India, USA or Europe. Explore AMD EPYC, Intel Xeon and Ryzen configurations for demanding workloads.',
+            'title' => 'Dedicated Servers India', 'nav' => 'dedicated-server',
+            'metaDescription' => 'Compare dedicated servers for India, including AMD EPYC, Intel Xeon and Ryzen configurations. Review monthly estimates and request a hardware quote.',
             'serviceSchema' => ['name' => 'Dedicated server hosting', 'serviceType' => 'Dedicated server configuration and hosting enquiries', 'areaServed' => 'Worldwide'],
             'dedicatedPlans' => $this->dedicatedPlans(),
             'dedicatedPrices' => $this->dedicatedPrices(),
