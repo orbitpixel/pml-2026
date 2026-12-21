@@ -124,6 +124,24 @@ final class InsightsRepository
         return self::$bySlug[$slug] ?? null;
     }
 
+    /** Prefer a local, correctly sized WebP banner; retain existing SVG/PNG routes. */
+    public static function coverUrl(string $slug): string
+    {
+        if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $slug)) {
+            throw new \InvalidArgumentException('Invalid insight cover slug.');
+        }
+        $asset = 'insights/' . $slug . '-hero.webp';
+        $file = BASE_PATH . '/public/assets/' . $asset;
+        if (is_file($file) && filesize($file) <= 500000) {
+            $info = @getimagesize($file);
+            if ($info !== false && $info[0] === 1200 && $info[1] === 630 && ($info['mime'] ?? '') === 'image/webp') {
+                return asset($asset);
+            }
+        }
+        return canonical_url((is_file(BASE_PATH . '/content/insight-images/' . $slug . '.svg')
+            ? '/insight-cover/' : '/insight-image/') . rawurlencode($slug));
+    }
+
     // Editorial clusters: canonical service paths and curated article relationships.
     private const CLUSTERS = [
         'wordpress-backup-restore-guide' => [['/web-hosting/wordpress-hosting', '/website-maintenance-support'], ['wordpress-plugin-update-checklist', 'wordpress-speed-optimization']],

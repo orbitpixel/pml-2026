@@ -709,7 +709,7 @@ final class HomeController extends Controller
             'metaDescription' => $insight['summary'],
             'ogType' => 'article',
             'insightImage' => canonical_url('/insight-image/' . rawurlencode($insight['slug'])),
-            'insightCover' => is_file(BASE_PATH . '/content/insight-images/' . $insight['slug'] . '.svg') ? canonical_url('/insight-cover/' . rawurlencode($insight['slug'])) : null,
+            'insightCover' => InsightsRepository::coverUrl($insight['slug']),
             'canonicalUrl' => '/insights/' . rawurlencode($insight['slug']),
             'insight' => $insight,
             'likeState' => $likeState,
