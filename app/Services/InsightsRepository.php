@@ -144,6 +144,7 @@ final class InsightsRepository
 
     // Editorial clusters: canonical service paths and curated article relationships.
     private const CLUSTERS = [
+        'cloud-disaster-recovery-small-businesses' => [['/cloud'], ['cloud-cost-optimization-small-businesses', 'wordpress-backup-restore-guide']],
         'wordpress-backup-restore-guide' => [['/web-hosting/wordpress-hosting', '/website-maintenance-support'], ['wordpress-plugin-update-checklist', 'wordpress-speed-optimization']],
         'aws-azure-cloud-access-security' => [['/cloud', '/website-deployment'], ['cloud-cost-optimization-small-businesses', 'microsoft-cloud-outages-december-2026']],
         'saas-onboarding-user-activation' => [['/web-hosting/startup-hosting', '/saas'], ['building-ai-applications-that-solve-problems', 'react-website-performance-optimization']],
@@ -176,6 +177,7 @@ final class InsightsRepository
     // Exact, editorially reviewed body phrases. Never inject links into unrelated content.
     // Future articles may add one or two natural phrases from the actual CSV body.
     private const CONTEXTUAL = [
+        'cloud-disaster-recovery-small-businesses' => ['/cloud' => 'cloud hosting options'],
         'website-performance-why-slow' => ['/web-hosting' => 'shared web hosting plans'],
         'shared-hosting-vs-cloud-hosting' => ['/web-hosting/starter-hosting' => 'suitable shared plan', '/cloud' => 'cloud infrastructure', '/dedicated-server' => 'dedicated server configurations'],
         'website-security-tips-small-businesses' => ['/web-hosting/small-business-hosting' => 'small business hosting'],
