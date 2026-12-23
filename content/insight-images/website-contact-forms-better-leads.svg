@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Website Contact Forms: A Checklist for Better Leads</title>
+  <desc id="desc">A contact form with a verified delivery notification, illustrating a clear enquiry journey.</desc>
+  <rect width="1200" height="630" fill="#252A31"/>
+  <path d="M846 0h354v630H846z" fill="#30363D"/>
+  <circle cx="988" cy="315" r="244" fill="none" stroke="#FFF7E8" stroke-opacity=".09" stroke-width="1"/>
+  <circle cx="988" cy="315" r="205" fill="none" stroke="#FFF7E8" stroke-opacity=".09" stroke-width="1"/>
+  <g transform="translate(64 52) scale(.049)"><path fill="#ffc36b" d="M233.564 310.223C231.486 140.983 366.997 2.102 536.237.024 705.477-2.055 844.358 133.456 846.436 302.696 848.514 471.936 713.003 610.817 543.763 612.895 374.523 614.974 235.642 479.463 233.564 310.223Z"/>
+<path fill="#ffb07c" d="m540 306.459 446.604 773.541H93.396L540 306.459Z"/>
+<path fill="#f47c6b" d="m386.745 571.902 153.253-265.443 153.257 265.449c-44.026 25.472-95.012 40.318-149.494 40.987-57.171.702-110.877-14.297-157.016-40.993Z"/></g>
+  <g font-family="Manrope, Inter, Arial, sans-serif" fill="#FFF7E8">
+    <text x="129" y="89" font-size="24" font-weight="700">Paper Mug Lab</text>
+    <text x="68" y="157" fill="#FFC928" font-size="18" font-weight="700" letter-spacing="3">INSIGHTS / WEBSITE DEVELOPMENT</text>
+    <g font-size="55" font-weight="700" letter-spacing="-1">
+      <text x="68" y="254">Website Contact</text>
+      <text x="68" y="318">Forms: A Checklist</text>
+      <text x="68" y="382">for Better Leads</text>
+    </g>
+    <rect x="68" y="421" width="74" height="5" rx="2.5" fill="#FF8A32"/>
+    <text x="68" y="470" fill="#E7DFD1" font-size="24">Make every enquiry count.</text>
+    <text x="68" y="566" fill="#FFC928" font-size="22" font-weight="600">papermuglab.com</text>
+  </g>
+  <g transform="translate(711 109)" font-family="Inter, Arial, sans-serif">
+    <rect x="7" y="10" width="389" height="399" rx="24" fill="#15191F" opacity=".4"/>
+    <rect width="389" height="399" rx="24" fill="#FFF7E8"/>
+    <rect width="389" height="74" rx="24" fill="#FFF0D2"/>
+    <path d="M0 50H389V74H0z" fill="#FFF0D2"/>
+    <circle cx="33" cy="36" r="5" fill="#E96B1B"/><circle cx="50" cy="36" r="5" fill="#FF8A32"/><circle cx="67" cy="36" r="5" fill="#FFC928"/>
+    <text x="29" y="116" fill="#252A31" font-size="26" font-weight="700">Get in touch</text>
+    <g fill="#252A31" font-size="17" font-weight="600">
+      <text x="29" y="151">Name</text><text x="29" y="220">Email</text><text x="29" y="289">Message</text>
+    </g>
+    <g fill="#FFF7E8" stroke="#C6B9A3" stroke-width="2">
+      <rect x="29" y="161" width="330" height="39" rx="8"/>
+      <rect x="29" y="230" width="330" height="39" rx="8"/>
+      <rect x="29" y="299" width="330" height="39" rx="8"/>
+    </g>
+    <g stroke="#A99880" stroke-width="4" stroke-linecap="round">
+      <path d="M44 180h90"/><path d="M44 249h126"/><path d="M44 318h170"/>
+    </g>
+    <rect x="29" y="350" width="147" height="33" rx="8" fill="#FFC928"/>
+    <text x="102.5" y="372" fill="#252A31" font-size="16" font-weight="700" text-anchor="middle">Send enquiry</text>
+  </g>
+  <g transform="translate(868 472)" font-family="Inter, Arial, sans-serif">
+    <rect width="270" height="75" rx="18" fill="#FFC928"/>
+    <circle cx="36" cy="37.5" r="19" fill="#252A31"/>
+    <path d="m27 37 7 7 13-14" fill="none" stroke="#FFF7E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="65" y="43" font-size="18" fill="#252A31" font-weight="700">Enquiry received</text>
+  </g>
+</svg>
