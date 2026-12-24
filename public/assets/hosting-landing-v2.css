@@ -175,3 +175,15 @@
 @media(prefers-reduced-motion:reduce){
   .pml-seasonal .pml-season-window {animation:none!important;transform:rotate(-5deg)}
 }
+
+/* Spark is a single focused offer; avoid a sparse three-column card grid. */
+.pml-seasonal .pml-plan-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+@media(min-width:992px) {
+  .pml-seasonal .pml-plan-grid:has(> .pml-plan-card:only-child) .pml-plan-card {
+    display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,.9fr) minmax(0,1.5fr) auto;
+    gap:clamp(16px,3vw,32px);align-items:center;
+  }
+  .pml-seasonal .pml-plan-grid:has(> .pml-plan-card:only-child) .pml-plan-card h3,
+  .pml-seasonal .pml-plan-grid:has(> .pml-plan-card:only-child) .pml-plan-card ul,
+  .pml-seasonal .pml-plan-grid:has(> .pml-plan-card:only-child) .pml-plan-card .btn {margin:0}
+}
