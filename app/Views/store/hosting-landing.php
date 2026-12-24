@@ -25,7 +25,7 @@ $campaignIcons = [
   <header class="marketing-hero pml-minimal-hero pml-seasonal-hero"><div class="marketing-hero-box">
     <div class="marketing-hero-copy">
       <p class="pml-season-label"><?= e($campaign['label']) ?></p>
-      <h1><?= e($campaign['headline']) ?></h1>
+      <h1><?= e($campaign['headline']) ?><span class="pml-season-seo-title">₹500/year Starter Hosting in India</span></h1>
       <p class="marketing-hero-description"><?= e($campaign['description']) ?></p>
       <div class="pml-season-offer">
         <span class="pml-season-price"><span class="currency-amount" data-inr-price="<?= e((string) $starterPlans[0]['price']) ?>"><?= e(money($starterPlans[0]['price'])) ?></span><small> / year</small></span>

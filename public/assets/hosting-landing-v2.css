@@ -187,3 +187,9 @@
   .pml-seasonal .pml-plan-grid:has(> .pml-plan-card:only-child) .pml-plan-card ul,
   .pml-seasonal .pml-plan-grid:has(> .pml-plan-card:only-child) .pml-plan-card .btn {margin:0}
 }
+
+/* Preserve the hosting search intent in the visible seasonal H1. */
+.site-theme .pml-seasonal .pml-seasonal-hero .pml-season-seo-title {
+  display:block;font-size:clamp(1rem,1.7vw,1.2rem);letter-spacing:0;line-height:1.45;
+  font-weight:700;color:#82500b;margin-top:.65rem;
+}
