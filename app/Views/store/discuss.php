@@ -37,6 +37,8 @@
 
     <form class="discuss-form" method="post" action="<?= e(url('/lets-discuss')) ?>">
       <?= csrf_field() ?>
+      <?php $discussCampaign = \App\Services\HostingLandingPages::campaignTag($_GET); ?>
+      <?php if ($discussCampaign !== null): ?><input type="hidden" name="pml_campaign" value="<?= e($discussCampaign) ?>"><?php endif; ?>
       <?php if ($formError = errors('form')): ?><div class="discuss-form-alert" role="alert"><?= e($formError) ?></div><?php endif; ?>
       <div class="discuss-honeypot" aria-hidden="true"><label for="discuss-website">Leave this field empty</label><input id="discuss-website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="discuss-form-grid">

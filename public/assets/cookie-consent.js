@@ -62,6 +62,17 @@
     tag.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(clarityId);
     document.head.appendChild(tag);
   };
+  const campaignParams = () => {
+    const path = location.pathname.replace(/\/$/, '');
+    if (!path.endsWith('/web-hosting/starter-hosting') && !path.endsWith('/lets-discuss')) return {};
+    const params = new URLSearchParams(location.search);
+    const name = params.get('utm_campaign');
+    const known = ['spark_newyear_2027','spark_republic_day_2027','spark_valentines_2027','spark_womens_day_2027','spark_financial_year_2027'];
+    if (params.getAll('utm_campaign').length !== 1 || params.getAll('utm_source').length !== 1 ||
+        params.getAll('utm_medium').length !== 1 || !known.includes(name) ||
+        params.get('utm_source') !== 'instagram' || params.get('utm_medium') !== 'organic_social') return {};
+    return {pml_campaign:name,campaign_name:name,campaign_source:'instagram',campaign_medium:'organic_social'};
+  };
   const load = () => {
     loadClarity();
     if (loaded || (!ga && !gtm) || choice?.choice !== 'accepted' || choice.until <= Date.now()) return;
@@ -71,7 +82,7 @@
     if (ga) window['ga-disable-' + ga] = false;
     window.gtag('consent', 'default', {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     window.gtag('consent', 'update', {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    const page = {page_title:document.title,page_location:location.origin+location.pathname,page_path:location.pathname,page_referrer:safeReferrer()};
+    const page = {page_title:document.title,page_location:location.origin+location.pathname,page_path:location.pathname,page_referrer:safeReferrer(),...campaignParams()};
     const tag = document.createElement('script');
     tag.async = true;
     if (gtm) {
@@ -108,7 +119,7 @@
     const now = Date.now();
     if (now - (recent.get(signature) || 0) < 1000) return;
     recent.set(signature, now);
-    const params = {pml_category:category,page_location:location.origin+location.pathname,page_referrer:safeReferrer()};
+    const params = {pml_category:category,page_location:location.origin+location.pathname,page_referrer:safeReferrer(),...campaignParams()};
     if (gtm) window.dataLayer.push({event:'pml_'+name,...params});
     else window.gtag('event',name,params);
   };

@@ -20,6 +20,111 @@ final class HostingLandingPages
         'startup-hosting' => [['Define the launch', 'Choose between a marketing site and an application workload.'], ['Deploy a lean first version', 'Use confirmed resources and a repeatable release process.'], ['Measure before scaling', 'Review actual traffic, errors and costs before upgrading.']],
     ];
 
+
+    // Seasonal creative only: these dates never alter the active hosting plan or price.
+    public const SEASONAL_CAMPAIGNS = [
+        'spark_newyear_2027' => [
+            'date' => '2027-01-01', 'label' => 'New Year · New beginnings',
+            'headline' => 'Make 2027 the year your idea goes online.',
+            'description' => 'The first step towards your next chapter: a small business site, a portfolio, or a new home for your passion.',
+            'examples' => [
+                ['cafe', 'Start your café journey', 'Share your menu, story and location.'],
+                ['jewel', 'Launch your jewellery brand', 'Introduce your designs and invite enquiries.'],
+                ['event', 'Start an event company', 'Show your services and past work.'],
+                ['portfolio', 'Create your own portfolio', 'Give your projects, skills and story a home.'],
+            ],
+        ],
+        'spark_republic_day_2027' => [
+            'date' => '2027-01-26', 'label' => 'Republic Day · Build your presence',
+            'headline' => 'Build your next chapter online.',
+            'description' => 'Make room online for your work, your community and your small business.',
+            'examples' => [
+                ['cafe', 'Local businesses', 'Share your opening hours and where to find you.'],
+                ['portfolio', 'Independent professionals', 'Show your work and expertise.'],
+                ['event', 'Community groups', 'Share your activities and upcoming events.'],
+                ['jewel', 'Small brands', 'Introduce your products and story.'],
+            ],
+        ],
+        'spark_valentines_2027' => [
+            'date' => '2027-02-14', 'label' => 'Valentine’s Day · A story worth sharing',
+            'headline' => 'Make a little corner of the internet yours.',
+            'description' => 'Celebrate your journey with a personal site, a shared creative project or a digital gift.',
+            'examples' => [
+                ['event', 'Share your engagement story', 'Create a simple celebration site.'],
+                ['portfolio', 'Start creating together', 'Give your couple content its own home.'],
+                ['jewel', 'A thoughtful digital gift', 'Make space for the moments you cherish.'],
+                ['cafe', 'Your shared passion', 'Introduce a project you are building together.'],
+            ],
+        ],
+        'spark_womens_day_2027' => [
+            'date' => '2027-03-08', 'label' => 'Women’s Day · Make your idea seen',
+            'headline' => 'Big ideas begin with small steps.',
+            'description' => 'Turn your talent, craft or professional experience into a visible, independent online presence.',
+            'examples' => [
+                ['cafe', 'Meet the chef in town', 'Present your cooking, menu or services.'],
+                ['jewel', 'Create your own brand', 'Tell the story behind your craft.'],
+                ['portfolio', 'Be who you are', 'Build a portfolio for your skills and work.'],
+                ['event', 'Grow your business', 'Introduce your services and invite enquiries.'],
+            ],
+        ],
+        'spark_financial_year_2027' => [
+            'date' => '2027-04-01', 'label' => 'New financial year · A fresh start',
+            'headline' => 'Start the financial year with a professional presence.',
+            'description' => 'Give customers a clear place to discover your business and get in touch.',
+            'examples' => [
+                ['portfolio', 'Freelancers', 'Show your services and selected projects.'],
+                ['event', 'Professional practices', 'Publish public-facing services and contact details.'],
+                ['cafe', 'Local businesses', 'Share your location and opening hours.'],
+                ['jewel', 'New startups', 'Introduce your idea and invite enquiries.'],
+            ],
+        ],
+    ];
+
+    /** Select only configured campaigns, and never echo arbitrary query parameters. */
+    public static function campaignTag(array $query): ?string
+    {
+        $id = $query['utm_campaign'] ?? null;
+        return is_string($id) && isset(self::SEASONAL_CAMPAIGNS[$id])
+            && ($query['utm_source'] ?? null) === 'instagram'
+            && ($query['utm_medium'] ?? null) === 'organic_social' ? $id : null;
+    }
+
+    /** A non-personal, allowlisted tag; used to continue the enquiry journey. */
+    public static function campaignQuery(mixed $id): string
+    {
+        return is_string($id) && isset(self::SEASONAL_CAMPAIGNS[$id])
+            ? '?utm_source=instagram&utm_medium=organic_social&utm_campaign=' . rawurlencode($id) : '';
+    }
+
+    /**
+     * Inclusive 20-day lead-in and 3-day follow-through, in India time.
+     * A matching active tagged link wins during overlaps; otherwise prioritise
+     * the nearest upcoming event, or the most recent event in its tail window.
+     */
+    public static function seasonalCampaign(?string $requested = null, ?\DateTimeImmutable $now = null): ?array
+    {
+        $zone = new \DateTimeZone('Asia/Kolkata');
+        $today = ($now ?? new \DateTimeImmutable('now', $zone))->setTimezone($zone)->setTime(0, 0);
+        $upcoming = null;
+        $past = null;
+        foreach (self::SEASONAL_CAMPAIGNS as $id => $campaign) {
+            $date = new \DateTimeImmutable($campaign['date'], $zone);
+            if ($today < $date->modify('-20 days') || $today > $date->modify('+3 days')) {
+                continue;
+            }
+            $campaign['id'] = $id;
+            if ($id === $requested) {
+                return $campaign;
+            }
+            if ($date >= $today) {
+                if ($upcoming === null || $campaign['date'] < $upcoming['date']) $upcoming = $campaign;
+            } elseif ($past === null || $campaign['date'] > $past['date']) {
+                $past = $campaign;
+            }
+        }
+        return $upcoming ?? $past;
+    }
+
     public static function starterOffer(array $plans): array
     {
         return array_values(array_filter($plans, static fn(array $p): bool =>

@@ -81,3 +81,109 @@
 }
 @media(min-width:1200px){.pml-hosting-v2 .pml-hero-art,.pml-hosting-v2 .cl-art,.pml-hosting-v2 .ds-rack{max-width:440px}}
 @media(max-width:540px){.pml-hosting-v2.ds-page .ds-price-action .ds-price{white-space:normal;overflow-wrap:anywhere}}
+
+
+/* Seasonal Spark campaign: decorative CSS only, no runtime animation library. */
+.site-theme .pml-seasonal .pml-seasonal-hero .marketing-hero-box {
+  --season-graphite:#252a31;--season-cream:#fff7e8;--season-sun:#ffc928;--season-orange:#ff8a32;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);
+  background:radial-gradient(ellipse at 85% 38%,#ffe5ad 0%,transparent 58%),var(--season-cream);
+  border-color:#e7dfd1;overflow:hidden;isolation:isolate;
+}
+.site-theme .pml-seasonal .pml-seasonal-hero h1 {color:#252a31;max-width:15ch;font-size:clamp(2.25rem,4.8vw,3.7rem)}
+.pml-seasonal .pml-season-label {
+  display:inline-flex;align-items:center;gap:8px;background:#252a31;color:#fff7e8;
+  border-radius:999px;padding:.45rem .8rem;font-size:.82rem;font-weight:700;
+  margin:0 0 1rem;line-height:1.4;
+}
+.pml-seasonal .pml-season-label::before {content:"";background:#ffc928;width:8px;height:8px;border-radius:50%;flex:none}
+.pml-seasonal .pml-season-offer {
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem;margin:1.3rem 0 .65rem;color:#252a31;
+}
+.pml-seasonal .pml-season-price {display:inline-block;font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.06em;line-height:1.15}
+.pml-seasonal .pml-season-price small {font-size:1rem;font-weight:600;letter-spacing:0}
+.pml-seasonal .pml-season-offer-name {font-size:1rem;font-weight:700}
+.pml-seasonal .pml-season-terms {font-size:.93rem;line-height:1.6;color:#514b43;max-width:57ch;margin:0 0 1rem}
+.pml-seasonal .pml-season-actions {display:flex;flex-wrap:wrap;gap:.75rem;align-items:stretch}
+.pml-seasonal .pml-season-actions .btn {min-height:46px;display:inline-flex;align-items:center;justify-content:center;white-space:normal;text-align:center}
+.site-theme .pml-seasonal .pml-season-actions .btn-primary {background:#252a31;border-color:#252a31;color:#fff7e8}
+.site-theme .pml-seasonal .pml-season-actions .btn-primary:hover {background:#403d35;border-color:#403d35;color:#fff7e8}
+.site-theme .pml-seasonal .pml-season-actions .btn-outline-secondary {color:#252a31;border-color:#82500b;background:transparent}
+.site-theme .pml-seasonal .pml-season-actions .btn-outline-secondary:hover {background:#fff0d2;color:#252a31}
+.pml-seasonal .pml-season-art {
+  position:relative;width:100%;min-width:0;max-width:430px;aspect-ratio:1/1;margin-inline:auto;
+  display:grid;place-items:center;
+}
+.pml-seasonal .pml-season-orbit {
+  position:absolute;inset:7%;border-radius:50%;background:#ffc928;
+  box-shadow:0 0 0 10px #fff7e8,0 0 0 11px #d1ac6e;
+}
+.pml-seasonal .pml-season-window {
+  z-index:1;position:relative;width:84%;min-width:0;border-radius:18px;background:#fff7e8;
+  border:2px solid #252a31;box-shadow:10px 12px 0 #252a31;transform:rotate(-5deg);
+  animation:pml-season-arrive .7s cubic-bezier(.2,.75,.25,1) both;
+}
+.pml-seasonal .pml-season-window-top {display:flex;gap:5px;align-items:center;padding:12px;background:#252a31;border-radius:14px 14px 0 0}
+.pml-seasonal .pml-season-window-top span,.pml-seasonal .pml-season-mini-browser span {width:7px;height:7px;flex:none;border-radius:50%;background:#ffc928}
+.pml-seasonal .pml-season-window-top span:nth-child(2),.pml-seasonal .pml-season-mini-browser span:nth-child(2) {background:#ff8a32}
+.pml-seasonal .pml-season-window-top span:nth-child(3),.pml-seasonal .pml-season-mini-browser span:nth-child(3) {background:#fff7e8}
+.pml-seasonal .pml-season-window-top i {width:52%;height:7px;border-radius:8px;background:#706b62;margin-left:auto}
+.pml-seasonal .pml-season-window-body {padding:clamp(14px,4vw,25px);display:grid;gap:12px}
+.pml-seasonal .pml-season-window-kicker {font-size:clamp(.55rem,1.3vw,.75rem);letter-spacing:.15em;font-weight:700;color:#70471b}
+.pml-seasonal .pml-season-window-body strong {font-size:clamp(1.35rem,3.2vw,2.25rem);line-height:1.03;letter-spacing:-.05em;color:#252a31}
+.pml-seasonal .pml-season-window-bars {display:grid;gap:5px}
+.pml-seasonal .pml-season-window-bars span {background:#e7dfd1;border-radius:6px;height:6px;width:85%}
+.pml-seasonal .pml-season-window-bars span+span {width:53%}
+.pml-seasonal .pml-season-window-tiles {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pml-seasonal .pml-season-window-tiles span {display:block;min-height:clamp(30px,5vw,55px);background:#ffc928;border-radius:8px}
+.pml-seasonal .pml-season-window-tiles span:nth-child(2) {background:#ff8a32}
+.pml-seasonal .pml-season-window-tiles span:nth-child(3) {background:#e7dfd1}
+.pml-seasonal .pml-season-spark {position:absolute;z-index:2;font-size:clamp(1.6rem,4vw,2.6rem);line-height:1;color:#82500b}
+.pml-seasonal .pml-season-spark-one {top:9%;right:7%}
+.pml-seasonal .pml-season-spark-two {left:3%;bottom:19%;color:#82500b}
+.pml-seasonal .pml-season-art-tag {position:absolute;z-index:2;right:3%;bottom:8%;padding:10px 14px;background:#252a31;color:#fff7e8;font-weight:700;font-size:clamp(.62rem,1.2vw,.78rem);border-radius:8px;letter-spacing:.04em}
+.pml-seasonal .pml-season-art-tag span {color:#ffc928;margin-left:5px}
+@keyframes pml-season-arrive {
+  from {opacity:0;transform:translateY(16px) rotate(-2deg)}
+  to {opacity:1;transform:translateY(0) rotate(-5deg)}
+}
+.pml-seasonal .pml-season-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pml-seasonal .pml-season-example {border:1px solid #e7dfd1;background:#fffaf0;border-radius:16px;min-width:0;padding:16px;overflow-wrap:anywhere}
+.pml-seasonal .pml-season-example h3 {font-size:1.1rem;line-height:1.35;margin:1rem 0 .4rem;color:#252a31}
+.pml-seasonal .pml-season-example p {margin:0;color:#514b43;font-size:.95rem;line-height:1.55}
+.pml-seasonal .pml-season-mini {border:1px solid #252a31;border-radius:12px;overflow:hidden;background:#fff7e8}
+.pml-seasonal .pml-season-mini-browser {background:#252a31;display:flex;gap:5px;padding:9px}
+.pml-seasonal .pml-season-mini-body {min-height:95px;display:flex;align-items:center;gap:12px;padding:12px;background:#fff0d2}
+.pml-seasonal .pml-season-example:nth-child(2) .pml-season-mini-body {background:#ffc928}
+.pml-seasonal .pml-season-example:nth-child(3) .pml-season-mini-body {background:#ffb07c}
+.pml-seasonal .pml-season-example:nth-child(4) .pml-season-mini-body {background:#e7dfd1}
+.pml-seasonal .pml-season-mini-body svg {width:40px;height:40px;flex:none;color:#252a31}
+.pml-seasonal .pml-season-mini-lines {min-width:0;flex:1;display:grid;gap:7px}
+.pml-seasonal .pml-season-mini-lines span {height:5px;background:#252a31;border-radius:6px;opacity:.7}
+.pml-seasonal .pml-season-mini-lines span:nth-child(2) {width:75%;opacity:.46}
+.pml-seasonal .pml-season-mini-lines span:nth-child(3) {width:47%;opacity:.46}
+@media(max-width:991px){.pml-seasonal .pml-season-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){
+  .site-theme .pml-seasonal .pml-seasonal-hero .marketing-hero-box {grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .pml-seasonal .pml-season-art {max-width:300px}
+}
+@media(max-width:480px){
+  .pml-seasonal .pml-season-grid {grid-template-columns:minmax(0,1fr)}
+  .pml-seasonal .pml-season-actions .btn {width:100%}
+  .pml-seasonal .pml-season-art {max-width:260px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pml-seasonal .pml-season-window {animation:none!important;transform:rotate(-5deg)}
+}
+
+/* Spark is a single focused offer; avoid a sparse three-column card grid. */
+.pml-seasonal .pml-plan-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+@media(min-width:992px) {
+  .pml-seasonal .pml-plan-grid:has(> .pml-plan-card:only-child) .pml-plan-card {
+    display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,.9fr) minmax(0,1.5fr) auto;
+    gap:clamp(16px,3vw,32px);align-items:center;
+  }
+  .pml-seasonal .pml-plan-grid:has(> .pml-plan-card:only-child) .pml-plan-card h3,
+  .pml-seasonal .pml-plan-grid:has(> .pml-plan-card:only-child) .pml-plan-card ul,
+  .pml-seasonal .pml-plan-grid:has(> .pml-plan-card:only-child) .pml-plan-card .btn {margin:0}
+}

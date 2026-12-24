@@ -13,4 +13,4 @@ if (!in_array($leadEvent, ['cloud','dedicated_server','partner','project'], true
     <button class="cookie-consent-reject" type="button" data-cookie-reject>Cancel</button>
   </div>
 </section>
-<script defer src="<?= e(asset('cookie-consent.js')) ?>?v=20261221-hosting-cta" data-lead="<?= e($leadEvent) ?>" data-ga-id="<?= e($analyticsId ?? '') ?>" data-gtm-id="<?= e($gtmId ?? '') ?>" data-clarity-id="<?= e($clarityId ?? '') ?>"></script>
+<script defer src="<?= e(asset('cookie-consent.js')) ?>?v=20261225-seasonal-campaign" data-lead="<?= e($leadEvent) ?>" data-ga-id="<?= e($analyticsId ?? '') ?>" data-gtm-id="<?= e($gtmId ?? '') ?>" data-clarity-id="<?= e($clarityId ?? '') ?>"></script>

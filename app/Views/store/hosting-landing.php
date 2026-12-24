@@ -8,8 +8,49 @@ $creative = [
 ];
 [$whyTitle, $whyCopy, $uses, $heroPath, $heroLabel] = $creative[$landingSlug];
 $icons = ['M4 12h16M12 4v16M5 5h14v14H5z','M12 3l8 4v5c0 5-8 9-8 9s-8-4-8-9V7z M8 12l3 3 5-6','M3 19h18M5 15l5-5 4 4 6-8'];
+
+$campaignTag = $landingSlug === 'starter-hosting' ? \App\Services\HostingLandingPages::campaignTag($_GET) : null;
+$campaign = $landingSlug === 'starter-hosting' && !empty($starterPlans)
+    ? \App\Services\HostingLandingPages::seasonalCampaign($campaignTag) : null;
+$discussUrl = url('/lets-discuss' . \App\Services\HostingLandingPages::campaignQuery($campaignTag));
+$campaignIcons = [
+    'cafe' => 'M5 5h13v9a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5z M18 7h2a2 2 0 0 1 0 4h-2 M3 22h18',
+    'jewel' => 'M3 9l4-5h10l4 5-9 12z M3 9h18 M7 4l5 17 5-17',
+    'event' => 'M4 6h16v15H4z M4 10h16 M8 3v6 M16 3v6 M8 14h3 M13 14h3 M8 17h3',
+    'portfolio' => 'M3 5h18v14H3z M3 9h18 M6 15l3-3 3 4 3-2 3 3',
+];
 ?>
-<article class="web-hosting-page pml-hosting-v2 pml-hosting-creative">
+<article class="web-hosting-page pml-hosting-v2 pml-hosting-creative<?= $campaign ? ' pml-seasonal' : '' ?>">
+  <?php if ($campaign): ?>
+  <header class="marketing-hero pml-minimal-hero pml-seasonal-hero"><div class="marketing-hero-box">
+    <div class="marketing-hero-copy">
+      <p class="pml-season-label"><?= e($campaign['label']) ?></p>
+      <h1><?= e($campaign['headline']) ?></h1>
+      <p class="marketing-hero-description"><?= e($campaign['description']) ?></p>
+      <div class="pml-season-offer">
+        <span class="pml-season-price"><span class="currency-amount" data-inr-price="<?= e((string) $starterPlans[0]['price']) ?>"><?= e(money($starterPlans[0]['price'])) ?></span><small> / year</small></span>
+        <span class="pml-season-offer-name">Spark web hosting</span>
+      </div>
+      <p class="pml-season-terms">Hosting only. Domain registration and website design/setup are separate. <?= e($taxNote ?? '') ?> Check renewal terms and availability before ordering.</p>
+      <div class="store-hero-actions pml-season-actions">
+        <a class="btn btn-primary" href="#landing-pricing" data-pml-hosting-cta="compare">Get hosting</a>
+        <a class="btn btn-outline-secondary" href="<?= e($discussUrl) ?>">Need help getting started?</a>
+      </div>
+    </div>
+    <div class="pml-season-art" aria-hidden="true">
+      <div class="pml-season-orbit"></div><div class="pml-season-spark pml-season-spark-one">✦</div><div class="pml-season-spark pml-season-spark-two">✧</div>
+      <div class="pml-season-window">
+        <div class="pml-season-window-top"><span></span><span></span><span></span><i></i></div>
+        <div class="pml-season-window-body">
+          <span class="pml-season-window-kicker">YOUR WEBSITE</span><strong>Your idea.<br>Your space.</strong>
+          <div class="pml-season-window-bars"><span></span><span></span></div>
+          <div class="pml-season-window-tiles"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="pml-season-art-tag">START SOMETHING <span>↗</span></div>
+    </div>
+  </div></header>
+  <?php else: ?>
   <header class="marketing-hero pml-minimal-hero"><div class="marketing-hero-box"><div class="marketing-hero-copy">
     <h1><?= e($landingSlug === 'starter-hosting' && !empty($starterPlans) ? '₹500/Year Starter Hosting in India' : $landing[1]) ?></h1>
     <p class="marketing-hero-description"><?= e($landing[3]) ?></p>
@@ -24,6 +65,7 @@ $icons = ['M4 12h16M12 4v16M5 5h14v14H5z','M12 3l8 4v5c0 5-8 9-8 9s-8-4-8-9V7z M
       </g>
     </svg></div></div>
   </header>
+  <?php endif; ?>
   <section class="pml-landing-section" id="landing-pricing" aria-labelledby="landing-pricing-title">
     <div class="pml-section-head"><h2 id="landing-pricing-title"><?= $landingSlug === 'starter-hosting' ? 'Check ₹500 annual starter availability' : 'Compare current hosting prices' ?></h2><p>Prices and billing periods are taken from active plans. <?= e($taxNote ?? '') ?> Check the full features and renewal terms before ordering.</p></div>
     <?php if (!empty($landingPlans)): ?>
@@ -42,6 +84,22 @@ $icons = ['M4 12h16M12 4v16M5 5h14v14H5z','M12 3l8 4v5c0 5-8 9-8 9s-8-4-8-9V7z M
     <?php else: ?><p>No shared hosting plans are currently listed. Contact us to discuss availability.</p><?php endif; ?>
     <p class="mt-3"><a href="<?= e(url('/web-hosting')) ?>#web-hosting-plans">See full plan comparison and all features</a></p>
   </section>
+  <?php if ($campaign): ?>
+  <section class="pml-landing-section pml-season-examples" aria-labelledby="seasonal-ideas-title">
+    <div class="pml-section-head">
+      <h2 id="seasonal-ideas-title">What will you start?</h2>
+      <p>Ideas for small informational or portfolio websites. Website design and setup are quoted separately.</p>
+    </div>
+    <div class="pml-season-grid">
+      <?php foreach ($campaign['examples'] as [$icon, $heading, $copy]): ?>
+      <article class="pml-season-example">
+        <div class="pml-season-mini" aria-hidden="true"><div class="pml-season-mini-browser"><span></span><span></span><span></span></div><div class="pml-season-mini-body"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="<?= e($campaignIcons[$icon]) ?>"/></svg><div class="pml-season-mini-lines"><span></span><span></span><span></span></div></div></div>
+        <h3><?= e($heading) ?></h3><p><?= e($copy) ?></p>
+      </article>
+      <?php endforeach; ?>
+    </div>
+  </section>
+  <?php endif; ?>
   <section class="pml-landing-section pml-why-panel" aria-labelledby="landing-why">
     <div><h2 id="landing-why"><?= e($whyTitle) ?></h2></div>
     <p><?= e($whyCopy) ?></p>
@@ -74,7 +132,7 @@ $icons = ['M4 12h16M12 4v16M5 5h14v14H5z','M12 3l8 4v5c0 5-8 9-8 9s-8-4-8-9V7z M
     <h2>Related hosting services</h2>
     <div class="pml-link-grid"><?php foreach (\App\Services\HostingLandingPages::PAGES as $slug => $page): if ($slug === $landingSlug) continue; ?><a href="<?= e(url('/web-hosting/' . $slug)) ?>"><?= e($page[0]) ?> <span aria-hidden="true">→</span></a><?php endforeach; ?><a href="<?= e(url('/cloud')) ?>">Cloud hosting <span aria-hidden="true">→</span></a></div>
   </section>
-  <section class="pml-why-panel pml-landing-section"><div><h2>Ready to get started?</h2><p>Choose a plan or tell us what you need.</p></div><div class="store-hero-actions"><a class="btn btn-primary" href="#landing-pricing" data-pml-hosting-cta="compare">See current prices</a><a class="btn btn-outline-light" href="<?= e(url('/lets-discuss')) ?>">Discuss requirements</a></div></section>
+  <section class="pml-why-panel pml-landing-section"><div><h2>Ready to get started?</h2><p>Choose a plan or tell us what you need.</p></div><div class="store-hero-actions"><a class="btn btn-primary" href="#landing-pricing" data-pml-hosting-cta="compare">See current prices</a><a class="btn btn-outline-light" href="<?= e($discussUrl) ?>">Discuss requirements</a></div></section>
 </article>
 
 <?php require BASE_PATH . '/app/Views/store/currency-display.php'; ?>
