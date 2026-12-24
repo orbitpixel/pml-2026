@@ -786,6 +786,9 @@ final class HomeController extends Controller
 
     public function submitDiscuss(): void
     {
+        // Carry only a known non-personal campaign tag through validation and the
+        // confirmed project-enquiry redirect. Never include form values in analytics.
+        $discussPath = '/lets-discuss' . \App\Services\HostingLandingPages::campaignQuery($_POST['pml_campaign'] ?? null);
         $data = [
             'name' => $this->post('name'),
             'email' => strtolower($this->post('email')),
@@ -828,7 +831,7 @@ final class HomeController extends Controller
         if ($errors) {
             set_errors($errors);
             $this->remember(['password', 'password_confirmation', 'current_password', '_csrf', 'website', 'g-recaptcha-response']);
-            redirect('/lets-discuss');
+            redirect($discussPath);
         }
 
         try {
@@ -837,7 +840,7 @@ final class HomeController extends Controller
             Logger::error('project enquiry could not be saved', ['error' => $e->getMessage()]);
             set_errors(['form' => 'We could not save your enquiry. Please try again or contact us by phone.']);
             $this->remember(['password', 'password_confirmation', 'current_password', '_csrf', 'website', 'g-recaptcha-response']);
-            redirect('/lets-discuss');
+            redirect($discussPath);
         }
 
         $subjectName = str_replace(["\r", "\n"], ' ', $data['name']);
@@ -857,12 +860,12 @@ final class HomeController extends Controller
             flash('warning', $mailReady
                 ? 'Your enquiry was saved, but email notification could not be confirmed. Please contact us by phone if you need a response soon.'
                 : 'Your enquiry was saved, but email delivery is not configured on this server yet. Please contact us by phone if you need a response soon.');
-            redirect('/lets-discuss');
+            redirect($discussPath);
         }
 
         $_SESSION['pml_lead_event'] = 'project';
         flash('success', 'Thanks for getting in touch. Your enquiry has been saved and sent to our team.');
-        redirect('/lets-discuss');
+        redirect($discussPath);
     }
 
     public function support(): void

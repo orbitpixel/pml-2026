@@ -145,6 +145,24 @@ foreach ($hostingPages as $slug => $page) {
 $starter = ['name' => 'Spark', 'price' => '500.00', 'duration_value' => 1, 'duration_unit' => 'year'];
 check('annual starter offer matches exact price and duration', count(\App\Services\HostingLandingPages::starterOffer([$starter])), 1);
 check('monthly starter offer is not advertised as annual', \App\Services\HostingLandingPages::starterOffer([array_replace($starter, ['duration_unit' => 'month'])]), []);
+
+$campaignAt = static fn(string $date, ?string $tag = null): ?array => \App\Services\HostingLandingPages::seasonalCampaign($tag, new D($date, new \DateTimeZone('Asia/Kolkata')));
+check('seasonal Spark campaign starts twenty days before New Year', $campaignAt('2026-12-12')['id'] ?? null, 'spark_newyear_2027');
+check('seasonal campaign before lead-in is hidden', $campaignAt('2026-12-11'), null);
+check('seasonal New Year campaign ends after inclusive three-day tail', $campaignAt('2027-01-04')['id'] ?? null, 'spark_newyear_2027');
+check('seasonal campaign reverts to standard landing outside windows', $campaignAt('2027-01-05', 'spark_newyear_2027'), null);
+check('Republic Day campaign begins on January 6', $campaignAt('2027-01-06')['id'] ?? null, 'spark_republic_day_2027');
+check('overlap defaults to nearest upcoming event', $campaignAt('2027-01-25')['id'] ?? null, 'spark_republic_day_2027');
+check('valid tagged link selects event within its own window', $campaignAt('2027-01-25', 'spark_valentines_2027')['id'] ?? null, 'spark_valentines_2027');
+check('expired tagged campaign does not force outdated creative', $campaignAt('2027-01-30', 'spark_republic_day_2027')['id'] ?? null, 'spark_valentines_2027');
+check('next event wins after earlier event when calendars overlap', $campaignAt('2027-02-16')['id'] ?? null, 'spark_womens_day_2027');
+check('fiscal year campaign opens on March 12', $campaignAt('2027-03-12')['id'] ?? null, 'spark_financial_year_2027');
+check('campaign timezone is IST even if server uses UTC', \App\Services\HostingLandingPages::seasonalCampaign(null, new D('2026-12-11T18:30:00Z'))['id'] ?? null, 'spark_newyear_2027');
+check('known tagged Instagram URL is allowlisted', \App\Services\HostingLandingPages::campaignTag(['utm_campaign'=>'spark_newyear_2027','utm_source'=>'instagram','utm_medium'=>'organic_social']), 'spark_newyear_2027');
+check('unknown campaign and arbitrary source rejected', \App\Services\HostingLandingPages::campaignTag(['utm_campaign'=>'arbitrary','utm_source'=>'instagram','utm_medium'=>'organic_social']), null);
+check('array query input rejected', \App\Services\HostingLandingPages::campaignTag(['utm_campaign'=>['spark_newyear_2027'],'utm_source'=>'instagram','utm_medium'=>'organic_social']), null);
+check('unknown redirect tag cannot reach URL', \App\Services\HostingLandingPages::campaignQuery('arbitrary'), '');
+check('valid tag preserves enquiry attribution without form details', \App\Services\HostingLandingPages::campaignQuery('spark_newyear_2027'), '?utm_source=instagram&utm_medium=organic_social&utm_campaign=spark_newyear_2027');
 echo "InsightsRepository\n";
 $performanceSlugs = ['improve-core-web-vitals', 'wordpress-speed-optimization', 'php-mysql-performance-optimization', 'react-website-performance-optimization', 'reduce-server-response-time-ttfb', 'cdn-website-caching-guide'];
 $performancePillar = I::findBySlug('website-performance-why-slow');
