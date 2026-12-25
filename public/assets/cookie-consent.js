@@ -1,13 +1,17 @@
 (() => {
-  const key = 'pml_consent_v3';
+  const key = 'pml_consent_v4';
   const lifetime = 24 * 60 * 60 * 1000;
   const banner = document.querySelector('[data-cookie-consent]');
   const accept = document.querySelector('[data-cookie-accept]');
   const reject = document.querySelector('[data-cookie-reject]');
   const script = document.querySelector('script[data-ga-id]');
+  const isTrial = script?.dataset.trialFunnel === '1';
+  const trialOffer = isTrial && script?.dataset.trialOffer === '1';
+  const trialWasSaved = isTrial && script?.dataset.trialSaved === '1';
   const ga = script?.dataset.gaId || '';
-  const gtm = script?.dataset.gtmId || '';
-  const clarityId = script?.dataset.clarityId || '';
+  // No arbitrary tag manager container or session recording on the application page.
+  const gtm = isTrial ? '' : script?.dataset.gtmId || '';
+  const clarityId = isTrial ? '' : script?.dataset.clarityId || '';
   let choice = null;
   let timer;
   let loaded = false;
@@ -64,9 +68,16 @@
   };
   const campaignParams = () => {
     const path = location.pathname.replace(/\/$/, '');
-    if (!path.endsWith('/web-hosting/starter-hosting') && !path.endsWith('/lets-discuss')) return {};
     const params = new URLSearchParams(location.search);
     const name = params.get('utm_campaign');
+    if (isTrial && path.endsWith('/web-hosting/spark-trial')) {
+      const source = params.get('utm_source');
+      if (params.getAll('utm_campaign').length !== 1 || params.getAll('utm_source').length !== 1 ||
+          params.getAll('utm_medium').length !== 1 || name !== 'spark_trial_2027' ||
+          !['instagram','linkedin'].includes(source) || params.get('utm_medium') !== 'organic_social') return {};
+      return {pml_campaign:name,campaign_name:name,campaign_source:source,campaign_medium:'organic_social'};
+    }
+    if (!path.endsWith('/web-hosting/starter-hosting') && !path.endsWith('/lets-discuss')) return {};
     const known = ['spark_christmas_2026','spark_newyear_2027','spark_republic_day_2027','spark_valentines_2027','spark_womens_day_2027','spark_financial_year_2027'];
     if (params.getAll('utm_campaign').length !== 1 || params.getAll('utm_source').length !== 1 ||
         params.getAll('utm_medium').length !== 1 || !known.includes(name) ||
@@ -98,7 +109,13 @@
     }
     document.head.appendChild(tag);
     const lead = script.dataset.lead;
-    if (lead) { delete script.dataset.lead; window.pmlTrack('generate_lead',lead); }
+    delete script.dataset.lead;
+    if (isTrial) {
+      const saved = script.dataset.trialSaved === '1';
+      delete script.dataset.trialSaved;
+      if (saved) window.pmlTrack('spark_trial_application_saved','spark_trial');
+      else if (trialOffer && !trialWasSaved) window.pmlTrack('spark_trial_offer_viewed','spark_trial');
+    } else if (lead) window.pmlTrack('generate_lead',lead);
   };
   // Only fixed event names and enumerated values are accepted; never forward form data.
   const allowed = {
@@ -106,6 +123,9 @@
     hosting_cta_click: ['compare'],
     hosting_enquiry_click: ['cloud','dedicated_server'],
     generate_lead: ['cloud','dedicated_server','partner','project'],
+    spark_trial_offer_viewed: ['spark_trial'],
+    spark_trial_application_started: ['spark_trial'],
+    spark_trial_application_saved: ['spark_trial'],
     tool_usage: ['dns-lookup','ssl-checker','meta-tag-checker','json-formatter'],
     article_to_service_click: ['hosting','cloud','development','maintenance','other'],
     contact_click: ['contact_page','email','phone'],
@@ -114,7 +134,8 @@
   const recent = new Map();
   window.pmlTrack = (name, category) => {
     if (!loaded || choice?.choice !== 'accepted' || choice.until <= Date.now() ||
-        !Object.hasOwn(allowed,name) || !allowed[name].includes(category)) return;
+        !Object.hasOwn(allowed,name) || !allowed[name].includes(category) ||
+        (name.startsWith('spark_trial_') !== isTrial)) return;
     const signature = name + ':' + category;
     const now = Date.now();
     if (now - (recent.get(signature) || 0) < 1000) return;
@@ -126,8 +147,20 @@
   const safeReferrer = () => {
     try { return document.referrer ? new URL(document.referrer).origin : ''; } catch { return ''; }
   };
+  // Only the first actual input/change of an explicitly marked trial field in this
+  // document counts as a start. Do not read, serialize or send the field value/name.
+  const trialForm = trialOffer && !trialWasSaved ? document.querySelector('[data-pml-trial-form]') : null;
+  let trialStarted = false;
+  const startTrial = event => {
+    if (trialStarted || !loaded || choice?.choice !== 'accepted' || choice.until <= Date.now() ||
+        !(event.target instanceof Element) || !event.target.matches('[data-pml-trial-field]')) return;
+    trialStarted = true;
+    window.pmlTrack('spark_trial_application_started','spark_trial');
+  };
+  trialForm?.addEventListener('input',startTrial);
+  trialForm?.addEventListener('change',startTrial);
   document.addEventListener('click', event => {
-    if (!(event.target instanceof Element)) return;
+    if (isTrial || !(event.target instanceof Element)) return;
     const enquiry = event.target.closest('button[data-cl-plan],button[data-ds-plan]');
     if (enquiry) {
       window.pmlTrack('hosting_enquiry_click', enquiry.hasAttribute('data-cl-plan') ? 'cloud' : 'dedicated_server');
@@ -165,7 +198,7 @@
     if (banner) banner.hidden = true;
     arm();
     if (accepted) load();
-    else { delete script.dataset.lead; stop(); if (loaded || clarityLoaded) location.reload(); }
+    else { delete script.dataset.lead; delete script.dataset.trialSaved; stop(); if (loaded || clarityLoaded) location.reload(); }
   };
   if (!banner || !accept || !reject) return;
   accept.addEventListener('click',()=>select(true));
@@ -173,9 +206,12 @@
   document.querySelectorAll('[data-cookie-settings]').forEach(b=>b.addEventListener('click',()=>{banner.hidden=false;accept.focus();}));
   document.addEventListener('visibilitychange',expire);
   window.addEventListener('pageshow',expire);
-  // The updated notice includes Clarity; an earlier consent cannot authorize it.
-  try { sessionStorage.removeItem('pml_consent_v2'); } catch {}
+  // New trial analytics scope requires fresh consent; do not reuse obsolete versions.
+  try { sessionStorage.removeItem('pml_consent_v2'); sessionStorage.removeItem('pml_consent_v3'); } catch {}
   choice = read();
+  // No retroactive application event if analytics consent was absent or rejected
+  // on entry to the saved confirmation page.
+  if (isTrial && choice?.choice !== 'accepted') delete script.dataset.trialSaved;
   // Remove obsolete persistent consent; never use it to authorize tracking.
   document.cookie = 'pml_cookie_consent=; Path=/; Max-Age=0; SameSite=Lax';
   if (choice?.choice === 'accepted') load();

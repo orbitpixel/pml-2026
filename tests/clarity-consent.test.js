@@ -4,17 +4,19 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(new URL('../public/assets/cookie-consent.js', 'file://' + __filename), 'utf8');
 
-function page({id = 'zwfpr5d7j5', ga = '', gtm = '', saved = {}, search = '', hash = '', referrer = ''} = {}) {
+function page({id = 'zwfpr5d7j5', ga = '', gtm = '', saved = {}, search = '', hash = '', referrer = '', trial = false, offer = true, trialSaved = false} = {}) {
   const storage = new Map(Object.entries(saved));
   const tags = [], cookies = [], masks = [];
   const button = () => ({addEventListener(_, fn) { this.click = fn; }, focus() {}});
   const accept = button(), reject = button(), banner = {hidden: true};
-  const script = {dataset: {clarityId:id, gaId:ga, gtmId:gtm}};
-  const form = {setAttribute(name,value) { masks.push([name,value]); }};
-  const location = {origin:'https://papermuglab.com',hostname:'papermuglab.com',pathname:'/insights',search,hash, reload() { this.reloaded = true; }};
+  const script = {dataset: {clarityId:id, gaId:ga, gtmId:gtm, trialFunnel:trial?'1':'0', trialOffer:offer?'1':'0', trialSaved:trialSaved?'1':'0'}};
+  const listeners = {};
+  const form = {setAttribute(name,value) { masks.push([name,value]); }, addEventListener(name,fn) { listeners[name]=fn; }};
+  class Element { constructor(marked, secret) { this.marked=marked; this.secret=secret; } matches(selector) {return selector==='[data-pml-trial-field]' && this.marked;} }
+  const location = {origin:'https://papermuglab.com',hostname:'papermuglab.com',pathname:trial?'/web-hosting/spark-trial':'/insights',search,hash, reload() { this.reloaded = true; }};
   const document = {
     referrer, title:'Insights',
-    querySelector(selector) { return {'[data-cookie-consent]':banner,'[data-cookie-accept]':accept,'[data-cookie-reject]':reject,'script[data-ga-id]':script}[selector]; },
+    querySelector(selector) { return {'[data-cookie-consent]':banner,'[data-cookie-accept]':accept,'[data-cookie-reject]':reject,'script[data-ga-id]':script,'[data-pml-trial-form]':trial?form:null}[selector]; },
     querySelectorAll(selector) { return selector === 'form' ? [form] : []; },
     addEventListener() {},
     createElement() { return {}; },
@@ -23,9 +25,9 @@ function page({id = 'zwfpr5d7j5', ga = '', gtm = '', saved = {}, search = '', ha
     set cookie(value) { cookies.push(value); }
   };
   const window = {addEventListener() {}};
-  const context = {document,window,location,URL,sessionStorage:{getItem:key=>storage.get(key) || null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)},setTimeout:()=>1,clearTimeout:()=>{}};
+  const context = {document,window,location,URL,URLSearchParams,Element,sessionStorage:{getItem:key=>storage.get(key) || null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)},setTimeout:()=>1,clearTimeout:()=>{}};
   vm.runInNewContext(source,context);
-  return {tags,cookies,masks,accept,reject,banner,window,location,storage};
+  return {tags,cookies,masks,accept,reject,banner,window,location,storage,interact:(type='input',marked=true,secret='NeverSendPerson@example.test')=>listeners[type]?.({target:new Element(marked,secret)}),script};
 }
 const tag = 'https://www.clarity.ms/tag/zwfpr5d7j5';
 const consent = choice => JSON.stringify({choice,until:Date.now()+60000});
@@ -48,13 +50,13 @@ assert(!p.cookies.some(c=>c.startsWith('pml_insight_reaction=')));
 p=page({saved:{pml_consent_v2:consent('accepted')}});
 assert.deepEqual(p.tags,[]);
 assert.equal(p.storage.has('pml_consent_v2'),false);
-p=page({saved:{pml_consent_v3:consent('accepted')},ga:'G-TEST'});
+p=page({saved:{pml_consent_v4:consent('accepted')},ga:'G-TEST'});
 assert(p.tags.includes(tag));
 assert(p.tags.includes('https://www.googletagmanager.com/gtag/js?id=G-TEST'));
-p=page({saved:{pml_consent_v3:consent('rejected')}});
+p=page({saved:{pml_consent_v4:consent('rejected')}});
 assert.deepEqual(p.tags,[]);
 for (const options of [{id:''},{search:'?email=test@example.com'},{hash:'#private'},{referrer:'https://papermuglab.com/reset-password/token'}]) {
-  p=page({...options,saved:{pml_consent_v3:consent('accepted')}});
+  p=page({...options,saved:{pml_consent_v4:consent('accepted')}});
   assert.deepEqual(p.tags,[]);
 }
 console.log('Clarity consent, revocation, deduplication, old-consent reset, GA4 and privacy gates passed.');
@@ -77,6 +79,61 @@ p = page({id:'',ga:measurement,gtm:'GTM-TEST'});
 p.accept.click();
 assert.deepEqual(p.tags,['https://www.googletagmanager.com/gtm.js?id=GTM-TEST']);
 assert.equal(p.window.dataLayer.filter(a=>a.event==='pml_analytics_consent').length,1);
-p = page({id:'',ga:measurement,saved:{pml_consent_v3:consent('rejected')}});
+p = page({id:'',ga:measurement,saved:{pml_consent_v4:consent('rejected')}});
 assert.deepEqual(p.tags,[]);
 console.log('GA4 property, single direct page view, consent, and GTM deduplication passed.');
+
+const events = p => Array.from(p.window.dataLayer || []).filter(a=>a[0]==='event').map(a=>Array.from(a));
+const count = (p,name)=>events(p).filter(a=>a[1]===name).length;
+const approved = {pml_consent_v4:consent('accepted')};
+p=page({trial:true,ga:measurement,gtm:'GTM-TEST',saved:{pml_consent_v3:consent('accepted')}});
+assert.deepEqual(p.tags,[]);
+assert.equal(p.storage.has('pml_consent_v3'),false);
+p.interact();
+assert.equal(count(p,'spark_trial_application_started'),0);
+p.accept.click();
+assert.deepEqual(p.tags,[googleTag]); // no GTM or Clarity in trial mode
+assert.equal(count(p,'spark_trial_offer_viewed'),1);
+assert.equal(count(p,'spark_trial_application_started'),0); // no replay of pre-consent activity
+p.interact('input',false); // unmarked honeypot or security control
+assert.equal(count(p,'spark_trial_application_started'),0);
+p.interact('input',true);
+p.interact('change',true);
+p.interact('input',true,'Another Secret');
+assert.equal(count(p,'spark_trial_application_started'),1);
+assert.equal(count(p,'spark_trial_application_saved'),0);
+const serialized=JSON.stringify(events(p));
+assert(!serialized.includes('NeverSendPerson')&&!serialized.includes('Another Secret'));
+p.reject.click();
+p.interact('input',true);
+assert.equal(count(p,'spark_trial_application_started'),1);
+assert(p.window['ga-disable-'+measurement]);
+p=page({trial:true,ga:measurement,saved:approved,search:'?utm_source=linkedin&utm_medium=organic_social&utm_campaign=spark_trial_2027'});
+const offerEvent=events(p).find(a=>a[1]==='spark_trial_offer_viewed');
+assert.equal(offerEvent[2].campaign_source,'linkedin');
+assert.equal(offerEvent[2].pml_campaign,'spark_trial_2027');
+assert.equal(offerEvent[2].page_location,'https://papermuglab.com/web-hosting/spark-trial');
+p=page({trial:true,ga:measurement,saved:approved,search:'?utm_source=private@example.test&utm_medium=organic_social&utm_campaign=spark_trial_2027'});
+assert(!JSON.stringify(events(p)).includes('private@example.test'));
+assert.equal(events(p).find(a=>a[1]==='spark_trial_offer_viewed')[2].campaign_source,undefined);
+p=page({trial:true,ga:measurement,saved:approved,offer:false});
+assert.equal(count(p,'spark_trial_offer_viewed'),0);
+p=page({trial:true,ga:measurement,saved:approved,trialSaved:true});
+assert.equal(count(p,'spark_trial_application_saved'),1);
+assert.equal(count(p,'spark_trial_offer_viewed'),0);
+assert.equal(p.script.dataset.trialSaved,undefined);
+p.accept.click();
+assert.equal(count(p,'spark_trial_application_saved'),1);
+p=page({trial:true,ga:measurement,trialSaved:true});
+p.accept.click();
+assert.equal(count(p,'spark_trial_application_saved'),0); // no retroactive conversion on new consent
+p=page({trial:true,ga:measurement,saved:{pml_consent_v4:consent('rejected')},trialSaved:true});
+assert.deepEqual(p.tags,[]);
+p.accept.click();
+assert.equal(count(p,'spark_trial_application_saved'),0);
+p=page({trial:true,ga:measurement,saved:approved,trialSaved:false});
+assert.equal(count(p,'spark_trial_application_saved'),0); // refresh/invalid page: no marker
+p=page({trial:false,ga:measurement,saved:approved});
+p.window.pmlTrack('spark_trial_application_saved','spark_trial');
+assert.equal(count(p,'spark_trial_application_saved'),0);
+console.log('Spark trial consent refresh, allowlisted campaign, no PII/GTM/Clarity, offer/start/saved and deduplication passed.');

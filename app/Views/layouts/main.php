@@ -25,7 +25,8 @@ $robots = $robots ?? ($isPrivatePage ? 'noindex, nofollow' : 'index, follow');
 $analyticsId = (string) \App\Core\Config::get('app.analytics_id', '');
 $analyticsId = preg_match('/^G-[A-Z0-9]+$/i', $analyticsId) ? $analyticsId : '';
 $isSparkTrial = $path === '/web-hosting/spark-trial';
-$analyticsId = ($isPrivatePage || $isSparkTrial) ? '' : $analyticsId;
+// Trial uses only the consent-managed direct GA4 tag; GTM and Clarity remain disabled there.
+$analyticsId = $isPrivatePage ? '' : $analyticsId;
 $gtmId = (string) \App\Core\Config::get('app.gtm_id', '');
 $gtmId = !$isPrivatePage && !$isSparkTrial && preg_match('/^GTM-[A-Z0-9]+$/i', $gtmId) ? $gtmId : '';
 // Clarity records interactions: permit only anonymous, successful public content pages.

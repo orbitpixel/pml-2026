@@ -28,6 +28,9 @@ final class SparkTrialController extends Controller
     {
         header('Cache-Control: private, no-store');
         $available = $this->available();
+        $savedAt = (int) ($_SESSION['pml_spark_trial_saved_at'] ?? 0);
+        unset($_SESSION['pml_spark_trial_saved_at']);
+        $trialSaved = $savedAt > 0 && $savedAt <= time() && time() - $savedAt <= 300;
         // Offer a visible, editable source choice for recognized campaign links.
         // Do not persist raw query parameters, set marketing cookies, or pass source to third-party analytics.
         $source = $_GET['utm_source'] ?? null;
@@ -43,6 +46,7 @@ final class SparkTrialController extends Controller
             'canonicalUrl' => self::PATH,
             'metaDescription' => 'Request a manually reviewed 15-day Spark website hosting trial in India. No upfront payment or automatic charge. Domain and website setup are separate.',
             'available' => $available,
+            'trialSaved' => $trialSaved,
             'types' => self::TYPES,
             'purposes' => self::PURPOSES,
             'registrationTypes' => self::REGISTRATION,
@@ -114,6 +118,8 @@ final class SparkTrialController extends Controller
             redirect(self::PATH . '#trial-application');
         }
         $_SESSION['spark_trial_last_saved'] = time();
+        // One-time marker for the next trial GET; persistence succeeded regardless of notification transport.
+        $_SESSION['pml_spark_trial_saved_at'] = time();
         unset($_SESSION['_old']);
         $body = '<p><strong>Pending manual review. Do not activate until eligibility and contact details are checked.</strong></p>'
             . '<p><strong>Name:</strong> ' . e($data['name']) . '</p>'
