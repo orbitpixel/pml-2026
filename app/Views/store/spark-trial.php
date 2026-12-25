@@ -35,7 +35,7 @@
       </ul>
     </div>
     <?php if ($available): ?>
-    <form data-pml-trial-form class="discuss-form spark-trial-form" method="post" action="<?= e(url('/web-hosting/spark-trial')) ?>">
+    <form data-pml-trial-form class="discuss-form spark-trial-form" method="post" action="<?= e(url($trialAction ?? '/web-hosting/spark-trial')) ?>">
       <?= csrf_field() ?>
       <h3>Trial application</h3>
       <p class="small">No card, password, Aadhaar or PAN required. Fields marked * are required.</p>
