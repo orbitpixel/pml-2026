@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-use App\Controllers\{AccountController, AuthController, CheckoutController, HomeController};
+use App\Controllers\{AccountController, AuthController, CheckoutController, HomeController, SparkTrialController};
 use App\Controllers\Admin\{CouponController, CustomerController, DashboardController, OrderController, PlanController, ReportController, SettingsController};
 
 /** @var App\Core\Router $r */
@@ -17,6 +17,8 @@ $r->get('/plans', [HomeController::class, 'legacyPlans']);
 $r->get('/web-hosting', [HomeController::class, 'webHosting']);
 $r->get('/web-hosting/wordpress-hosting', [HomeController::class, 'wordpressHosting']);
 $r->get('/web-hosting/starter-hosting', [HomeController::class, 'starterHosting']);
+$r->get('/web-hosting/spark-trial', [SparkTrialController::class, 'form']);
+$r->post('/web-hosting/spark-trial', [SparkTrialController::class, 'submit']);
 $r->get('/web-hosting/small-business-hosting', [HomeController::class, 'smallBusinessHosting']);
 $r->get('/web-hosting/php-hosting', [HomeController::class, 'phpHosting']);
 $r->get('/web-hosting/startup-hosting', [HomeController::class, 'startupHosting']);
