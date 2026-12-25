@@ -11,6 +11,7 @@ final class SparkTrialController extends Controller
     private const PATH = '/web-hosting/spark-trial';
     private const TYPES = ['individual' => 'Individual / freelancer / student', 'business' => 'Business / proprietor'];
     private const PURPOSES = ['portfolio' => 'Personal portfolio / online resume', 'business' => 'Small business website', 'creative' => 'Creative work / artist / musician', 'blog' => 'Blog or personal profile', 'other' => 'Other small informational website'];
+    private const SOURCES = ['' => 'Prefer not to say', 'instagram' => 'Instagram', 'linkedin' => 'LinkedIn', 'google' => 'Google Search', 'referral' => 'Recommendation / referral', 'other' => 'Other'];
     private const REGISTRATION = ['none' => 'Not registered / not applicable', 'gst' => 'GST registration', 'udyam' => 'Udyam registration', 'shop-act' => 'Shop Act registration', 'other' => 'Other registration'];
 
     private function available(): bool
@@ -27,8 +28,17 @@ final class SparkTrialController extends Controller
     {
         header('Cache-Control: private, no-store');
         $available = $this->available();
+        // Offer a visible, editable source choice for recognized campaign links.
+        // Do not persist raw query parameters, set marketing cookies, or pass source to third-party analytics.
+        $source = $_GET['utm_source'] ?? null;
+        $suggestedSource = (($_GET['utm_campaign'] ?? null) === 'spark_trial_2027'
+            && ($_GET['utm_medium'] ?? null) === 'organic_social'
+            && in_array($source, ['instagram', 'linkedin'], true)) ? $source : '';
+        if (isset($_SESSION['_old']['source']) && is_string($_SESSION['_old']['source']) && array_key_exists($_SESSION['_old']['source'], self::SOURCES)) {
+            $suggestedSource = $_SESSION['_old']['source'];
+        }
         $this->view('store/spark-trial', [
-            'title' => '15-Day Free Website Hosting Trial | Spark',
+            'title' => '15-Day Free Web Hosting Trial in India',
             'nav' => 'web-hosting',
             'canonicalUrl' => self::PATH,
             'metaDescription' => 'Request a manually reviewed 15-day Spark website hosting trial in India. No upfront payment or automatic charge. Domain and website setup are separate.',
@@ -36,6 +46,8 @@ final class SparkTrialController extends Controller
             'types' => self::TYPES,
             'purposes' => self::PURPOSES,
             'registrationTypes' => self::REGISTRATION,
+            'sources' => self::SOURCES,
+            'suggestedSource' => $suggestedSource,
             'taxNote' => $available && SettingsService::taxEnabled() ? (SettingsService::taxMode() === 'inclusive' ? 'Prices include GST.' : 'GST is calculated at checkout.') : null,
         ]);
     }
@@ -58,6 +70,7 @@ final class SparkTrialController extends Controller
             'purpose' => $this->post('purpose'),
             'registration_type' => $this->post('registration_type', 'none'),
             'agreement' => $this->post('agreement'),
+            'source' => $this->post('source'),
         ];
         $errors = [];
         if ($data['name'] === '' || mb_strlen($data['name']) > 100) { $errors['name'] = 'Enter your name (max 100 characters).'; }
@@ -69,6 +82,7 @@ final class SparkTrialController extends Controller
         if ($data['state'] === '' || mb_strlen($data['state']) > 100) { $errors['state'] = 'Enter your state (max 100 characters).'; }
         if (!isset(self::PURPOSES[$data['purpose']])) { $errors['purpose'] = 'Choose your intended website purpose.'; }
         if (!isset(self::REGISTRATION[$data['registration_type']])) { $errors['registration_type'] = 'Choose an available registration type.'; }
+        if (!array_key_exists($data['source'], self::SOURCES)) { $errors['source'] = 'Choose a listed source or prefer not to say.'; $data['source'] = ''; }
         if ($data['agreement'] !== '1') { $errors['agreement'] = 'Please confirm the trial conditions and policies.'; }
         if ($this->post('website') !== '') { $errors['form'] = 'We could not submit this application. Please try again.'; }
         if ((int) ($_SESSION['spark_trial_last_saved'] ?? 0) > time() - 300) { $errors['form'] = 'An application was recently saved from this session. Please wait for our review before submitting again.'; }
@@ -85,6 +99,7 @@ final class SparkTrialController extends Controller
             . 'Location: ' . $data['city'] . ', ' . $data['state'] . ', India' . "\n"
             . 'Intended website: ' . self::PURPOSES[$data['purpose']] . "\n"
             . 'Registration type: ' . self::REGISTRATION[$data['registration_type']] . "\n"
+            . 'How heard about us: ' . self::SOURCES[$data['source']] . "\n"
             . 'Accepted trial conditions and linked policies on submission.';
         try {
             ProjectEnquiryRepository::append([

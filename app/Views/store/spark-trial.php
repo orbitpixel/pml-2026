@@ -2,7 +2,7 @@
   <section class="discuss-page-hero spark-trial-hero">
     <div>
       <p class="site-eyebrow">SPARK &nbsp; / &nbsp; INDIA</p>
-      <h1>New beginnings.<br><em>15 days free.</em></h1>
+      <h1>New beginnings.<br><em>15 days free.</em><span class="spark-trial-seo-label">Web hosting trial in India</span></h1>
       <p>Start your portfolio, freelance business or small website with a manually reviewed 15-day web hosting trial. No payment upfront and no automatic charges.</p>
       <?php if ($available): ?>
       <a class="btn btn-primary" href="#trial-application">Apply for free hosting</a>
@@ -70,6 +70,14 @@
             <?php if ($error = errors($field)): ?><small id="trial-error-<?= e($field) ?>" class="discuss-field-error"><?= e($error) ?></small><?php endif; ?>
           </div>
         <?php endforeach; ?>
+        <div class="discuss-field discuss-field-wide">
+          <label for="trial-source">How did you hear about us? (optional)</label>
+          <select id="trial-source" name="source" aria-invalid="<?= errors('source') ? 'true' : 'false' ?>"<?= errors('source') ? ' aria-describedby="trial-error-source"' : '' ?>>
+            <?php foreach ($sources as $value => $sourceLabel): ?><option value="<?= e($value) ?>" <?= ($suggestedSource ?? '') === $value ? 'selected' : '' ?>><?= e($sourceLabel) ?></option><?php endforeach; ?>
+          </select>
+          <small>Helps us understand how people find our offer. You may change or leave this as Prefer not to say.</small>
+          <?php if ($error = errors('source')): ?><small id="trial-error-source" class="discuss-field-error"><?= e($error) ?></small><?php endif; ?>
+        </div>
       </div>
       <div class="spark-trial-consent">
         <input class="form-check-input" id="trial-agreement" name="agreement" type="checkbox" value="1" required <?= errors('agreement') ? 'aria-invalid="true" aria-describedby="trial-agreement-error"' : '' ?>>

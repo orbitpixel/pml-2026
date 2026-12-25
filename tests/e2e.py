@@ -100,7 +100,7 @@ trial_client = Client()
 trial_status, _, trial_body = trial_client.get("/web-hosting/spark-trial")
 check("Spark trial application offers free 15 days and optional annual hosting", trial_status == 200 and "15 days free." in trial_body and "₹500" in trial_body and 'name="agreement"' in trial_body and 'name="_csrf"' in trial_body and "Privacy Policy" in trial_body)
 check("Spark trial does not expose analytics or identity upload fields", "googletagmanager.com/gtag/js" not in trial_body and 'name="aadhaar"' not in trial_body.lower() and 'name="pan"' not in trial_body.lower() and 'type="file"' not in trial_body)
-trial_data = {"name": "Trial Test", "email": "spark-trial@example.test", "phone": "+91 98765 12345", "city": "Pune", "state": "Maharashtra", "type": "individual", "purpose": "portfolio", "registration_type": "none", "company": ""}
+trial_data = {"name": "Trial Test", "email": "spark-trial@example.test", "phone": "+91 98765 12345", "city": "Pune", "state": "Maharashtra", "type": "individual", "purpose": "portfolio", "registration_type": "none", "company": "", "source": "linkedin"}
 bad_trial_status, bad_trial_location, _ = trial_client.post("/web-hosting/spark-trial", trial_data)
 check("Trial requires explicit acceptance", bad_trial_status == 302 and "/web-hosting/spark-trial" in bad_trial_location and "Please confirm the trial conditions" in trial_client.get("/web-hosting/spark-trial")[2])
 users_before_trial = sql("select count(*) from users")
@@ -112,7 +112,7 @@ _, _, trial_response = trial_client.get("/web-hosting/spark-trial")
 check("Trial acknowledgement does not claim activation or email delivery in log mode", "Your trial application was saved" in trial_response and "No hosting has been activated" in trial_response)
 with open("storage/enquiries/project-enquiries.csv", newline="", encoding="utf-8-sig") as trial_file:
     trial_rows = [row for row in csv.DictReader(trial_file) if row["email"] == "spark-trial@example.test" and row["service"] == "spark-trial"]
-check("Trial is tagged in private enquiry storage", len(trial_rows) == 1 and "Pending manual review" in trial_rows[0]["details"])
+check("Trial is tagged in private enquiry storage", len(trial_rows) == 1 and "Pending manual review" in trial_rows[0]["details"] and "How heard about us: LinkedIn" in trial_rows[0]["details"])
 check("Trial notifies only business mailbox in log mode", sql("select count(*) from email_logs where type='spark_trial_application'") == "1" and "info@papermuglab.com | SUBJECT: New Spark trial application" in open("storage/logs/mail.log", encoding="utf-8").read())
 trial_client.post("/web-hosting/spark-trial", trial_data)
 check("Repeat submission is blocked in the same session", "An application was recently saved" in trial_client.get("/web-hosting/spark-trial")[2] and sql("select count(*) from email_logs where type='spark_trial_application'") == "1")

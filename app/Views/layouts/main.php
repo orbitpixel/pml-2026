@@ -161,7 +161,7 @@ if ($ogType === 'article') {
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="<?= e(asset('app.css')) ?>?v=20261210-skip-focus" rel="stylesheet">
 <?php if ($isHostingLanding): ?><link href="<?= e(asset('hosting-landing-v2.css')) ?>?v=5-christmas" rel="stylesheet"><?php endif; ?>
-<?php if ($isSparkTrial): ?><link href="<?= e(asset('spark-trial.css')) ?>?v=1" rel="stylesheet"><?php endif; ?>
+<?php if ($isSparkTrial): ?><link href="<?= e(asset('spark-trial.css')) ?>?v=2" rel="stylesheet"><?php endif; ?>
 </head><body class="site-theme d-flex flex-column min-vh-100 <?= $path === '/' ? 'site-home' : '' ?> <?= $isCustomerDashboard ? 'customer-dashboard-theme' : '' ?>">
 <a class="pml-skip-link" href="#main-content">Skip to main content</a>
 <nav class="navbar navbar-expand-xxl site-navbar" aria-label="Primary navigation">
