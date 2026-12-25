@@ -11,7 +11,7 @@ final class SparkTrialController extends Controller
     private const PATH = '/web-hosting/spark-trial';
     private const TYPES = ['individual' => 'Individual / freelancer / student', 'business' => 'Business / proprietor'];
     private const PURPOSES = ['portfolio' => 'Personal portfolio / online resume', 'business' => 'Small business website', 'creative' => 'Creative work / artist / musician', 'blog' => 'Blog or personal profile', 'other' => 'Other small informational website'];
-    private const SOURCES = ['' => 'Prefer not to say', 'instagram' => 'Instagram', 'linkedin' => 'LinkedIn', 'google' => 'Google Search', 'referral' => 'Recommendation / referral', 'other' => 'Other'];
+    private const SOURCES = ['' => 'Prefer not to say', 'instagram' => 'Instagram', 'linkedin' => 'LinkedIn', 'x' => 'X (Twitter)', 'google' => 'Google Search', 'referral' => 'Recommendation / referral', 'other' => 'Other'];
     private const REGISTRATION = ['none' => 'Not registered / not applicable', 'gst' => 'GST registration', 'udyam' => 'Udyam registration', 'shop-act' => 'Shop Act registration', 'other' => 'Other registration'];
 
     private function available(): bool
@@ -24,6 +24,28 @@ final class SparkTrialController extends Controller
         }
     }
 
+    // Only these fixed platform values may survive form navigation. Never carry raw query text.
+    private function campaignSource(): string
+    {
+        $queryKeys = array_map(
+            static fn(string $part): string => urldecode(explode('=', $part, 2)[0]),
+            explode('&', (string) ($_SERVER['QUERY_STRING'] ?? ''))
+        );
+        foreach (['utm_source', 'utm_medium', 'utm_campaign'] as $key) {
+            if (count(array_keys($queryKeys, $key, true)) !== 1) { return ''; }
+        }
+        $source = $_GET['utm_source'] ?? null;
+        return (($_GET['utm_campaign'] ?? null) === 'spark_trial_2027'
+            && ($_GET['utm_medium'] ?? null) === 'organic_social'
+            && in_array($source, ['instagram', 'linkedin', 'x'], true)) ? $source : '';
+    }
+
+    private function campaignPath(): string
+    {
+        $source = $this->campaignSource();
+        return self::PATH . ($source === '' ? '' : '?utm_source=' . $source . '&utm_medium=organic_social&utm_campaign=spark_trial_2027');
+    }
+
     public function form(): void
     {
         header('Cache-Control: private, no-store');
@@ -31,12 +53,9 @@ final class SparkTrialController extends Controller
         $savedAt = (int) ($_SESSION['pml_spark_trial_saved_at'] ?? 0);
         unset($_SESSION['pml_spark_trial_saved_at']);
         $trialSaved = $savedAt > 0 && $savedAt <= time() && time() - $savedAt <= 300;
-        // Offer a visible, editable source choice for recognized campaign links.
-        // Do not persist raw query parameters, set marketing cookies, or pass source to third-party analytics.
-        $source = $_GET['utm_source'] ?? null;
-        $suggestedSource = (($_GET['utm_campaign'] ?? null) === 'spark_trial_2027'
-            && ($_GET['utm_medium'] ?? null) === 'organic_social'
-            && in_array($source, ['instagram', 'linkedin'], true)) ? $source : '';
+        // Visible and editable self-reported source is separate from the fixed URL campaign.
+        // No extra tracking cookie, raw URL, or submitted form data is sent to analytics.
+        $suggestedSource = $this->campaignSource();
         if (isset($_SESSION['_old']['source']) && is_string($_SESSION['_old']['source']) && array_key_exists($_SESSION['_old']['source'], self::SOURCES)) {
             $suggestedSource = $_SESSION['_old']['source'];
         }
@@ -52,6 +71,7 @@ final class SparkTrialController extends Controller
             'registrationTypes' => self::REGISTRATION,
             'sources' => self::SOURCES,
             'suggestedSource' => $suggestedSource,
+            'trialAction' => $this->campaignPath(),
             'taxNote' => $available && SettingsService::taxEnabled() ? (SettingsService::taxMode() === 'inclusive' ? 'Prices include GST.' : 'GST is calculated at checkout.') : null,
         ]);
     }
@@ -96,7 +116,7 @@ final class SparkTrialController extends Controller
             // Keep only known, bounded text fields; never persist arbitrary POST or document numbers.
             unset($data['agreement']);
             $_SESSION['_old'] = array_map(static fn(string $v): string => mb_substr($v, 0, 150), $data);
-            redirect(self::PATH . '#trial-application');
+            redirect($this->campaignPath() . '#trial-application');
         }
         $details = 'Status: Pending manual review (not activated)' . "\n"
             . 'Applicant: ' . self::TYPES[$data['type']] . "\n"
@@ -115,7 +135,7 @@ final class SparkTrialController extends Controller
             set_errors(['form' => 'We could not save your application. Please try again or contact support.']);
             unset($data['agreement']);
             $_SESSION['_old'] = $data;
-            redirect(self::PATH . '#trial-application');
+            redirect($this->campaignPath() . '#trial-application');
         }
         $_SESSION['spark_trial_last_saved'] = time();
         // One-time marker for the next trial GET; persistence succeeded regardless of notification transport.
@@ -139,6 +159,6 @@ final class SparkTrialController extends Controller
         } else {
             flash('success', 'Your trial application has been received and is pending manual review. No hosting has been activated.');
         }
-        redirect(self::PATH . '#trial-application');
+        redirect($this->campaignPath() . '#trial-application');
     }
 }
