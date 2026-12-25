@@ -11,6 +11,8 @@ BASE = os.environ.get("APP_URL", "http://127.0.0.1:8000").rstrip("/")
 HOSTING = {"/web-hosting", "/cloud", "/dedicated-server", "/paas", *(
     "/web-hosting/" + x for x in ("wordpress-hosting", "starter-hosting",
                                  "small-business-hosting", "php-hosting", "startup-hosting"))}
+# Match the explicitly approved canonical editorial service destinations.
+SERVICES = HOSTING | {"/website-maintenance-support", "/saas", "/website-deployment", "/ai-development"}
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -68,7 +70,7 @@ for path in sorted(paths):
         contextual = local_links(page.contextual, path)
         services = local_links(page.services, path)
         assert len(page.services) == len(services) <= 3, (path, "duplicate/excess service links")
-        assert contextual <= HOSTING and services <= paths, (path, "invalid service destination")
+        assert contextual <= SERVICES and contextual <= paths and len(page.contextual) == len(contextual) <= 3 and services <= paths, (path, "invalid service destination")
         contextual_targets |= contextual
         total += len(page.contextual)
 assert HOSTING <= contextual_targets, ("hosting pages without contextual inbound links", HOSTING - contextual_targets)

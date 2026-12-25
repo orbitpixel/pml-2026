@@ -23,6 +23,17 @@ final class HostingLandingPages
 
     // Seasonal creative only: these dates never alter the active hosting plan or price.
     public const SEASONAL_CAMPAIGNS = [
+        'spark_christmas_2026' => [
+            'date' => '2026-12-25', 'label' => 'Christmas · Give an idea a home',
+            'headline' => 'Give a dream its own website this Christmas.',
+            'description' => 'A thoughtful digital gift for someone with a talent, a passion or a small business idea. Take the first step towards putting their story online.',
+            'examples' => [
+                ['portfolio', 'Gift a personal portfolio', 'Help a student, artist or freelancer showcase their work.'],
+                ['cafe', 'Give a small business a head start', 'Share the story, menu or services of a local business.'],
+                ['event', 'Celebrate your community', 'Create a home for church news, events or community stories.'],
+                ['jewel', 'Celebrate a creator’s talent', 'Show handmade gifts, jewellery or creative projects.'],
+            ],
+        ],
         'spark_newyear_2027' => [
             'date' => '2027-01-01', 'label' => 'New Year · New beginnings',
             'headline' => 'Make 2027 the year your idea goes online.',

@@ -13,6 +13,7 @@ $campaignTag = $landingSlug === 'starter-hosting' ? \App\Services\HostingLanding
 $campaign = $landingSlug === 'starter-hosting' && !empty($starterPlans)
     ? \App\Services\HostingLandingPages::seasonalCampaign($campaignTag) : null;
 $discussUrl = url('/lets-discuss' . \App\Services\HostingLandingPages::campaignQuery($campaignTag));
+$isChristmas = ($campaign['id'] ?? null) === 'spark_christmas_2026';
 $campaignIcons = [
     'cafe' => 'M5 5h13v9a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5z M18 7h2a2 2 0 0 1 0 4h-2 M3 22h18',
     'jewel' => 'M3 9l4-5h10l4 5-9 12z M3 9h18 M7 4l5 17 5-17',
@@ -20,7 +21,7 @@ $campaignIcons = [
     'portfolio' => 'M3 5h18v14H3z M3 9h18 M6 15l3-3 3 4 3-2 3 3',
 ];
 ?>
-<article class="web-hosting-page pml-hosting-v2 pml-hosting-creative<?= $campaign ? ' pml-seasonal' : '' ?>">
+<article class="web-hosting-page pml-hosting-v2 pml-hosting-creative<?= $campaign ? ' pml-seasonal' : '' ?><?= $isChristmas ? ' pml-season-christmas' : '' ?>">
   <?php if ($campaign): ?>
   <header class="marketing-hero pml-minimal-hero pml-seasonal-hero"><div class="marketing-hero-box">
     <div class="marketing-hero-copy">
@@ -38,16 +39,17 @@ $campaignIcons = [
       </div>
     </div>
     <div class="pml-season-art" aria-hidden="true">
-      <div class="pml-season-orbit"></div><div class="pml-season-spark pml-season-spark-one">✦</div><div class="pml-season-spark pml-season-spark-two">✧</div>
+      <div class="pml-season-orbit"></div><?php if ($isChristmas): ?><div class="pml-christmas-glow"></div><?php endif; ?><div class="pml-season-spark pml-season-spark-one">✦</div><div class="pml-season-spark pml-season-spark-two">✧</div>
       <div class="pml-season-window">
         <div class="pml-season-window-top"><span></span><span></span><span></span><i></i></div>
         <div class="pml-season-window-body">
-          <span class="pml-season-window-kicker">YOUR WEBSITE</span><strong>Your idea.<br>Your space.</strong>
+          <span class="pml-season-window-kicker"><?= $isChristmas ? 'A GIFT THAT GROWS' : 'YOUR WEBSITE' ?></span><strong><?= $isChristmas ? 'Your dream.' : 'Your idea.' ?><br><?= $isChristmas ? 'Your website.' : 'Your space.' ?></strong>
           <div class="pml-season-window-bars"><span></span><span></span></div>
           <div class="pml-season-window-tiles"><span></span><span></span><span></span></div>
         </div>
       </div>
-      <div class="pml-season-art-tag">START SOMETHING <span>↗</span></div>
+      <?php if ($isChristmas): ?><div class="pml-christmas-gift" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 45h64v43H18z" fill="#FF8A32" stroke="#252A31" stroke-width="2"/><path d="M12 35h76v13H12z" fill="#FFC928" stroke="#252A31" stroke-width="2"/><path d="M45 35h10v53H45z" fill="#FFF7E8"/><path d="M50 35C12 33 28 3 50 35C72 3 88 33 50 35Z" stroke="#252A31" stroke-width="3" fill="#FFB07C"/></svg></div><?php endif; ?>
+      <div class="pml-season-art-tag"><?= $isChristmas ? 'GIVE A DREAM A HOME' : 'START SOMETHING' ?> <span>↗</span></div>
     </div>
   </div></header>
   <?php else: ?>

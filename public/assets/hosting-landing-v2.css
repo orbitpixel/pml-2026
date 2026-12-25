@@ -193,3 +193,10 @@
   display:block;font-size:clamp(1rem,1.7vw,1.2rem);letter-spacing:0;line-height:1.45;
   font-weight:700;color:#82500b;margin-top:.65rem;
 }
+
+/* Christmas wraps the shared browser hero in a brand-colour gift motif. */
+.site-theme .pml-season-christmas .pml-seasonal-hero .marketing-hero-box {background:linear-gradient(135deg,#fff7e8 0%,#fff0d2 58%,#ffdf9a 100%)}
+.pml-season-christmas .pml-season-orbit {border-style:dashed;border-color:#a45d1d}
+.pml-christmas-glow {position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle,#ffc92875,transparent 68%);pointer-events:none}
+.pml-christmas-gift {position:absolute;bottom:15%;left:1%;width:clamp(62px,22%,108px);transform:rotate(-8deg);z-index:3;pointer-events:none;filter:drop-shadow(0 6px 7px #252a3133)}
+.pml-season-christmas .pml-season-window {transform:rotate(-5deg)}
