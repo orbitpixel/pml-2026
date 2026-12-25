@@ -78,6 +78,7 @@ const paths = ['/web-hosting','/web-hosting/wordpress-hosting','/web-hosting/sta
     const trial=page.locator('.spark-trial-page');
     assert.equal(await trial.locator('h1').count(),1);
     assert.match(await trial.locator('h1').innerText(),/15 days free/i);
+    assert.match(await trial.locator('h1').innerText(),/web hosting trial in India/i);
     assert.match(await trial.locator('.spark-trial-price-card').innerText(),/₹500/);
     assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),base+trialPath);
     const form=trial.locator('form');
@@ -92,6 +93,12 @@ const paths = ['/web-hosting','/web-hosting/wordpress-hosting','/web-hosting/sta
       const size=await trial.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));
       assert.ok(size.scroll<=size.client+2,'Spark trial content overflow at '+width+'px '+JSON.stringify(size));
     }
+    // Campaign source is visible/editable; unknown raw values are never echoed or stored.
+    await page.goto(base+trialPath+'?utm_source=linkedin&utm_medium=organic_social&utm_campaign=spark_trial_2027',{waitUntil:'domcontentloaded'});
+    assert.equal(await form.locator('select[name=source]').inputValue(),'linkedin');
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),base+trialPath);
+    await page.goto(base+trialPath+'?utm_source=unknown@example.test&utm_medium=organic_social&utm_campaign=spark_trial_2027',{waitUntil:'domcontentloaded'});
+    assert.equal(await form.locator('select[name=source]').inputValue(),'');
     // Use only an invalid submission within the CI instance (no real notifications).
     const csrf=await form.locator('input[name="_csrf"]').getAttribute('value');
     const invalid=await context.request.post(base+trialPath,{form:{_csrf:csrf,name:'',email:'invalid',website:''},maxRedirects:0});
