@@ -126,6 +126,12 @@ for path, title in [
 ]:
     policy_status, _, policy_body = anon.get(path)
     check("legal page loads: " + path, policy_status == 200 and title in policy_body and "Contact customer support" in policy_body)
+terms_status, _, terms_body = anon.get("/terms-and-conditions")
+check("Terms explicitly describe hosted website customer responsibility and preserve provider duties", terms_status == 200 and all(fragment in terms_body for fragment in ["Hosted website content and customer responsibility", "does not adopt, endorse or become the publisher", "Customer responsibility does not remove any duties or liabilities", "Last updated: 25 December 2026"]))
+check("Terms explain limited lawful cybersecurity disclosures", terms_status == 200 and all(fragment in terms_body for fragment in ["Abuse reports and lawful requests from authorities", "CERT-In", "without separate customer consent or advance notice", "required or permitted by applicable law", "limit disclosure to information necessary"]))
+privacy_status, _, privacy_body = anon.get("/privacy-policy")
+check("Privacy policy distinguishes customer-operated websites and Paper Mug Lab processing", privacy_status == 200 and all(fragment in privacy_body for fragment in ["Customer-hosted websites and visitor data", "Visitors should normally contact the operator", "We remain responsible for our own processing", "Last updated: 25 December 2026"]))
+check("Privacy policy restricts lawful disclosures and preserves privacy rights", privacy_status == 200 and all(fragment in privacy_body for fragment in ["Cybersecurity incidents and lawful disclosures", "valid lawful requests or orders", "without obtaining separate customer consent", "limit disclosure to the necessary information", "unverified person or organization", "applicable privacy rights"]))
 footer_status, _, footer_body = anon.get("/")
 check("site footer links all legal policies", footer_status == 200 and all(path in footer_body for path in ["/terms-and-conditions", "/refund-policy", "/privacy-policy"]))
 check("no cancel/refund buttons in user area", True)
