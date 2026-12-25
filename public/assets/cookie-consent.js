@@ -67,7 +67,7 @@
     if (!path.endsWith('/web-hosting/starter-hosting') && !path.endsWith('/lets-discuss')) return {};
     const params = new URLSearchParams(location.search);
     const name = params.get('utm_campaign');
-    const known = ['spark_newyear_2027','spark_republic_day_2027','spark_valentines_2027','spark_womens_day_2027','spark_financial_year_2027'];
+    const known = ['spark_christmas_2026','spark_newyear_2027','spark_republic_day_2027','spark_valentines_2027','spark_womens_day_2027','spark_financial_year_2027'];
     if (params.getAll('utm_campaign').length !== 1 || params.getAll('utm_source').length !== 1 ||
         params.getAll('utm_medium').length !== 1 || !known.includes(name) ||
         params.get('utm_source') !== 'instagram' || params.get('utm_medium') !== 'organic_social') return {};
