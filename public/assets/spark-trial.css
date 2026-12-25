@@ -14,3 +14,5 @@
 .spark-trial-page .spark-trial-consent label{font-size:.9rem}
 .spark-trial-page .spark-trial-consent a{text-decoration:underline}
 @media(max-width:575px){.spark-trial-page .spark-trial-hero .btn{display:block;width:100%;margin-top:12px}.spark-trial-page .spark-trial-price-card{padding:20px}.spark-trial-page .spark-trial-price{gap:10px}}
+
+.site-theme .spark-trial-page .spark-trial-seo-label{display:block;font-size:clamp(.95rem,2vw,1.2rem);line-height:1.4;letter-spacing:0;font-weight:600;margin-top:14px;color:#514b43}
