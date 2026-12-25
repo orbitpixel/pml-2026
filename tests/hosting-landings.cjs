@@ -97,6 +97,15 @@ const paths = ['/web-hosting','/web-hosting/wordpress-hosting','/web-hosting/sta
     await page.goto(base+trialPath+'?utm_source=linkedin&utm_medium=organic_social&utm_campaign=spark_trial_2027',{waitUntil:'domcontentloaded'});
     assert.equal(await form.locator('select[name=source]').inputValue(),'linkedin');
     assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),base+trialPath);
+    const xCampaign='?utm_source=x&utm_medium=organic_social&utm_campaign=spark_trial_2027';
+    await page.goto(base+trialPath+xCampaign+'&private=ignored@example.test',{waitUntil:'domcontentloaded'});
+    assert.equal(await form.locator('select[name=source]').inputValue(),'x');
+    assert.equal(await form.getAttribute('action'),base+trialPath+xCampaign);
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),base+trialPath);
+    await page.goto(base+trialPath+xCampaign+'&utm_source=linkedin',{waitUntil:'domcontentloaded'});
+    assert.equal(await form.locator('select[name=source]').inputValue(),'');
+    await page.goto(base+trialPath+xCampaign.replace('organic_social','other'),{waitUntil:'domcontentloaded'});
+    assert.equal(await form.locator('select[name=source]').inputValue(),'');
     await page.goto(base+trialPath+'?utm_source=unknown@example.test&utm_medium=organic_social&utm_campaign=spark_trial_2027',{waitUntil:'domcontentloaded'});
     assert.equal(await form.locator('select[name=source]').inputValue(),'');
     // Use only an invalid submission within the CI instance (no real notifications).
