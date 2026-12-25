@@ -35,7 +35,7 @@
       </ul>
     </div>
     <?php if ($available): ?>
-    <form class="discuss-form spark-trial-form" method="post" action="<?= e(url('/web-hosting/spark-trial')) ?>">
+    <form data-pml-trial-form class="discuss-form spark-trial-form" method="post" action="<?= e(url('/web-hosting/spark-trial')) ?>">
       <?= csrf_field() ?>
       <h3>Trial application</h3>
       <p class="small">No card, password, Aadhaar or PAN required. Fields marked * are required.</p>
@@ -52,7 +52,7 @@
         ] as $field => [$label, $inputType, $max, $autocomplete, $required]): ?>
           <div class="discuss-field">
             <label for="trial-<?= e($field) ?>"><?= e($label) ?><?= $required ? ' *' : '' ?></label>
-            <input id="trial-<?= e($field) ?>" name="<?= e($field) ?>" type="<?= e($inputType) ?>" maxlength="<?= $max ?>" autocomplete="<?= e($autocomplete) ?>" value="<?= e(old($field)) ?>" <?= $required ? 'required' : '' ?> aria-invalid="<?= errors($field) ? 'true' : 'false' ?>"<?= errors($field) ? ' aria-describedby="trial-error-' . e($field) . '"' : '' ?>>
+            <input data-pml-trial-field id="trial-<?= e($field) ?>" name="<?= e($field) ?>" type="<?= e($inputType) ?>" maxlength="<?= $max ?>" autocomplete="<?= e($autocomplete) ?>" value="<?= e(old($field)) ?>" <?= $required ? 'required' : '' ?> aria-invalid="<?= errors($field) ? 'true' : 'false' ?>"<?= errors($field) ? ' aria-describedby="trial-error-' . e($field) . '"' : '' ?>>
             <?php if ($error = errors($field)): ?><small id="trial-error-<?= e($field) ?>" class="discuss-field-error"><?= e($error) ?></small><?php endif; ?>
           </div>
         <?php endforeach; ?>
@@ -63,7 +63,7 @@
         ] as $field => [$label, $choices]): ?>
           <div class="discuss-field<?= $field === 'registration_type' ? ' discuss-field-wide' : '' ?>">
             <label for="trial-<?= e($field) ?>"><?= e($label) ?><?= $field === 'registration_type' ? '' : ' *' ?></label>
-            <select id="trial-<?= e($field) ?>" name="<?= e($field) ?>" <?= $field !== 'registration_type' ? 'required' : '' ?> aria-invalid="<?= errors($field) ? 'true' : 'false' ?>"<?= errors($field) ? ' aria-describedby="trial-error-' . e($field) . '"' : '' ?>>
+            <select data-pml-trial-field id="trial-<?= e($field) ?>" name="<?= e($field) ?>" <?= $field !== 'registration_type' ? 'required' : '' ?> aria-invalid="<?= errors($field) ? 'true' : 'false' ?>"<?= errors($field) ? ' aria-describedby="trial-error-' . e($field) . '"' : '' ?>>
               <?php if ($field !== 'registration_type'): ?><option value="">Select an option</option><?php endif; ?>
               <?php foreach ($choices as $value => $label): ?><option value="<?= e($value) ?>" <?= old($field) === $value ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?>
             </select>
@@ -72,7 +72,7 @@
         <?php endforeach; ?>
         <div class="discuss-field discuss-field-wide">
           <label for="trial-source">How did you hear about us? (optional)</label>
-          <select id="trial-source" name="source" aria-invalid="<?= errors('source') ? 'true' : 'false' ?>"<?= errors('source') ? ' aria-describedby="trial-error-source"' : '' ?>>
+          <select data-pml-trial-field id="trial-source" name="source" aria-invalid="<?= errors('source') ? 'true' : 'false' ?>"<?= errors('source') ? ' aria-describedby="trial-error-source"' : '' ?>>
             <?php foreach ($sources as $value => $sourceLabel): ?><option value="<?= e($value) ?>" <?= ($suggestedSource ?? '') === $value ? 'selected' : '' ?>><?= e($sourceLabel) ?></option><?php endforeach; ?>
           </select>
           <small>Helps us understand how people find our offer. You may change or leave this as Prefer not to say.</small>
@@ -80,7 +80,7 @@
         </div>
       </div>
       <div class="spark-trial-consent">
-        <input class="form-check-input" id="trial-agreement" name="agreement" type="checkbox" value="1" required <?= errors('agreement') ? 'aria-invalid="true" aria-describedby="trial-agreement-error"' : '' ?>>
+        <input data-pml-trial-field class="form-check-input" id="trial-agreement" name="agreement" type="checkbox" value="1" required <?= errors('agreement') ? 'aria-invalid="true" aria-describedby="trial-agreement-error"' : '' ?>>
         <label for="trial-agreement">I confirm that I am 18 or older and authorized to apply. I agree to the trial conditions above and the <a href="<?= e(url('/terms-and-conditions')) ?>">Terms &amp; Conditions</a>, and have read the <a href="<?= e(url('/privacy-policy')) ?>">Privacy Policy</a>. Paper Mug Lab may contact me about this application.</label>
       </div>
       <?php if ($error = errors('agreement')): ?><small class="discuss-field-error" id="trial-agreement-error"><?= e($error) ?></small><?php endif; ?>
