@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Read-only production evidence for an exact deployed Git commit."""
 import argparse
+import base64
 import csv
 import hashlib
 import json
+import os
 import re
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -21,6 +24,7 @@ BACKLOG = {
     "saas-onboarding-user-activation",
     "utm-tracking-small-business-guide",
 }
+MAX_WORKERS = 4  # Bounded concurrency; no request retries or firewall bypass.
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 
 
@@ -147,6 +151,27 @@ def verify_row(row, root, directory):
             result["instagram"]["error"] = str(exc)[:500]
     return result
 
+def verify_rows(rows, root):
+    # Each row owns its response paths, so concurrent GETs cannot mix evidence.
+    def check(row):
+        with tempfile.TemporaryDirectory() as directory:
+            return verify_row(row, root, Path(directory))
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        yield from pool.map(check, rows)
+
+
+def evidence_log(report_bytes):
+    """Losslessly encode the uploaded JSON for authorized GitHub log readers.
+
+    A digest and indexed chunks make missing/truncated/masked log data fail closed.
+    No raw HTTP responses or private media are included in the report.
+    """
+    encoded = base64.b64encode(report_bytes).decode("ascii")
+    chunks = [encoded[i:i + 1024] for i in range(0, len(encoded), 1024)]
+    yield f"PML_EVIDENCE_V1 SHA256 {sha(report_bytes)} {len(chunks)}"
+    for index, chunk in enumerate(chunks, 1):
+        yield f"PML_EVIDENCE_V1 CHUNK {index}/{len(chunks)} {chunk}"
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -170,16 +195,16 @@ def main():
         raise ValueError("Backlog source rows missing")
     report = {"schema_version": 1, "deployed_commit": args.commit,
               "deployment_run_id": args.deployment_run,
-              "verification_run_id": __import__("os").environ.get("GITHUB_RUN_ID"),
+              "verification_run_id": os.environ.get("GITHUB_RUN_ID"),
+              "verification_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+              "verification_event": os.environ.get("GITHUB_EVENT_NAME"),
               "started_at": datetime.now(timezone.utc).isoformat(), "articles": []}
     # Only structured evidence leaves the temporary directory: never upload headers,
     # cookies, raw HTML, credentials, or public response instructions.
-    with tempfile.TemporaryDirectory() as directory:
-        for row in rows:
-            result = verify_row(row, args.root, Path(directory))
-            report["articles"].append(result)
-            print(f"{result['slug']}: article={result['article']['status']} "
-                  f"instagram={result['instagram']['status']}", flush=True)
+    for result in verify_rows(rows, args.root):
+        report["articles"].append(result)
+        print(f"{result['slug']}: article={result['article']['status']} "
+              f"instagram={result['instagram']['status']}", flush=True)
     report["completed_at"] = datetime.now(timezone.utc).isoformat()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
