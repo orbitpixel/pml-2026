@@ -108,6 +108,10 @@ const paths = ['/web-hosting','/web-hosting/wordpress-hosting','/web-hosting/sta
     assert.match(await trial.innerText(),/Enter your name/);
     assert.match(await trial.innerText(),/Please confirm the trial conditions/);
     assert.equal(await trial.locator('input[name="agreement"]').isChecked(),false);
+    assert.equal(await page.locator('script[data-ga-id]').getAttribute('data-trial-saved'),'0'); // invalid cannot become a saved conversion
+    assert.equal(await page.locator('script[data-ga-id]').getAttribute('data-trial-funnel'),'1');
+    assert.equal(await page.locator('script[data-ga-id]').getAttribute('data-clarity-id'),'');
+    assert.equal(await page.locator('script[data-ga-id]').getAttribute('data-gtm-id'),'');
     console.log('PASS Spark trial page (five viewports, privacy, form validation)');
     assert.equal(titles.size,8); assert.equal(headings.size,8); assert.equal(descriptions.size,8);
     assert.deepEqual(errors,[]);
