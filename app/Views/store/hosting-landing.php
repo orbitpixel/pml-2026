@@ -68,6 +68,9 @@ $campaignIcons = [
     </svg></div></div>
   </header>
   <?php endif; ?>
+  <?php if ($landingSlug === 'starter-hosting'): ?>
+  <section class="pml-landing-section pml-plan-card" aria-label="Spark trial application"><h2>Not ready to commit?</h2><?php if (!empty($starterPlans)): ?><p>Request 15 days of Spark hosting free, subject to manual review. No upfront payment or automatic charge.</p><a class="btn btn-primary" href="<?= e(url('/web-hosting/spark-trial')) ?>">Apply for a free trial</a><?php else: ?><p>Check availability of the Spark trial.</p><a class="btn btn-outline-secondary" href="<?= e(url('/web-hosting/spark-trial')) ?>">Check trial availability</a><?php endif; ?></section>
+  <?php endif; ?>
   <section class="pml-landing-section" id="landing-pricing" aria-labelledby="landing-pricing-title">
     <div class="pml-section-head"><h2 id="landing-pricing-title"><?= $landingSlug === 'starter-hosting' ? 'Check ₹500 annual starter availability' : 'Compare current hosting prices' ?></h2><p>Prices and billing periods are taken from active plans. <?= e($taxNote ?? '') ?> Check the full features and renewal terms before ordering.</p></div>
     <?php if (!empty($landingPlans)): ?>

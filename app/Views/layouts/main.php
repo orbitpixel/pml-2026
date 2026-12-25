@@ -24,15 +24,16 @@ $isPrivatePage = preg_match('#^/(admin|account|checkout|pay|payment)(/|$)#', $pa
 $robots = $robots ?? ($isPrivatePage ? 'noindex, nofollow' : 'index, follow');
 $analyticsId = (string) \App\Core\Config::get('app.analytics_id', '');
 $analyticsId = preg_match('/^G-[A-Z0-9]+$/i', $analyticsId) ? $analyticsId : '';
-$analyticsId = $isPrivatePage ? '' : $analyticsId;
+$isSparkTrial = $path === '/web-hosting/spark-trial';
+$analyticsId = ($isPrivatePage || $isSparkTrial) ? '' : $analyticsId;
 $gtmId = (string) \App\Core\Config::get('app.gtm_id', '');
-$gtmId = !$isPrivatePage && preg_match('/^GTM-[A-Z0-9]+$/i', $gtmId) ? $gtmId : '';
+$gtmId = !$isPrivatePage && !$isSparkTrial && preg_match('/^GTM-[A-Z0-9]+$/i', $gtmId) ? $gtmId : '';
 // Clarity records interactions: permit only anonymous, successful public content pages.
 $clarityPages = ['/', '/web-hosting', '/paas', '/about', '/ai-development', '/website-deployment', '/design', '/saas', '/mobility', '/business-communication', '/crm', '/ecommerce', '/blogs', '/website-maintenance-support', '/clients', '/work', '/insights'];
 $clarityContentPage = in_array($path, $clarityPages, true)
     || (preg_match('#^/web-hosting/([^/]+)$#D', $path, $clarityMatch) && isset(\App\Services\HostingLandingPages::PAGES[$clarityMatch[1]]))
     || ($ogType === 'article' && preg_match('#^/insights/[a-z0-9-]+$#D', $path));
-$clarityId = (!$u && !$isPrivatePage && $clarityContentPage && http_response_code() < 400
+$clarityId = (!$u && !$isPrivatePage && !$isSparkTrial && $clarityContentPage && http_response_code() < 400
     && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') ? 'zwfpr5d7j5' : '';
 $organizationId = url('/') . '#organization';
 $websiteSchema = [
@@ -92,6 +93,8 @@ $breadcrumbs = [];
 if (!$isPrivatePage && http_response_code() < 400) {
     if (isset($publicLabels[$path])) {
         $breadcrumbs = [['Home', url('/')], [$publicLabels[$path], $pageUrl]];
+    } elseif ($isSparkTrial) {
+        $breadcrumbs = [['Home', url('/')], ['Web Hosting', canonical_url('/web-hosting')], ['Spark Trial', $pageUrl]];
     } elseif (preg_match('#^/web-hosting/([^/]+)$#D', $path, $match) && isset(\App\Services\HostingLandingPages::PAGES[$match[1]])) {
         $breadcrumbs = [['Home', url('/')], ['Web Hosting', canonical_url('/web-hosting')], [\App\Services\HostingLandingPages::PAGES[$match[1]][0], $pageUrl]];
     } elseif (preg_match('#^/tools/([^/]+)$#D', $path, $match) && isset(\App\Services\FreeTools::PAGES[$match[1]])) {
@@ -158,6 +161,7 @@ if ($ogType === 'article') {
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="<?= e(asset('app.css')) ?>?v=20261210-skip-focus" rel="stylesheet">
 <?php if ($isHostingLanding): ?><link href="<?= e(asset('hosting-landing-v2.css')) ?>?v=5-christmas" rel="stylesheet"><?php endif; ?>
+<?php if ($isSparkTrial): ?><link href="<?= e(asset('spark-trial.css')) ?>?v=1" rel="stylesheet"><?php endif; ?>
 </head><body class="site-theme d-flex flex-column min-vh-100 <?= $path === '/' ? 'site-home' : '' ?> <?= $isCustomerDashboard ? 'customer-dashboard-theme' : '' ?>">
 <a class="pml-skip-link" href="#main-content">Skip to main content</a>
 <nav class="navbar navbar-expand-xxl site-navbar" aria-label="Primary navigation">

@@ -71,6 +71,37 @@ const paths = ['/web-hosting','/web-hosting/wordpress-hosting','/web-hosting/sta
       }
       console.log('PASS '+path+' (five viewports, metadata and key controls)');
     }
+    // Trial uses the existing site shell, but an isolated privacy-aware application form.
+    const trialPath='/web-hosting/spark-trial';
+    assert.ok(sitemap.includes(base+trialPath+'</loc>'),'Spark trial sitemap');
+    assert.equal((await page.goto(base+trialPath,{waitUntil:'domcontentloaded'})).status(),200);
+    const trial=page.locator('.spark-trial-page');
+    assert.equal(await trial.locator('h1').count(),1);
+    assert.match(await trial.locator('h1').innerText(),/15 days free/i);
+    assert.match(await trial.locator('.spark-trial-price-card').innerText(),/₹500/);
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),base+trialPath);
+    const form=trial.locator('form');
+    assert.equal(await form.getAttribute('method'),'post');
+    assert.equal(await form.locator('input[name="_csrf"]').count(),1);
+    assert.equal(await form.locator('input[name="agreement"][required]').count(),1);
+    assert.equal(await form.locator('input[type="file"], input[name="aadhaar"], input[name="pan"]').count(),0);
+    assert.equal(await form.locator('a[href*="/terms-and-conditions"]').count(),1);
+    assert.equal(await form.locator('a[href*="/privacy-policy"]').count(),1);
+    for (const width of [360,390,768,1024,1440]) {
+      await page.setViewportSize({width,height:900});
+      const size=await trial.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));
+      assert.ok(size.scroll<=size.client+2,'Spark trial content overflow at '+width+'px '+JSON.stringify(size));
+    }
+    // Use only an invalid submission within the CI instance (no real notifications).
+    const csrf=await form.locator('input[name="_csrf"]').getAttribute('value');
+    const invalid=await context.request.post(base+trialPath,{form:{_csrf:csrf,name:'',email:'invalid',website:''},maxRedirects:0});
+    assert.equal(invalid.status(),302);
+    assert.match(invalid.headers()['location'],/spark-trial/);
+    await page.goto(base+trialPath,{waitUntil:'domcontentloaded'});
+    assert.match(await trial.innerText(),/Enter your name/);
+    assert.match(await trial.innerText(),/Please confirm the trial conditions/);
+    assert.equal(await trial.locator('input[name="agreement"]').isChecked(),false);
+    console.log('PASS Spark trial page (five viewports, privacy, form validation)');
     assert.equal(titles.size,8); assert.equal(headings.size,8); assert.equal(descriptions.size,8);
     assert.deepEqual(errors,[]);
   } finally { await browser.close(); }

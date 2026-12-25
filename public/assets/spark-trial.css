@@ -1,0 +1,16 @@
+/* Spark trial campaign only; reuse the shared page width and typography. */
+.spark-trial-page .spark-trial-price-card{position:relative;z-index:1;min-width:0;background:#252A31;color:#FFF7E8;border:1px solid #494c50;border-radius:20px;padding:clamp(20px,3vw,32px);box-shadow:0 12px 30px rgb(37 42 49 / .14)}
+.spark-trial-page .spark-trial-price-card .spark-trial-kicker{color:#FFC928;font-size:.75rem;font-weight:700;line-height:1.4;letter-spacing:.12em;margin:0 0 16px}
+.spark-trial-page .spark-trial-price-card p{color:#FFF7E8;font-size:.875rem;line-height:1.5;margin:16px 0 0}
+.spark-trial-page .spark-trial-price{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0}
+.spark-trial-page .spark-trial-price strong{font-size:clamp(2.2rem,5.2vw,3.8rem);line-height:1;letter-spacing:-.055em;color:#FFC928}
+.spark-trial-page .spark-trial-price span{font-size:.9rem;line-height:1.45;color:#FFF7E8}
+.spark-trial-page .spark-trial-price-next{border-top:1px solid #676971}
+.spark-trial-page .spark-trial-price-next strong{color:#FF8A32}
+.spark-trial-page .spark-trial-checklist{padding-left:1.2rem;margin:20px 0;line-height:1.6}
+.spark-trial-page .spark-trial-checklist li{margin-bottom:10px}
+.spark-trial-page .spark-trial-consent{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:12px;margin:18px 0;line-height:1.5}
+.spark-trial-page .spark-trial-consent input{margin:.25rem 0 0}
+.spark-trial-page .spark-trial-consent label{font-size:.9rem}
+.spark-trial-page .spark-trial-consent a{text-decoration:underline}
+@media(max-width:575px){.spark-trial-page .spark-trial-hero .btn{display:block;width:100%;margin-top:12px}.spark-trial-page .spark-trial-price-card{padding:20px}.spark-trial-page .spark-trial-price{gap:10px}}
