@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">How to Choose Affordable Web Hosting for Your Business</title><desc id="desc">A hosting checklist showing annual cost, resources, backups and support.</desc>
+  <rect width="1200" height="630" fill="#252A31"/>
+  <circle cx="1000" cy="315" r="270" fill="none" stroke="#E7DFD1" stroke-opacity=".14"/>
+  <circle cx="1000" cy="315" r="220" fill="none" stroke="#E7DFD1" stroke-opacity=".14"/>
+  <g transform="translate(72 48) scale(.047)"><path fill="#ffc36b" d="M233.564 310.223C231.486 140.983 366.997 2.102 536.237.024 705.477-2.055 844.358 133.456 846.436 302.696 848.514 471.936 713.003 610.817 543.763 612.895 374.523 614.974 235.642 479.463 233.564 310.223Z"/>
+<path fill="#ffb07c" d="m540 306.459 446.604 773.541H93.396L540 306.459Z"/>
+<path fill="#f47c6b" d="m386.745 571.902 153.253-265.443 153.257 265.449c-44.026 25.472-95.012 40.318-149.494 40.987-57.171.702-110.877-14.297-157.016-40.993Z"/></g>
+  <g font-family="Manrope, Inter, Arial, sans-serif" fill="#FFF7E8">
+    <text x="135" y="84" font-size="24" font-weight="700">Paper Mug Lab</text>
+    <text x="72" y="157" fill="#FFC928" font-size="19" font-weight="700" letter-spacing="2">INSIGHTS / WEB HOSTING</text>
+    <g font-size="54" font-weight="700" letter-spacing="-1">
+      <text x="72" y="247">How to Choose</text>
+      <text x="72" y="311">Affordable Web</text>
+      <text x="72" y="375">Hosting for</text>
+      <text x="72" y="439">Your Business</text>
+    </g>
+    <rect x="72" y="472" width="80" height="5" rx="2.5" fill="#FF8A32"/>
+    <text x="72" y="565" fill="#FFC928" font-size="22" font-weight="600">papermuglab.com</text>
+  </g>
+  <g transform="translate(692 116)" font-family="Inter, Arial, sans-serif">
+    <rect x="9" y="12" width="420" height="402" rx="25" fill="#15191F" opacity=".5"/>
+    <rect width="420" height="402" rx="25" fill="#FFF7E8"/>
+    <rect x="0" y="0" width="420" height="84" rx="25" fill="#FFC928"/>
+    <path d="M0 58H420V84H0z" fill="#FFC928"/>
+    <text x="28" y="52" fill="#252A31" font-size="26" font-weight="700">Compare your plan</text>
+    <g fill="#252A31" font-size="23" font-weight="600">
+      <text x="92" y="134">Annual cost</text><text x="92" y="203">Resource limits</text>
+      <text x="92" y="272">Backup &amp; restore</text><text x="92" y="341">Support</text>
+    </g>
+    <g fill="#FFF0D2" stroke="#E96B1B" stroke-width="2">
+      <rect x="28" y="107" width="40" height="40" rx="9"/><rect x="28" y="176" width="40" height="40" rx="9"/>
+      <rect x="28" y="245" width="40" height="40" rx="9"/><rect x="28" y="314" width="40" height="40" rx="9"/>
+    </g>
+    <g fill="none" stroke="#252A31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m38 127 7 7 13-14"/><path d="m38 196 7 7 13-14"/><path d="m38 265 7 7 13-14"/><path d="m38 334 7 7 13-14"/>
+    </g>
+    <g stroke="#E7DFD1" stroke-width="2"><path d="M28 161h364M28 230h364M28 299h364"/></g>
+  </g>
+</svg>
