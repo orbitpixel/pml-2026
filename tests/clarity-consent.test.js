@@ -131,6 +131,24 @@ for (const search of [xCampaign+'&utm_source=linkedin',xCampaign.replace('organi
   p=page({trial:true,ga:measurement,saved:approved,search});
   assert.equal(events(p).find(a=>a[1]==='spark_trial_offer_viewed')[2].campaign_source,undefined);
 }
+const facebookCampaign='?utm_source=facebook&utm_medium=organic_social&utm_campaign=spark_trial_2027';
+p=page({trial:true,ga:measurement,search:facebookCampaign});
+assert.deepEqual(p.tags,[]);
+p.interact();
+assert.equal(count(p,'spark_trial_application_started'),0);
+p.accept.click();
+assert.equal(events(p).find(a=>a[1]==='spark_trial_offer_viewed')[2].campaign_source,'facebook');
+p.interact('input',true,'DoNotTrackFacebookFormValue');
+assert.equal(events(p).find(a=>a[1]==='spark_trial_application_started')[2].campaign_source,'facebook');
+assert(!JSON.stringify(events(p)).includes('DoNotTrackFacebookFormValue'));
+p=page({trial:true,ga:measurement,saved:approved,search:facebookCampaign,trialSaved:true});
+assert.equal(count(p,'spark_trial_application_saved'),1);
+assert.equal(events(p).find(a=>a[1]==='spark_trial_application_saved')[2].campaign_source,'facebook');
+assert.equal(count(p,'spark_trial_offer_viewed'),0);
+for (const search of [facebookCampaign+'&utm_source=linkedin',facebookCampaign.replace('organic_social','paid'),facebookCampaign.replace('spark_trial_2027','other')]) {
+  p=page({trial:true,ga:measurement,saved:approved,search});
+  assert.equal(events(p).find(a=>a[1]==='spark_trial_offer_viewed')[2].campaign_source,undefined);
+}
 p=page({trial:true,ga:measurement,saved:approved,search:'?utm_source=private@example.test&utm_medium=organic_social&utm_campaign=spark_trial_2027'});
 assert(!JSON.stringify(events(p)).includes('private@example.test'));
 assert.equal(events(p).find(a=>a[1]==='spark_trial_offer_viewed')[2].campaign_source,undefined);
