@@ -1,5 +1,10 @@
+import base64
+import hashlib
+import json
 import unittest
-from verify_production_insights import compare_article
+from pathlib import Path
+from unittest.mock import patch
+from verify_production_insights import compare_article, evidence_log, verify_rows
 
 URL = "https://papermuglab.com/insights/example"
 ROW = {"title": "Example Article", "content": "First & second.\n\nMore text."}
@@ -41,6 +46,39 @@ class CompareArticleTests(unittest.TestCase):
         html = fixture().replace("</head>", f'<link rel="canonical" href="{URL}"></head>')
         checks, _ = compare_article(html, ROW, URL)
         self.assertFalse(checks["canonical"])
+
+class EvidenceTests(unittest.TestCase):
+    def test_rows_use_distinct_paths_and_preserve_order(self):
+        rows = [{"slug": str(i)} for i in range(9)]
+        paths = []
+
+        def fake_verify(row, root, directory):
+            self.assertTrue(directory.is_dir())
+            paths.append(directory)
+            return row
+
+        with patch("verify_production_insights.verify_row", side_effect=fake_verify):
+            result = list(verify_rows(rows, Path(".")))
+        self.assertEqual(result, rows)
+        self.assertEqual(len(set(paths)), len(rows))
+        self.assertTrue(all(not p.exists() for p in paths))
+
+    def test_worker_error_is_not_success(self):
+        with patch("verify_production_insights.verify_row", side_effect=ValueError("bad row")):
+            with self.assertRaises(ValueError):
+                list(verify_rows([{"slug": "bad"}], Path(".")))
+
+    def test_log_round_trip_and_digest(self):
+        report = json.dumps({"articles": ["test"] * 700}).encode()
+        manifest, *lines = evidence_log(report)
+        _, _, digest, count = manifest.split()
+        self.assertEqual(int(count), len(lines))
+        self.assertGreater(len(lines), 1)
+        for i, line in enumerate(lines, 1):
+            self.assertEqual(line.split()[2], f"{i}/{count}")
+        restored = base64.b64decode("".join(line.split()[3] for line in lines), validate=True)
+        self.assertEqual(restored, report)
+        self.assertEqual(hashlib.sha256(restored).hexdigest(), digest)
 
 
 if __name__ == "__main__":
