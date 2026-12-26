@@ -11,7 +11,7 @@ final class SparkTrialController extends Controller
     private const PATH = '/web-hosting/spark-trial';
     private const TYPES = ['individual' => 'Individual / freelancer / student', 'business' => 'Business / proprietor'];
     private const PURPOSES = ['portfolio' => 'Personal portfolio / online resume', 'business' => 'Small business website', 'creative' => 'Creative work / artist / musician', 'blog' => 'Blog or personal profile', 'other' => 'Other small informational website'];
-    private const SOURCES = ['' => 'Prefer not to say', 'instagram' => 'Instagram', 'linkedin' => 'LinkedIn', 'x' => 'X (Twitter)', 'google' => 'Google Search', 'referral' => 'Recommendation / referral', 'other' => 'Other'];
+    private const SOURCES = ['' => 'Prefer not to say', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'linkedin' => 'LinkedIn', 'x' => 'X (Twitter)', 'google' => 'Google Search', 'referral' => 'Recommendation / referral', 'other' => 'Other'];
     private const REGISTRATION = ['none' => 'Not registered / not applicable', 'gst' => 'GST registration', 'udyam' => 'Udyam registration', 'shop-act' => 'Shop Act registration', 'other' => 'Other registration'];
 
     private function available(): bool
@@ -37,7 +37,7 @@ final class SparkTrialController extends Controller
         $source = $_GET['utm_source'] ?? null;
         return (($_GET['utm_campaign'] ?? null) === 'spark_trial_2027'
             && ($_GET['utm_medium'] ?? null) === 'organic_social'
-            && in_array($source, ['instagram', 'linkedin', 'x'], true)) ? $source : '';
+            && in_array($source, ['instagram', 'facebook', 'linkedin', 'x'], true)) ? $source : '';
     }
 
     private function campaignPath(): string
