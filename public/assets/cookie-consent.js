@@ -74,7 +74,7 @@
       const source = params.get('utm_source');
       if (params.getAll('utm_campaign').length !== 1 || params.getAll('utm_source').length !== 1 ||
           params.getAll('utm_medium').length !== 1 || name !== 'spark_trial_2027' ||
-          !['instagram','linkedin','x'].includes(source) || params.get('utm_medium') !== 'organic_social') return {};
+          !['instagram','facebook','linkedin','x'].includes(source) || params.get('utm_medium') !== 'organic_social') return {};
       return {pml_campaign:name,campaign_name:name,campaign_source:source,campaign_medium:'organic_social'};
     }
     if (!path.endsWith('/web-hosting/starter-hosting') && !path.endsWith('/lets-discuss')) return {};
