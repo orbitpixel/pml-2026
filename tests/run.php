@@ -328,9 +328,10 @@ foreach ($viewFiles as $viewFile) {
 }
 check('all page templates omit the up-right arrow icon', !$diagonalArrowFound, true);
 $workHtml = App\Core\View::capture('store/work');
+$laundryPosition = strpos($workHtml, 'work-project-laundrypro');
 $supsubPosition = strpos($workHtml, 'work-project-supsub');
 $parkingPosition = strpos($workHtml, 'work-project-parking');
-check('work page puts SupSub first and describes its subscription features', $supsubPosition !== false && $parkingPosition !== false && $supsubPosition < $parkingPosition && str_contains($workHtml, '01 / 04') && str_contains($workHtml, 'Plans &amp; customers') && str_contains($workHtml, 'Invoices &amp; renewals'), true);
+check('work page highlights LaundryPro first and preserves SupSub', $laundryPosition !== false && $supsubPosition !== false && $parkingPosition !== false && $laundryPosition < $supsubPosition && $supsubPosition < $parkingPosition && substr_count($workHtml, 'Latest product built') === 1 && str_contains($workHtml, '01 / 05') && str_contains($workHtml, '05 / 05') && str_contains($workHtml, 'manual UPI payment verification') && str_contains($workHtml, 'Plans &amp; customers') && str_contains($workHtml, 'Invoices &amp; renewals'), true);
 ob_start();
 (new H())->clients();
 $worksHtml = (string) ob_get_clean();

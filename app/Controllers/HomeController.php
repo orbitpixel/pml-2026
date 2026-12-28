@@ -639,7 +639,7 @@ final class HomeController extends Controller
     {
         $this->view('store/work', [
             'title' => 'Our Work & Projects', 'nav' => 'work',
-            'metaDescription' => 'See digital products and design projects by Paper Mug Lab, including SupSub subscription management software.',
+            'metaDescription' => 'Explore Paper Mug Lab products, including LaundryPro laundry management software, SupSub subscription management software and digital product concepts.',
         ]);
     }
 

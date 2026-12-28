@@ -134,6 +134,22 @@ const paths = ['/web-hosting','/web-hosting/wordpress-hosting','/web-hosting/sta
     assert.equal(await page.locator('script[data-ga-id]').getAttribute('data-clarity-id'),'');
     assert.equal(await page.locator('script[data-ga-id]').getAttribute('data-gtm-id'),'');
     console.log('PASS Spark trial page (five viewports, privacy, form validation)');
+    // The existing Products route lists the newest built product first.
+    assert.equal((await page.goto(base+'/work',{waitUntil:'domcontentloaded'})).status(),200);
+    const products=page.locator('.work-projects > article');
+    assert.equal(await products.count(),5);
+    assert.equal(await products.first().locator('h2').innerText(),'LaundryPro');
+    assert.equal(await products.nth(1).locator('h2').innerText(),'SupSub');
+    assert.equal(await products.locator('.badge').count(),1);
+    assert.equal(await products.first().locator('.badge').innerText(),'Latest product built');
+    assert.match(await page.locator('meta[name=description]').getAttribute('content'),/LaundryPro/);
+    for (const width of [360,390,768,1024,1440]) {
+      await page.setViewportSize({width,height:900});
+      const card=await products.first().evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));
+      assert.ok(card.scroll<=card.client+2,'LaundryPro card overflow at '+width+'px');
+      assert.ok(await products.first().locator('.badge').isVisible());
+    }
+    console.log('PASS Products page (latest LaundryPro, five viewports)');
     assert.equal(titles.size,8); assert.equal(headings.size,8); assert.equal(descriptions.size,8);
     assert.deepEqual(errors,[]);
   } finally { await browser.close(); }
