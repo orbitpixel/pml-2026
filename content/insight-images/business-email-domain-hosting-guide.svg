@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Business email on your domain</title><desc id="desc">Paper Mug Lab illustration: a cream mail envelope and three authentication labels on graphite.</desc>
+<rect width="1200" height="630" fill="#252A31"/>
+<rect x="62" y="60" width="1076" height="510" rx="28" fill="#FFF7E8"/>
+<g transform="translate(110 98) scale(.052)"><path fill="#ffc36b" d="M233.564 310.223C231.486 140.983 366.997 2.102 536.237.024 705.477-2.055 844.358 133.456 846.436 302.696 848.514 471.936 713.003 610.817 543.763 612.895 374.523 614.974 235.642 479.463 233.564 310.223Z"/>
+  <path fill="#ffb07c" d="m540 306.459 446.604 773.541H93.396L540 306.459Z"/>
+  <path fill="#f47c6b" d="m386.745 571.902 153.253-265.443 153.257 265.449c-44.026 25.472-95.012 40.318-149.494 40.987-57.171.702-110.877-14.297-157.016-40.993Z"/>
+</g>
+<text x="182" y="132" fill="#252A31" font-family="Arial,sans-serif" font-size="24" font-weight="bold">PAPER MUG LAB · INSIGHTS</text>
+<text x="108" y="245" font-family="Arial,sans-serif" fill="#252A31" font-size="63" font-weight="bold">Business email</text>
+<text x="108" y="320" font-family="Arial,sans-serif" fill="#252A31" font-size="63" font-weight="bold">on your domain.</text>
+<rect x="108" y="362" width="510" height="5" rx="2" fill="#FF8A32"/>
+<text x="108" y="424" fill="#252A31" font-family="Arial,sans-serif" font-size="29">A practical setup guide</text>
+<text x="108" y="472" fill="#252A31" font-family="Arial,sans-serif" font-size="23">Mailboxes · DNS · delivery tests</text>
+<g transform="translate(730 180)"><rect width="326" height="210" rx="24" fill="#FFC928" stroke="#252A31" stroke-width="7"/><path d="M12 18 163 119 314 18 M13 192 118 99 M313 192 207 99" fill="none" stroke="#252A31" stroke-width="6" stroke-linejoin="round"/><circle cx="292" cy="20" r="22" fill="#FF8A32" stroke="#252A31" stroke-width="4"/><path d="m282 19 7 7 13-13" fill="none" stroke="#252A31" stroke-width="5" stroke-linecap="round"/></g>
+<g font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#FFF7E8"><rect x="730" y="426" width="93" height="48" rx="12" fill="#252A31"/><text x="776" y="457" text-anchor="middle">SPF</text><rect x="835" y="426" width="100" height="48" rx="12" fill="#252A31"/><text x="885" y="457" text-anchor="middle">DKIM</text><rect x="947" y="426" width="109" height="48" rx="12" fill="#252A31"/><text x="1001" y="457" text-anchor="middle">DMARC</text></g>
+</svg>
