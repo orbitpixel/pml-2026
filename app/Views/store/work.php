@@ -2,13 +2,22 @@
   <section class="work-page-hero">
     <p class="site-eyebrow"><span></span> SELECTED WORK</p>
     <h1>We build things<br><em>that actually work.</em></h1>
-    <p>A selection of digital product concepts across mobile and web, plus SupSub, our subscription management system.</p>
+    <p>Explore LaundryPro, our latest product built, SupSub subscription management software and selected digital product concepts across mobile and web.</p>
   </section>
 
-  <section class="work-projects" aria-label="Representative product concepts">
+  <section class="work-projects" aria-label="Built products and representative concepts">
     <?php foreach ([
         [
-            'number' => '01 / 04',
+            'number' => '01 / 05',
+            'category' => 'BUSINESS / LAUNDRY MANAGEMENT',
+            'title' => 'LaundryPro',
+            'description' => 'A mobile-first laundry management application with customer pickup bookings, garment and service pricing, order tracking, cash and manual UPI payment verification, invoices, receipts, notifications and owner analytics.',
+            'tags' => ['PHP', 'MySQL', 'Bootstrap', 'PWA', 'Order Management'],
+            'type' => 'laundrypro',
+            'latest' => true,
+        ],
+        [
+            'number' => '02 / 05',
             'category' => 'SAAS / SUBSCRIPTIONS',
             'title' => 'SupSub',
             'description' => 'A subscription management system for handling plans, customers, billing, payments, invoices and renewals.',
@@ -16,7 +25,7 @@
             'type' => 'supsub',
         ],
         [
-            'number' => '02 / 04',
+            'number' => '03 / 05',
             'category' => 'MOBILITY / PARKING',
             'title' => 'Parking Operations Platform',
             'description' => 'A parking and valet management concept designed around operational workflows across mobile and web.',
@@ -24,7 +33,7 @@
             'type' => 'parking',
         ],
         [
-            'number' => '03 / 04',
+            'number' => '04 / 05',
             'category' => 'BUSINESS COMMUNICATION',
             'title' => 'Internal Email System',
             'description' => 'An internal communication concept for organized business messaging, team workflows and controlled access.',
@@ -32,7 +41,7 @@
             'type' => 'mail',
         ],
         [
-            'number' => '04 / 04',
+            'number' => '05 / 05',
             'category' => 'BUSINESS / CRM',
             'title' => 'CRM Platform',
             'description' => 'A customer relationship management concept for leads, customer information, business workflows and operational data.',
@@ -42,7 +51,20 @@
     ] as $project): ?>
       <article class="work-project work-project-<?= e($project['type']) ?>">
         <div class="work-project-preview work-preview-<?= e($project['type']) ?>" aria-hidden="true">
-          <?php if ($project['type'] === 'parking'): ?>
+          <?php if ($project['type'] === 'laundrypro'): ?>
+            <div class="work-supsub-window">
+              <aside class="work-supsub-sidebar">
+                <strong><i>LP</i> LaundryPro</strong>
+                <span class="active">Overview</span><span>Pickup requests</span><span>Catalogue</span><span>Customers</span><span>Reports</span>
+                <small>LAUNDRY / OPS</small>
+              </aside>
+              <div class="work-supsub-main">
+                <div class="work-supsub-heading"><div><small>LAUNDRY MANAGEMENT</small><strong>Owner dashboard</strong></div><i>LP</i></div>
+                <div class="work-supsub-stats"><div><small>PICKUPS</small><strong>—</strong></div><div><small>ORDERS</small><strong>—</strong></div><div><small>PAYMENTS</small><strong>—</strong></div></div>
+                <div class="work-supsub-list"><span>BOOKING TO DELIVERY</span><div><i>01</i><b>Pickup &amp; processing</b></div><div><i>02</i><b>Invoices &amp; delivery</b></div></div>
+              </div>
+            </div>
+          <?php elseif ($project['type'] === 'parking'): ?>
             <div class="work-dashboard">
               <div class="work-dashboard-sidebar"><strong>VP</strong><span>Overview</span><span>Bookings</span><span>Vehicles</span><span>Reports</span><small>PARKING / OPS</small></div>
               <div class="work-dashboard-main">
@@ -80,10 +102,13 @@
               <div class="work-crm-bottom"><div><span>SALES ACTIVITY</span><div class="work-crm-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><span>RECENT LEADS</span><p><i></i> New Lead</p><p><i></i> Follow Up</p><p><i></i> Qualified</p></div></div>
             </div>
           <?php endif; ?>
-          <span class="work-preview-caption"><?= $project['type'] === 'supsub' ? 'SUBSCRIPTION MANAGEMENT / PRODUCT' : 'REPRESENTATIVE CONCEPT / ' . e($project['number']) ?></span>
+          <span class="work-preview-caption"><?= $project['type'] === 'laundrypro' ? 'LAUNDRY MANAGEMENT / PRODUCT PREVIEW' : ($project['type'] === 'supsub' ? 'SUBSCRIPTION MANAGEMENT / PRODUCT' : 'REPRESENTATIVE CONCEPT / ' . e($project['number'])) ?></span>
         </div>
         <div class="work-project-details">
           <div class="work-project-meta"><span><?= e($project['number']) ?></span><span><?= e($project['category']) ?></span></div>
+          <?php if (!empty($project['latest'])): ?>
+            <span class="badge text-bg-warning align-self-start mt-3">Latest product built</span>
+          <?php endif; ?>
           <h2><?= e($project['title']) ?></h2>
           <p><?= e($project['description']) ?></p>
           <div class="work-project-tags"><?php foreach ($project['tags'] as $tag): ?><span><?= e($tag) ?></span><?php endforeach; ?></div>
@@ -92,7 +117,7 @@
     <?php endforeach; ?>
   </section>
 
-  <p class="work-page-note">The parking, email and CRM interfaces are representative product concepts, not client case studies or endorsements. SupSub is a subscription management system. Interface metrics shown as dashes are illustrative placeholders.</p>
+  <p class="work-page-note">The parking, email and CRM interfaces are representative product concepts, not client case studies or endorsements. LaundryPro and SupSub are built software products. The interface previews are illustrative; metrics shown as dashes are placeholders, not live customer data.</p>
 
   <section class="work-capabilities">
     <div>
