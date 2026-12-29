@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-use App\Controllers\{AccountController, AuthController, CheckoutController, HomeController, SparkTrialController};
+use App\Controllers\{AccountController, AuthController, CheckoutController, HomeController, SparkTrialController, SocialAuthController};
 use App\Controllers\Admin\{CouponController, CustomerController, DashboardController, OrderController, PlanController, ReportController, SettingsController};
 
 /** @var App\Core\Router $r */
@@ -65,6 +65,10 @@ $r->get('/privacy-policy', [HomeController::class, 'privacyPolicy']);
 $r->get('/cookie-policy', [HomeController::class, 'cookiePolicy']);
 
 // Auth
+$r->post('/auth/social/{provider}/start', [SocialAuthController::class, 'start'], ['guest']);
+$r->get('/auth/social/{provider}/callback', [SocialAuthController::class, 'callback']);
+$r->get('/auth/social/complete', [SocialAuthController::class, 'completeForm'], ['guest']);
+$r->post('/auth/social/complete', [SocialAuthController::class, 'complete'], ['guest']);
 $r->get('/register', [AuthController::class, 'registerForm'], ['guest']);
 $r->post('/register', [AuthController::class, 'register'], ['guest']);
 $r->get('/login', [AuthController::class, 'loginForm'], ['guest']);

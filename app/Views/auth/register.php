@@ -1,5 +1,6 @@
 <div class="row justify-content-center"><div class="col-md-7 col-lg-5"><div class="card shadow-sm"><div class="card-body p-4">
   <h1 class="h4 mb-3">Create your account</h1>
+  <?php require BASE_PATH . '/app/Views/partials/social-auth.php'; ?>
   <form method="post" action="<?= e(url('/register')) ?>" novalidate><?= csrf_field() ?>
     <?= input_field('name', 'Full name', ['required' => true, 'maxlength' => 100, 'autocomplete' => 'name']) ?>
     <?= input_field('email', 'Email', ['type' => 'email', 'required' => true, 'autocomplete' => 'email']) ?>
