@@ -1,0 +1,75 @@
+name: Test social registration
+on:
+  pull_request:
+    paths:
+      - 'app/Services/Social*.php'
+      - 'app/Controllers/SocialAuthController.php'
+      - 'app/Views/auth/**'
+      - 'app/Views/partials/social-auth.php'
+      - 'app/routes.php'
+      - 'app/Views/layouts/main.php'
+      - 'database/schema.sql'
+      - 'database/migrations/*social*'
+      - 'tests/social-auth*'
+      - '.github/workflows/test-social-auth.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: isolated-root
+          MYSQL_DATABASE: social_test
+          MYSQL_USER: social_test
+          MYSQL_PASSWORD: isolated-test
+        ports:
+          - 33060:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      APP_ENV: local
+      APP_URL: http://127.0.0.1:8000
+      APP_DEBUG: 'false'
+      FORCE_HTTPS: 'false'
+      DB_HOST: 127.0.0.1
+      DB_PORT: '33060'
+      DB_NAME: social_test
+      DB_USER: social_test
+      DB_PASS: isolated-test
+      MYSQL_PWD: isolated-test
+      SOCIAL_TEST_DB: '1'
+      OAUTH_GOOGLE_ENABLED: 'true'
+      OAUTH_GOOGLE_CLIENT_ID: fixture-google-id
+      OAUTH_GOOGLE_CLIENT_SECRET: fixture-not-real
+      OAUTH_LINKEDIN_ENABLED: 'true'
+      OAUTH_LINKEDIN_CLIENT_ID: fixture-linkedin-id
+      OAUTH_LINKEDIN_CLIENT_SECRET: fixture-not-real
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PHP and MySQL
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y php8.3-cli php8.3-mysql php8.3-curl php8.3-mbstring mysql-client
+      - name: Lint and seed disposable database
+        run: |
+          for f in app/Services/Social*.php app/Controllers/SocialAuthController.php app/Views/auth/*.php app/Views/partials/social-auth.php app/routes.php app/Views/layouts/main.php tests/social-auth.php; do php -l "$f" || exit 1; done
+          mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" < database/schema.sql
+          mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" < database/migrations/20261229_add_social_identities.sql
+      - name: Verify token and database security
+        run: php tests/social-auth.php
+      - name: Verify registration and login routes
+        run: |
+          php -S 127.0.0.1:8000 -t public public/index.php > /tmp/social-auth-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/social-auth-server.log' EXIT
+          for i in {1..30}; do
+            if curl -fsS "$APP_URL/register" >/dev/null; then break; fi
+            sleep 1
+          done
+          python3 tests/social-auth-http.py
