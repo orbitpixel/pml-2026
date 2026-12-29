@@ -144,6 +144,7 @@ final class InsightsRepository
 
     // Editorial clusters: canonical service paths and curated article relationships.
     private const CLUSTERS = [
+        'online-booking-app-small-business' => [['/saas', '/web-hosting/startup-hosting'], ['website-contact-forms-better-leads', 'saas-onboarding-user-activation']],
         'business-email-domain-hosting-guide' => [['/web-hosting/small-business-hosting', '/web-hosting/starter-hosting'], ['dns-migration-checklist', 'website-contact-forms-better-leads']],
         'wordpress-hosting-launch-checklist' => [['/web-hosting/wordpress-hosting'], ['wordpress-backup-restore-guide', 'wordpress-speed-optimization']],
         'affordable-web-hosting-small-business' => [['/web-hosting/small-business-hosting'], ['shared-hosting-vs-cloud-hosting', 'dns-migration-checklist']],
@@ -182,6 +183,7 @@ final class InsightsRepository
     // Exact, editorially reviewed body phrases. Never inject links into unrelated content.
     // Future articles may add one or two natural phrases from the actual CSV body.
     private const CONTEXTUAL = [
+        'online-booking-app-small-business' => ['/saas' => 'SaaS development options', '/web-hosting/startup-hosting' => 'startup hosting options'],
         'business-email-domain-hosting-guide' => ['/web-hosting/small-business-hosting' => 'small business hosting plans', '/web-hosting/starter-hosting' => 'affordable starter hosting plan'],
         'wordpress-hosting-launch-checklist' => ['/web-hosting/wordpress-hosting' => 'affordable WordPress hosting plans'],
         'affordable-web-hosting-small-business' => ['/web-hosting/small-business-hosting' => 'small business hosting plans'],
