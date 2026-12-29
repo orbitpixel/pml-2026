@@ -6,7 +6,7 @@
 - Requested container: `GTM-WTGDZMPV`. Container workspace access and published tags were not available at audit time. No container changes or publication were performed.
 - Root application is deployed from the main branch; the legacy folder copy is untouched. No checkout, auth, pricing, or payment behavior is changed.
 - Existing consent is tab-scoped (sessionStorage, 24 hours maximum). Only affirmative consent initializes analytics; rejection/expiry clears optional cookies and reloads if a tag was initialized. No iframe/noscript GTM fallback.
-- Existing private-route exclusion (admin, account, login, register, checkout, pay, payment, password reset) remains. Spark trial remains direct consent-gated GA4, with no GTM or Clarity.
+- Existing private-route exclusion (admin, account, auth, login, register, checkout, pay, payment, password reset) remains. Spark trial remains direct consent-gated GA4, with no GTM or Clarity.
 
 ## Activation (after separate approval)
 

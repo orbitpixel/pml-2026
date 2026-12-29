@@ -18,7 +18,7 @@ $brandLogo = asset('pml-logo.svg');
 $ogType = ($ogType ?? 'website') === 'article' ? 'article' : 'website';
 $path = \App\Core\Request::path();
 $isCustomerDashboard = $u && $u['role'] === 'user' && str_starts_with($path, '/account');
-$isPrivatePage = preg_match('#^/(admin|account|checkout|pay|payment)(/|$)#', $path)
+$isPrivatePage = preg_match('#^/(admin|account|checkout|pay|payment|auth)(/|$)#', $path)
     || in_array($path, ['/login', '/register', '/forgot-password'], true)
     || str_starts_with($path, '/reset-password/');
 $robots = $robots ?? ($isPrivatePage ? 'noindex, nofollow' : 'index, follow');

@@ -56,7 +56,7 @@
       if (document.referrer) {
         const ref = new URL(document.referrer);
         if (ref.origin === location.origin && (ref.search || ref.hash ||
-            /\/(admin|account|checkout|pay|payment|login|register|forgot-password|reset-password|report-issue|lets-discuss|support|tools)(\/|$)/.test(ref.pathname))) return;
+            /\/(admin|account|checkout|pay|payment|auth|login|register|forgot-password|reset-password|report-issue|lets-discuss|support|tools)(\/|$)/.test(ref.pathname))) return;
       }
     } catch { return; }
     clarityLoaded = true;

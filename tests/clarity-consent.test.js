@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(new URL('../public/assets/cookie-consent.js', 'file://' + __filename), 'utf8');
 
-function page({id = 'zwfpr5d7j5', ga = '', gtm = '', saved = {}, search = '', hash = '', referrer = '', trial = false, offer = true, trialSaved = false, pathname = '/insights', lead = ''} = {}) {
+function page({id = 'zwfpr5d7j5', ga = '', gtm = '', saved = {}, search = '', hash = '', referrer = '', trial = false, offer = true, trialSaved = false, pathname = '/insights', lead = '', duplicate = false} = {}) {
   const storage = new Map(Object.entries(saved));
   const tags = [], cookies = [], masks = [];
   const button = () => ({addEventListener(_, fn) { this.click = fn; }, focus() {}});
@@ -27,6 +27,7 @@ function page({id = 'zwfpr5d7j5', ga = '', gtm = '', saved = {}, search = '', ha
   const window = {addEventListener() {}};
   const context = {document,window,location,URL,URLSearchParams,Element,sessionStorage:{getItem:key=>storage.get(key) || null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)},setTimeout:()=>1,clearTimeout:()=>{}};
   vm.runInNewContext(source,context);
+  if (duplicate) vm.runInNewContext(source,context);
   return {tags,cookies,masks,accept,reject,banner,window,location,storage,clickLink:(href)=>{const element=new Element(false,''); element.closest=selector=>selector==='a[href]'?{href,dataset:{},matches:()=>false,getAttribute:()=>href,hasAttribute:()=>false}:null;listeners['document:click']({target:element});},interact:(type='input',marked=true,secret='NeverSendPerson@example.test')=>listeners[type]?.({target:new Element(marked,secret)}),script};
 }
 const tag = 'https://www.clarity.ms/tag/zwfpr5d7j5';
@@ -176,7 +177,7 @@ console.log('Spark trial consent refresh, allowlisted campaign, no PII/GTM/Clari
 
 
 const gtmContainer = 'GTM-WTGDZMPV';
-p=page({id:'',ga:measurement,gtm:gtmContainer,pathname:'/web-hosting',search:'?email=private@example.test'});
+p=page({id:'',ga:measurement,gtm:gtmContainer,duplicate:true,pathname:'/web-hosting',search:'?email=private@example.test'});
 p.clickLink('https://papermuglab.com/checkout/1');
 assert.deepEqual(p.tags,[]);
 p.accept.click();
