@@ -1,4 +1,7 @@
 (() => {
+  // Shared layout and partial must not initialize analytics twice.
+  if (window.pmlConsentInitialized) return;
+  window.pmlConsentInitialized = true;
   const key = 'pml_consent_v4';
   const lifetime = 24 * 60 * 60 * 1000;
   const banner = document.querySelector('[data-cookie-consent]');
@@ -8,9 +11,9 @@
   const isTrial = script?.dataset.trialFunnel === '1';
   const trialOffer = isTrial && script?.dataset.trialOffer === '1';
   const trialWasSaved = isTrial && script?.dataset.trialSaved === '1';
-  const ga = script?.dataset.gaId || '';
+  const ga = /^G-[A-Z0-9]+$/.test(script?.dataset.gaId || '') ? script.dataset.gaId : '';
   // No arbitrary tag manager container or session recording on the application page.
-  const gtm = isTrial ? '' : script?.dataset.gtmId || '';
+  const gtm = !isTrial && ga && /^GTM-[A-Z0-9]+$/.test(script?.dataset.gtmId || '') ? script.dataset.gtmId : '';
   const clarityId = isTrial ? '' : script?.dataset.clarityId || '';
   let choice = null;
   let timer;
@@ -99,7 +102,7 @@
     if (gtm) {
       // Configure GA4 in the GTM container, not a second direct Google tag.
       window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
-      window.dataLayer.push({...page,event:'pml_analytics_consent',cookie_expires:0});
+      window.dataLayer.push({...page,event:'pml_analytics_consent',cookie_expires:0,cookie_update:false,allow_google_signals:false,allow_ad_personalization_signals:false});
       tag.src = 'https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(gtm);
     } else {
       window.gtag('js',new Date());
@@ -115,10 +118,23 @@
       delete script.dataset.trialSaved;
       if (saved) window.pmlTrack('spark_trial_application_saved','spark_trial');
       else if (trialOffer && !trialWasSaved) window.pmlTrack('spark_trial_offer_viewed','spark_trial');
-    } else if (lead) window.pmlTrack('generate_lead',lead);
+    } else {
+      if (lead) window.pmlTrack('generate_lead',lead);
+      const category = hostingCategory();
+      if (category) window.pmlTrack('hosting_page_view',category);
+    }
   };
   // Only fixed event names and enumerated values are accepted; never forward form data.
+  const hostingCategory = () => {
+    const path = location.pathname.replace(/\/$/, '');
+    if (/\/web-hosting(?:\/[^/]+)?$/.test(path)) return 'shared_hosting';
+    if (path.endsWith('/cloud')) return 'cloud';
+    if (path.endsWith('/dedicated-server')) return 'dedicated_server';
+    if (path.endsWith('/paas')) return 'paas';
+    return '';
+  };
   const allowed = {
+    hosting_page_view: ['shared_hosting','cloud','dedicated_server','paas'],
     hosting_plan_click: ['shared_hosting'],
     hosting_cta_click: ['compare'],
     hosting_enquiry_click: ['cloud','dedicated_server'],
@@ -132,15 +148,17 @@
     article_share_click: ['x','linkedin','instagram','email']
   };
   const recent = new Map();
-  window.pmlTrack = (name, category) => {
+  window.pmlTrack = (name, category, planId = '') => {
     if (!loaded || choice?.choice !== 'accepted' || choice.until <= Date.now() ||
         !Object.hasOwn(allowed,name) || !allowed[name].includes(category) ||
         (name.startsWith('spark_trial_') !== isTrial)) return;
-    const signature = name + ':' + category;
+    // The only extra dimension is the public catalog ID, never customer/order IDs.
+    const publicPlanId = name === 'hosting_plan_click' && typeof planId === 'string' && /^[1-9][0-9]{0,8}$/.test(planId) ? planId : '';
+    const signature = name + ':' + category + ':' + publicPlanId;
     const now = Date.now();
     if (now - (recent.get(signature) || 0) < 1000) return;
     recent.set(signature, now);
-    const params = {pml_category:category,page_location:location.origin+location.pathname,page_referrer:safeReferrer(),...campaignParams()};
+    const params = {pml_category:category,...(publicPlanId ? {pml_plan_id:publicPlanId} : {}),page_location:location.origin+location.pathname,page_referrer:safeReferrer(),...campaignParams()};
     if (gtm) window.dataLayer.push({event:'pml_'+name,...params});
     else window.gtag('event',name,params);
   };
@@ -176,7 +194,8 @@
     const target = new URL(link.href,location.href);
     if (target.origin !== location.origin) return;
     const path = target.pathname.replace(/\/$/,'');
-    if (/\/checkout\/[1-9][0-9]*$/.test(path)) window.pmlTrack('hosting_plan_click','shared_hosting');
+    const plan = path.match(/\/checkout\/([1-9][0-9]{0,8})$/);
+    if (plan) window.pmlTrack('hosting_plan_click','shared_hosting',plan[1]);
     else if (path.endsWith('/lets-discuss')) window.pmlTrack('contact_click','contact_page');
     else if (link.hasAttribute('data-pml-service')) window.pmlTrack('article_to_service_click',link.dataset.pmlService);
   });
@@ -211,10 +230,14 @@
   choice = read();
   // No retroactive application event if analytics consent was absent or rejected
   // on entry to the saved confirmation page.
-  if (isTrial && choice?.choice !== 'accepted') delete script.dataset.trialSaved;
+  if (choice?.choice !== 'accepted') {
+    delete script.dataset.trialSaved;
+    delete script.dataset.lead;
+  }
   // Remove obsolete persistent consent; never use it to authorize tracking.
   document.cookie = 'pml_cookie_consent=; Path=/; Max-Age=0; SameSite=Lax';
   if (choice?.choice === 'accepted') load();
   else { stop(); if (!choice) banner.hidden=false; }
   arm();
 })();
+

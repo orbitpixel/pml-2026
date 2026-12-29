@@ -4,21 +4,21 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(new URL('../public/assets/cookie-consent.js', 'file://' + __filename), 'utf8');
 
-function page({id = 'zwfpr5d7j5', ga = '', gtm = '', saved = {}, search = '', hash = '', referrer = '', trial = false, offer = true, trialSaved = false} = {}) {
+function page({id = 'zwfpr5d7j5', ga = '', gtm = '', saved = {}, search = '', hash = '', referrer = '', trial = false, offer = true, trialSaved = false, pathname = '/insights', lead = ''} = {}) {
   const storage = new Map(Object.entries(saved));
   const tags = [], cookies = [], masks = [];
   const button = () => ({addEventListener(_, fn) { this.click = fn; }, focus() {}});
   const accept = button(), reject = button(), banner = {hidden: true};
-  const script = {dataset: {clarityId:id, gaId:ga, gtmId:gtm, trialFunnel:trial?'1':'0', trialOffer:offer?'1':'0', trialSaved:trialSaved?'1':'0'}};
+  const script = {dataset: {clarityId:id, gaId:ga, gtmId:gtm, trialFunnel:trial?'1':'0', trialOffer:offer?'1':'0', trialSaved:trialSaved?'1':'0', lead}};
   const listeners = {};
   const form = {setAttribute(name,value) { masks.push([name,value]); }, addEventListener(name,fn) { listeners[name]=fn; }};
   class Element { constructor(marked, secret) { this.marked=marked; this.secret=secret; } matches(selector) {return selector==='[data-pml-trial-field]' && this.marked;} }
-  const location = {origin:'https://papermuglab.com',hostname:'papermuglab.com',pathname:trial?'/web-hosting/spark-trial':'/insights',search,hash, reload() { this.reloaded = true; }};
+  const location = {origin:'https://papermuglab.com',hostname:'papermuglab.com',pathname:trial?'/web-hosting/spark-trial':pathname,search,hash, reload() { this.reloaded = true; }};
   const document = {
     referrer, title:'Insights',
     querySelector(selector) { return {'[data-cookie-consent]':banner,'[data-cookie-accept]':accept,'[data-cookie-reject]':reject,'script[data-ga-id]':script,'[data-pml-trial-form]':trial?form:null}[selector]; },
     querySelectorAll(selector) { return selector === 'form' ? [form] : []; },
-    addEventListener() {},
+    addEventListener(name,fn) { listeners['document:'+name]=fn; },
     createElement() { return {}; },
     head: {appendChild(tag) { tags.push(tag.src); }},
     get cookie() { return '_clck=abc; _clsk=def; pml_insight_reaction=keep'; },
@@ -27,7 +27,7 @@ function page({id = 'zwfpr5d7j5', ga = '', gtm = '', saved = {}, search = '', ha
   const window = {addEventListener() {}};
   const context = {document,window,location,URL,URLSearchParams,Element,sessionStorage:{getItem:key=>storage.get(key) || null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)},setTimeout:()=>1,clearTimeout:()=>{}};
   vm.runInNewContext(source,context);
-  return {tags,cookies,masks,accept,reject,banner,window,location,storage,interact:(type='input',marked=true,secret='NeverSendPerson@example.test')=>listeners[type]?.({target:new Element(marked,secret)}),script};
+  return {tags,cookies,masks,accept,reject,banner,window,location,storage,clickLink:(href)=>{const element=new Element(false,''); element.closest=selector=>selector==='a[href]'?{href,dataset:{},matches:()=>false,getAttribute:()=>href,hasAttribute:()=>false}:null;listeners['document:click']({target:element});},interact:(type='input',marked=true,secret='NeverSendPerson@example.test')=>listeners[type]?.({target:new Element(marked,secret)}),script};
 }
 const tag = 'https://www.clarity.ms/tag/zwfpr5d7j5';
 const consent = choice => JSON.stringify({choice,until:Date.now()+60000});
@@ -173,3 +173,40 @@ p=page({trial:false,ga:measurement,saved:approved});
 p.window.pmlTrack('spark_trial_application_saved','spark_trial');
 assert.equal(count(p,'spark_trial_application_saved'),0);
 console.log('Spark trial consent refresh, allowlisted campaign, no PII/GTM/Clarity, offer/start/saved and deduplication passed.');
+
+
+const gtmContainer = 'GTM-WTGDZMPV';
+p=page({id:'',ga:measurement,gtm:gtmContainer,pathname:'/web-hosting',search:'?email=private@example.test'});
+p.clickLink('https://papermuglab.com/checkout/1');
+assert.deepEqual(p.tags,[]);
+p.accept.click();
+p.accept.click();
+assert.deepEqual(p.tags,['https://www.googletagmanager.com/gtm.js?id='+gtmContainer]);
+const dl = name => p.window.dataLayer.filter(e=>e.event===name);
+assert.equal(dl('pml_analytics_consent').length,1);
+assert.equal(dl('pml_hosting_page_view').length,1);
+assert.equal(dl('pml_hosting_page_view')[0].pml_category,'shared_hosting');
+p.clickLink('https://papermuglab.com/checkout/1?email=private@example.test');
+p.clickLink('https://papermuglab.com/checkout/1');
+p.clickLink('https://papermuglab.com/checkout/2');
+assert.deepEqual(Array.from(dl('pml_hosting_plan_click'),e=>e.pml_plan_id),['1','2']);
+p.clickLink('https://external.example/checkout/3');
+p.window.pmlTrack('hosting_plan_click','not-allowed','private@example.test');
+assert.equal(dl('pml_hosting_plan_click').length,2);
+assert(!JSON.stringify(p.window.dataLayer).includes('private@example.test'));
+p.reject.click();
+p.clickLink('https://papermuglab.com/checkout/3');
+assert.equal(dl('pml_hosting_plan_click').length,2);
+p=page({id:'',ga:measurement,gtm:gtmContainer,pathname:'/cloud',lead:'cloud'});
+p.accept.click();
+assert.equal(dl('pml_generate_lead').length,0); // no retroactive conversion
+p=page({id:'',ga:measurement,gtm:gtmContainer,pathname:'/cloud',lead:'cloud',saved:approved});
+assert.equal(dl('pml_generate_lead').length,1);
+p.accept.click();
+assert.equal(dl('pml_generate_lead').length,1);
+p=page({id:'',ga:measurement,gtm:'invalid',pathname:'/web-hosting',saved:approved});
+assert.deepEqual(p.tags,[googleTag]);
+assert.equal(count(p,'hosting_page_view'),1);
+p=page({id:'',ga:'',gtm:gtmContainer,saved:approved});
+assert.deepEqual(p.tags,[]);
+console.log('Hosting GTM conversion signals, plan IDs, no PII/replay, revocation and fallback passed.');

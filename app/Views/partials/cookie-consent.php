@@ -13,4 +13,5 @@ if (!in_array($leadEvent, ['cloud','dedicated_server','partner','project'], true
     <button class="cookie-consent-reject" type="button" data-cookie-reject>Cancel</button>
   </div>
 </section>
-<script defer src="<?= e(asset('cookie-consent.js')) ?>?v=20261225-trial-ga4" data-trial-funnel="<?= !empty($isSparkTrial) ? '1' : '0' ?>" data-trial-offer="<?= !empty($isSparkTrial) && !empty($available) ? '1' : '0' ?>" data-trial-saved="<?= !empty($isSparkTrial) && !empty($trialSaved) ? '1' : '0' ?>" data-lead="<?= e($leadEvent) ?>" data-ga-id="<?= e($analyticsId ?? '') ?>" data-gtm-id="<?= e($gtmId ?? '') ?>" data-clarity-id="<?= e($clarityId ?? '') ?>"></script>
+<script defer src="<?= e(asset('cookie-consent.js')) ?>?v=20261229-gtm-hosting" data-trial-funnel="<?= !empty($isSparkTrial) ? '1' : '0' ?>" data-trial-offer="<?= !empty($isSparkTrial) && !empty($available) ? '1' : '0' ?>" data-trial-saved="<?= !empty($isSparkTrial) && !empty($trialSaved) ? '1' : '0' ?>" data-lead="<?= e($leadEvent) ?>" data-ga-id="<?= e($analyticsId ?? '') ?>" data-gtm-id="<?= e($gtmId ?? '') ?>" data-clarity-id="<?= e($clarityId ?? '') ?>"></script>
+

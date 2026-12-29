@@ -12,6 +12,16 @@ if ($analyticsId === '' && $appEnv === 'production' && Env::get('APP_PROFILE', '
     $analyticsId = 'G-1L6296CN7E';
 }
 
+// The approved container is opt-in until its unpublished workspace has been reviewed.
+$gtmId = trim((string) Env::get('GTM_CONTAINER_ID', ''));
+if ($gtmId === '' && $appEnv === 'production' && Env::get('APP_PROFILE', '') !== 'local' && $productionHost) {
+    $gtmId = 'GTM-WTGDZMPV';
+}
+if (!Env::bool('GTM_ENABLED', false) || !preg_match('/^GTM-[A-Z0-9]+$/D', $gtmId)
+    || !preg_match('/^G-[A-Z0-9]+$/D', $analyticsId)) {
+    $gtmId = '';
+}
+
 return [
     'env'      => $appEnv,
     'debug'    => Env::bool('APP_DEBUG', false),
@@ -20,8 +30,9 @@ return [
     'timezone' => Env::get('APP_TIMEZONE', 'Asia/Kolkata'),
     'force_https' => Env::bool('FORCE_HTTPS', false),
     'analytics_id' => $analyticsId,
-    'gtm_id' => Env::get('GTM_CONTAINER_ID', ''),
+    'gtm_id' => $gtmId,
     'recaptcha_site_key' => trim((string) Env::get('RECAPTCHA_SITE_KEY', '')),
     'recaptcha_secret_key' => trim((string) Env::get('RECAPTCHA_SECRET_KEY', '')),
     'name'     => 'Subscription Store',
 ];
+

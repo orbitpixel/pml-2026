@@ -15,6 +15,9 @@ on:
       - 'public/assets/**'
       - 'public/hosting/index.html'
       - 'tests/hosting-landings.cjs'
+      - 'config/app.php'
+      - 'tests/ga4-config.test.php'
+      - 'tests/clarity-consent.test.js'
       - '.github/workflows/test-hosting-landings.yml'
 
 permissions:
@@ -60,6 +63,9 @@ jobs:
           for file in app/Controllers/HomeController.php app/Services/HostingLandingPages.php app/Services/InsightsRepository.php app/Views/store/insight.php app/Views/partials/service-insights.php app/Views/store/{web-hosting,hosting-landing,cloud,dedicated-server}.php app/Views/layouts/main.php app/Views/partials/cookie-consent.php; do php -l "$file" || exit 1; done
           node --check public/assets/cookie-consent.js
           node --check tests/hosting-landings.cjs
+          php -l config/app.php
+          php tests/ga4-config.test.php
+          node tests/clarity-consent.test.js
       - name: Seed isolated plans
         run: |
           mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" < database/schema.sql
@@ -79,3 +85,4 @@ jobs:
           done
           node tests/hosting-landings.cjs
           python3 tests/internal_links.py
+
