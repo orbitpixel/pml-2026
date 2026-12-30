@@ -614,3 +614,32 @@ Before launch, test on an ordinary phone and ask a staff member to complete the 
 Measure what matters: completed booking requests, confirmed appointments, cancellations and time spent by staff resolving issues. Views and clicks are useful context, not completed bookings. Once your first workflow is reliable, decide which next feature would save the most time or help customers finish the task more easily.
 
 Further reading: W3C's accessible forms tutorial (https://www.w3.org/WAI/tutorials/forms/) and OWASP's guidance on broken access control (https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/)."
+"cloud-server-sizing-small-business","cloud","CLOUD","Cloud & Infrastructure","CLOUD SERVERS","How to Size a Cloud Server for Your Small Business","Choose cloud server CPU, RAM and storage using workload measurements, realistic load tests and a practical capacity plan for your business.","0","A cloud server should fit the application rather than the size of the company. For an Indian small business running a booking portal, inventory system or online store, the useful question is how much work the server must handle during its busiest period. Buying a large server before measuring demand can leave money unavailable for development and customer acquisition.
+
+Start with the workload
+
+List the application runtime, database, background jobs, file uploads and expected simultaneous users. A brochure website may need only shared hosting, while a custom application with persistent workers may benefit from its own virtual server. Record peak activity during business hours, promotions and month-end reporting rather than relying on monthly visitor totals alone.
+
+Understand CPU, memory and storage
+
+CPU capacity affects how much processing can happen concurrently. Memory holds active application processes and cached data. Storage capacity determines how much data can be retained, while storage latency and throughput affect how quickly it can be accessed. AWS EC2 documentation describes instance families with different resource balances, including general-purpose, compute-focused and memory-focused configurations. Start with a balanced configuration unless measurements indicate a specific bottleneck.
+
+Build a testable starting estimate
+
+For illustration, suppose a small booking application uses 600 MB for its operating system and services, 900 MB for application workers, 800 MB for its database and 300 MB for other processes. That totals 2.6 GB before additional headroom. A 4 GB configuration could be a candidate for testing, not a guarantee of sufficient capacity. Measure actual peak memory and test realistic concurrent requests before committing.
+
+Measure before upgrading
+
+Track CPU utilization, available memory, disk latency, free space, request latency and application errors. Use a representative test database and exercise login, search, checkout or booking flows together. If CPU remains busy while memory is comfortable, investigate expensive code and queries before adding compute. If memory pressure is sustained, examine worker counts and database settings. If disk latency is high, investigate storage and query patterns.
+
+Plan for Indian customers
+
+Test response times from the cities and networks your customers use. Compare available regions, support arrangements and the complete monthly cost in rupees, including applicable taxes, storage, backups and transfer charges. A nearby region is a useful candidate but measured latency and operational requirements should guide the decision.
+
+Make capacity reviews routine
+
+Set alerts based on your own baseline and acceptable response times. Review trends weekly during launch and after campaigns. Keep a tested backup and rollback plan before resizing. Ask the provider whether resizing requires downtime and whether disk capacity can be reduced later.
+
+Choose the smallest configuration that meets your measured service targets with reasonable headroom. Compare cloud hosting options when your application needs more control than shared hosting provides, and revisit the configuration as demand changes.
+
+Reference: AWS EC2 instance type specifications — https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-type-specifications.html"
