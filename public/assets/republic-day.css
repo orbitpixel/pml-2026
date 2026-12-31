@@ -1,5 +1,5 @@
 :root{--rd-sky:#111936;--rd-violet:#37216d;--rd-orange:#ff872c;--rd-ink:#17213c;--rd-paper:#fbfaff;--rd-green:#087b55;--rd-space:8px}
-.rd-body{margin:0;background:var(--rd-paper);color:var(--rd-ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;font-size:16px}
+.rd-body{margin:0;background:var(--rd-paper);color:var(--rd-ink);font-family:"Manrope",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;font-size:16px}
 .rd-body *, .rd-body *::before,.rd-body *::after{box-sizing:border-box}
 .rd-body [hidden]{display:none!important}
 .rd-body :focus-visible{outline:3px solid #087b55;outline-offset:4px}
@@ -20,10 +20,10 @@
 .rd-nav-cta{min-height:40px;padding:8px 16px}
 .rd-hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 82% 20%,#563396 0%,transparent 52%),linear-gradient(125deg,var(--rd-sky) 50%,var(--rd-violet));color:white}
 .rd-hero::after{content:"";position:absolute;inset:auto -5% -160px 20%;height:260px;border-radius:50%;z-index:-1;transform:rotate(-12deg);background:linear-gradient(180deg,#ff872c7d,#fff3,#19aa7270);filter:blur(48px)}
-.rd-hero-grid{display:grid;grid-template-columns:1.22fr .78fr;align-items:center;gap:32px;padding-block:80px 96px}
+.rd-hero-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);align-items:center;gap:32px;padding-block:80px 96px}
 .rd-kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;letter-spacing:.08em;margin:0 0 24px}
 .rd-tricolor{height:8px;width:40px;background:linear-gradient(90deg,#ff872c 33.3%,#fff 33.3% 66.6%,#41c995 66.6%);border-radius:8px}
-.rd-page h1,.rd-page h2,.rd-page h3{font-family:Manrope,Inter,system-ui,sans-serif;letter-spacing:-.045em;font-weight:800;line-height:1.08;margin:0 0 16px}
+.rd-page h1,.rd-page h2,.rd-page h3{font-family:"Bricolage Grotesque","Manrope",system-ui,sans-serif;letter-spacing:-.045em;font-weight:800;line-height:1.08;margin:0 0 16px}
 .rd-page h1{font-size:clamp(44px,6vw,76px);color:#fff}
 .rd-page h1 em{font-style:normal;color:var(--rd-orange)}
 .rd-intro{font-size:clamp(18px,2.2vw,26px);line-height:1.45;color:#edf0ff;margin:24px 0 32px}
@@ -59,7 +59,7 @@
 .rd-section{padding-block:72px;border-bottom:1px solid #37216d14;scroll-margin-top:24px}
 .rd-section h2,.rd-final h2{font-size:clamp(32px,4vw,52px)}
 .rd-dark-kicker{color:var(--rd-violet);margin-bottom:16px}
-.rd-claim{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.rd-claim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}
 .rd-claim-copy{padding-top:24px}
 .rd-claim-copy>p:not(.rd-kicker){font-size:18px;margin:0 0 24px}
 .rd-checks{list-style:none;padding:0;margin:24px 0}
@@ -106,6 +106,49 @@
 @media(prefers-reduced-motion:reduce){.rd-body *, .rd-body *::before,.rd-body *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rd-glass{transform:none}.rd-button:hover{transform:none}}
 
 .rd-hero{--rd-sunrise:0}
-.rd-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 88% 90%,#ed8950 0%,transparent 60%);opacity:calc(var(--rd-sunrise)*.32);pointer-events:none}
+.rd-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 88% 90%,#ed8950 0%,transparent 60%);opacity:calc(var(--rd-sunrise)*.78);pointer-events:none}
 .rd-dawn{position:relative}
 .rd-dawn .rd-section{position:relative}
+
+/* Campaign typography and visible, keyboard-safe motion. The shared content
+   wrapper remains 1024px; only decorative layers may extend into the hero. */
+.rd-brand,.rd-price strong,.rd-countdown-cell b,.rd-feature>strong{font-family:"Bricolage Grotesque","Manrope",system-ui,sans-serif}
+.rd-button,.rd-link-button{font-family:"Manrope",system-ui,sans-serif}
+.rd-hero-copy,.rd-card-stage,.rd-three>*{min-width:0}
+.rd-page h1,.rd-page h2,.rd-page h3{overflow-wrap:break-word}
+.rd-body{overflow-wrap:break-word}
+.rd-card-stage{will-change:auto}
+.rd-hero::before{background:radial-gradient(ellipse at 87% 83%,#ffb16d 0%,#a95c63 25%,transparent 60%)}
+.rd-hero::after{opacity:calc(.62 + var(--rd-sunrise)*.38)}
+.rd-glass{overflow:hidden}
+.rd-glass::after{content:"";position:absolute;inset:-60% -80%;pointer-events:none;opacity:0;transform:translateX(-55%) rotate(-23deg);background:linear-gradient(90deg,transparent 44%,#fff8 50%,transparent 56%);z-index:1}
+@keyframes rd-enter{from{opacity:.15;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rd-card-arrive{0%{opacity:.18;transform:translateY(26px) scale(.96)}24%{opacity:1;transform:translateY(0) scale(1)}52%{transform:translateY(-12px)}78%{transform:translateY(5px)}100%{transform:none}}
+@keyframes rd-orbit-sweep{0%{transform:rotate(-37deg);opacity:.35}30%{opacity:1}60%{transform:rotate(-19deg);opacity:.86}100%{transform:rotate(-27deg);opacity:1}}
+@keyframes rd-shine{0%,18%{opacity:0;transform:translateX(-55%) rotate(-23deg)}30%{opacity:.6}62%{opacity:.35}80%,100%{opacity:0;transform:translateX(55%) rotate(-23deg)}}
+@keyframes rd-reveal{from{opacity:.76;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  /* Short finite motion, no infinite loops, no hidden content without JS. */
+  .rd-hero-copy .rd-kicker{animation:rd-enter .65s .06s both}
+  .rd-hero-copy h1{animation:rd-enter .8s .16s both}
+  .rd-hero-copy .rd-intro{animation:rd-enter .8s .26s both}
+  .rd-hero-copy>.rd-button,.rd-hero-copy>.rd-small{animation:rd-enter .8s .38s both}
+  .rd-countdown{animation:rd-enter .8s .5s both}
+  .rd-card-stage{animation:rd-card-arrive 4s cubic-bezier(.2,.75,.2,1) both}
+  .rd-orbit{animation:rd-orbit-sweep 3.8s ease-in-out both}
+  .rd-glass::after{animation:rd-shine 4.2s ease-in-out both}
+  [data-rd-revealed="true"]{animation:rd-reveal .7s cubic-bezier(.18,.65,.25,1) both;animation-delay:var(--rd-reveal-delay,0ms)}
+  .rd-feature,.rd-three>div,.rd-three>li{transition:box-shadow .25s ease,border-color .25s ease,transform .25s ease}
+  .rd-faq[open] p{animation:rd-enter .3s ease-out both}
+  html:has(.rd-body){scroll-behavior:smooth}
+  @media(hover:hover) and (pointer:fine){
+    .rd-feature:hover,.rd-three>div:hover,.rd-three>li:hover{transform:translateY(-5px);box-shadow:0 12px 32px #37216d20;border-color:#a99bd0}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .rd-card-stage,.rd-hero-copy>*,[data-rd-revealed="true"]{animation:none!important;transform:none}
+  .rd-glass::after{opacity:0}
+  .rd-hero::before{opacity:0}
+}
+
+.rd-card-top,.rd-price,.rd-pill,.rd-glass p,.rd-glass-foot{z-index:2}
