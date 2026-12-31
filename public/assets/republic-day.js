@@ -6,6 +6,7 @@
   const glass = stage?.querySelector('[data-rd-glass]');
   if (stage && glass && !reduce.matches && matchMedia('(pointer:fine)').matches) {
     stage.addEventListener('pointermove', event => {
+      if (reduce.matches) return;
       const b = stage.getBoundingClientRect();
       glass.style.setProperty('--rd-ry', (((event.clientX-b.left)/b.width-.5)*24).toFixed(1)+'deg');
       glass.style.setProperty('--rd-rx', ((.5-(event.clientY-b.top)/b.height)*18).toFixed(1)+'deg');
@@ -17,12 +18,44 @@
     let pending = false;
     const paint = () => {
       const box = hero.getBoundingClientRect();
-      hero.style.setProperty('--rd-sunrise', String(Math.max(0, Math.min(1, -box.top / Math.max(1, box.height)))));
+      const progress = reduce.matches ? 0 : Math.max(0, Math.min(1, -box.top / Math.max(1, box.height * .70)));
+      hero.style.setProperty('--rd-sunrise', String(progress));
       pending = false;
     };
     const schedule = () => { if (!pending) { pending = true; requestAnimationFrame(paint); } };
     window.addEventListener('scroll', schedule, {passive:true});
     schedule();
+  }
+  // Reveal sections once they enter the viewport. Contents remain readable
+  // and interactive without JS, and no scroll-triggered hiding is used.
+  if ('IntersectionObserver' in window && !reduce.matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        if (!reduce.matches) entry.target.dataset.rdRevealed = 'true';
+        observer.unobserve(entry.target);
+      }
+    }, {threshold:.12});
+    const groups = [
+      [...root.querySelectorAll('.rd-trust .rd-feature')],
+      [...root.querySelectorAll('.rd-claim-copy,.rd-form-card')],
+      [...root.querySelectorAll('#benefits .rd-three>div')],
+      [...root.querySelectorAll('.rd-process .rd-three>li')],
+      [...root.querySelectorAll('#faq .rd-faq')],
+      [...root.querySelectorAll('.rd-final .rd-wrap')]
+    ];
+    for (const group of groups) group.forEach((el,i) => {
+      el.style.setProperty('--rd-reveal-delay', Math.min(i,3)*90+'ms');
+      observer.observe(el);
+    });
+    reduce.addEventListener?.('change', event => {
+      if (event.matches) {
+        observer.disconnect();
+        glass?.style.removeProperty('--rd-rx');
+        glass?.style.removeProperty('--rd-ry');
+        hero?.style.setProperty('--rd-sunrise','0');
+      }
+    });
   }
   const countdown = root.querySelector('[data-rd-countdown]');
   if (countdown) {
