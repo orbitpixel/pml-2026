@@ -67,6 +67,7 @@ final class HomeController extends Controller
             '/about', '/insights', '/lets-discuss', '/report-issue', '/support', '/terms-and-conditions',
             '/refund-policy', '/privacy-policy', '/cookie-policy',
         ];
+        if (new \DateTimeImmutable() < new \DateTimeImmutable('2027-01-30T00:00:00+05:30')) { $paths[] = '/republic-day-offer'; }
         $paths[] = '/tools';
         foreach (\App\Services\FreeTools::PAGES as $slug => $tool) { $paths[] = '/tools/' . $slug; }
         foreach (InsightsRepository::all() as $article) {

@@ -1,0 +1,9 @@
+# Republic Day campaign
+- Route: /republic-day-offer; campaign 6–29 January 2027 inclusive, India Standard Time. Before opening and after closing, the form is disabled server-side. No checkout, auto-activation or automatic charge.
+- Apply database/migrations/20270101_add_republic_day_leads.sql before deploying. The table contains personal enquiry data; restrict access to authorized admin staff, protect backups, and follow the site's privacy and retention policy.
+- In admin, open Republic Day leads. New enquiries are pending manual handling. The campaign also uses existing mail configuration to notify info@papermuglab.com and send a receipt; mail delivery must be tested in staging.
+- Confirm the active annual Spark price and features and applicable GST before launch. Only display the amount while the active ₹500 annual plan is verified. Other services do not inherit the trial or price.
+- Existing CSRF middleware and reCAPTCHA settings apply. Test with the existing site credentials in staging (never commit keys). Email deduplication is enforced by a unique campaign/email key; session rate limit and honeypot supplement existing CAPTCHA.
+- Analytics use the existing privacy-restricted Spark trial events, with fixed campaign name spark_republic_day_2027. Consent is required. No GTM, Clarity or chat tag on this page. Supported UTM link example: /republic-day-offer?utm_source=instagram&utm_medium=organic_social&utm_campaign=spark_republic_day_2027
+- CSS/vanilla JavaScript implement the glass-card tilt and scroll sunrise without third-party animation scripts on the lead form. Reduced motion is respected.
+- Production verification: test widths 320, 375, 768, 1024, 1440; keyboard focus, consent choices, CAPTCHA, invalid fields, successful form, duplicate, notification, admin permissions, and campaign date boundaries. Use staging with a clock set within the campaign dates to test submissions.
