@@ -14,6 +14,8 @@ $r->get('/', [HomeController::class, 'index']);
 $r->get('/robots.txt', [HomeController::class, 'robots']);
 $r->get('/sitemap.xml', [HomeController::class, 'sitemap']);
 $r->get('/plans', [HomeController::class, 'legacyPlans']);
+$r->get('/republic-day-offer', [\App\Controllers\RepublicDayController::class, 'form']);
+$r->post('/republic-day-offer', [\App\Controllers\RepublicDayController::class, 'submit']);
 $r->get('/web-hosting', [HomeController::class, 'webHosting']);
 $r->get('/web-hosting/wordpress-hosting', [HomeController::class, 'wordpressHosting']);
 $r->get('/web-hosting/starter-hosting', [HomeController::class, 'starterHosting']);
@@ -107,6 +109,7 @@ $r->post('/account/password', [AccountController::class, 'updatePassword'], ['au
 // Admin
 $a = ['admin'];
 $r->get('/admin', [DashboardController::class, 'index'], $a);
+$r->get('/admin/republic-day-leads', [\App\Controllers\Admin\RepublicDayLeadController::class, 'index'], $a);
 $r->get('/admin/plans', [PlanController::class, 'index'], $a);
 $r->get('/admin/plans/create', [PlanController::class, 'create'], $a);
 $r->post('/admin/plans', [PlanController::class, 'store'], $a);

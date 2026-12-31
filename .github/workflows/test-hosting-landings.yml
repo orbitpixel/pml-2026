@@ -3,6 +3,11 @@ name: Test hosting landing pages
 on:
   pull_request:
     paths:
+      - 'app/Controllers/RepublicDayController.php'
+      - 'app/Controllers/Admin/RepublicDayLeadController.php'
+      - 'app/Views/layouts/republic-day.php'
+      - 'database/migrations/20270101_add_republic_day_leads.sql'
+      - 'tests/republic-day.cjs'
       - 'app/Controllers/HomeController.php'
       - 'app/Services/HostingLandingPages.php'
       - 'app/Services/InsightsRepository.php'
@@ -61,6 +66,9 @@ jobs:
       - name: Lint hosting PHP and analytics
         run: |
           for file in app/Controllers/HomeController.php app/Services/HostingLandingPages.php app/Services/InsightsRepository.php app/Views/store/insight.php app/Views/partials/service-insights.php app/Views/store/{web-hosting,hosting-landing,cloud,dedicated-server}.php app/Views/layouts/main.php app/Views/partials/cookie-consent.php; do php -l "$file" || exit 1; done
+          for file in app/Controllers/RepublicDayController.php app/Controllers/Admin/RepublicDayLeadController.php app/Views/store/republic-day.php app/Views/layouts/republic-day.php app/Views/admin/republic-day-leads.php app/routes.php; do php -l "$file" || exit 1; done
+          node --check public/assets/republic-day.js
+          node --check tests/republic-day.cjs
           node --check public/assets/cookie-consent.js
           node --check tests/hosting-landings.cjs
           php -l config/app.php
@@ -69,6 +77,7 @@ jobs:
       - name: Seed isolated plans
         run: |
           mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" < database/schema.sql
+          mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" < database/migrations/20270101_add_republic_day_leads.sql
           mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" -e "INSERT INTO plans (name,description,features,price,duration_value,duration_unit) VALUES ('Spark','Test starter','SSL,Backups',500,1,'year'),('Ignite','Test business','Email,SSL',999,1,'year')"
       - name: Install Chromium browser test
         run: |
@@ -84,5 +93,6 @@ jobs:
             sleep 1
           done
           node tests/hosting-landings.cjs
+          node tests/republic-day.cjs
           python3 tests/internal_links.py
 

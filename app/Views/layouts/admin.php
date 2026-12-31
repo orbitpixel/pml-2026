@@ -1,5 +1,5 @@
 <?php $nav = $nav ?? ''; $biz = setting('business_name', 'Subscription Store');
-$items = ['dashboard' => ['/admin', 'Dashboard'], 'plans' => ['/admin/plans', 'Plans'], 'coupons' => ['/admin/coupons', 'Coupons'], 'customers' => ['/admin/customers', 'Customers'], 'orders' => ['/admin/orders', 'Orders'], 'payments' => ['/admin/payments', 'Payments'], 'reports' => ['/admin/reports', 'Reports'], 'settings' => ['/admin/settings', 'Settings']]; ?>
+$items = ['dashboard' => ['/admin', 'Dashboard'], 'plans' => ['/admin/plans', 'Plans'], 'coupons' => ['/admin/coupons', 'Coupons'], 'customers' => ['/admin/customers', 'Customers'], 'orders' => ['/admin/orders', 'Orders'], 'payments' => ['/admin/payments', 'Payments'], 'republic-day-leads' => ['/admin/republic-day-leads', 'Republic Day leads'], 'reports' => ['/admin/reports', 'Reports'], 'settings' => ['/admin/settings', 'Settings']]; ?>
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

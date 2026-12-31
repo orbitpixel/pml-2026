@@ -73,6 +73,14 @@
     const path = location.pathname.replace(/\/$/, '');
     const params = new URLSearchParams(location.search);
     const name = params.get('utm_campaign');
+    if (isTrial && path.endsWith('/republic-day-offer')) {
+      const fixed = {pml_campaign:'spark_republic_day_2027',campaign_name:'spark_republic_day_2027'};
+      const source = params.get('utm_source');
+      if (params.getAll('utm_campaign').length !== 1 || params.getAll('utm_source').length !== 1 ||
+          params.getAll('utm_medium').length !== 1 || name !== 'spark_republic_day_2027' ||
+          !['instagram','facebook','linkedin','x'].includes(source) || params.get('utm_medium') !== 'organic_social') return fixed;
+      return {...fixed,campaign_source:source,campaign_medium:'organic_social'};
+    }
     if (isTrial && path.endsWith('/web-hosting/spark-trial')) {
       const source = params.get('utm_source');
       if (params.getAll('utm_campaign').length !== 1 || params.getAll('utm_source').length !== 1 ||
