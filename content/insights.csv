@@ -643,3 +643,36 @@ Set alerts based on your own baseline and acceptable response times. Review tren
 Choose the smallest configuration that meets your measured service targets with reasonable headroom. Compare cloud hosting options when your application needs more control than shared hosting provides, and revisit the configuration as demand changes.
 
 Reference: AWS EC2 instance type specifications — https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-type-specifications.html"
+"website-indexing-checklist-small-business","quality","QUALITY","Performance & Quality","TECHNICAL SEO","Website Indexing Checklist for Small Business Sites","Check crawling, canonical URLs, sitemaps and Search Console before promoting a small business website. Identify indexing issues without guessing.","0","A newly launched website can work perfectly for customers who already know the address yet remain difficult to find through search. Before spending money on advertisements or publishing more articles, Indian small businesses should verify that their important pages can be discovered and indexed. Use the following checklist after a launch, redesign or hosting migration.
+
+Start with the pages that matter
+
+Make a short inventory of the home page, service pages, contact page and a few genuinely useful articles. Record the intended HTTPS address for each page. Open each address in a private browser window without signing in. Confirm that the content is visible and that the page is not a generic error or login screen. A successful response alone does not guarantee the page contains useful content.
+
+Check status codes and redirects
+
+Use browser developer tools to inspect the document request in the Network panel. A normal public page should return a successful status. If an old address has permanently moved, redirect it to the most relevant replacement rather than sending every old page to the home page. Google Search Central documents permanent redirects as a signal that the destination should be treated as canonical. Avoid long redirect chains and test both mobile and desktop journeys.
+
+Review robots and canonical settings
+
+Look at the HTML source of each important page. Check whether a robots meta directive unintentionally says noindex, which tells supported search engines not to index that page. Also review robots.txt: disallowing crawling is not the same as requiring removal from search results. A crawler blocked by robots.txt may be unable to see a noindex directive. Keep genuinely private account, checkout and administration pages protected by authentication, not merely by search directives.
+
+Confirm that the canonical link identifies the intended URL. For example, choose one HTTPS address for a service page rather than presenting separate versions with tracking parameters. A canonical declaration is a signal, not a guarantee that Google will select that URL. Internal links, redirects and sitemap entries should agree with the preferred destination.
+
+Inspect the XML sitemap
+
+Open the sitemap URL and look for the exact canonical addresses on your inventory. Remove redirects, error pages and URLs that should not appear in search from the public sitemap. Add links to important pages from the website navigation or relevant articles so visitors and crawlers have a clear path to them. A sitemap helps search engines discover URLs, but its presence does not guarantee indexing or rankings.
+
+Use Google Search Console
+
+Verify the website property and submit the sitemap. Inspect a representative service URL in the URL Inspection tool, comparing the indexed version with a live test when appropriate. If the live page is accessible but not indexed, review the reported reason and whether the content serves a distinct customer need. Avoid repeated indexing requests for unchanged pages; they do not guarantee faster inclusion. Keep a simple spreadsheet recording the page, the issue, the fix and the next review date.
+
+Separate hosting problems from content problems
+
+If pages intermittently time out or return server errors, check uptime logs, resource use and application errors with the hosting provider. If pages load consistently but are repetitive or offer little useful information, improve their content rather than assuming a hosting upgrade will fix search visibility. Compare small business hosting plans using actual resource limits, support and reliability requirements. For recurring technical issues, a website maintenance and support review can help isolate configuration problems.
+
+A practical weekly routine
+
+Every week, review the sitemap, inspect the most important URLs and record changes in organic impressions and clicks. After a redesign, also verify old redirects and internal links. For a local business in Pune or elsewhere in India, ensure the service and contact information is clear and accurate, and distinguish search visibility from actual enquiries. Fix problems in order of customer impact before investing in additional content.
+
+References: Google Search Central, Redirects and Google Search — https://developers.google.com/search/docs/crawling-indexing/301-redirects ; URL canonicalization — https://developers.google.com/search/docs/crawling-indexing/canonicalization ; Crawling and indexing FAQ — https://developers.google.com/search/help/crawling-index-faq ; robots meta tag — https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
