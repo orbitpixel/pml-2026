@@ -9,6 +9,7 @@ import os
 import re
 import subprocess
 import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -24,7 +25,8 @@ BACKLOG = {
     "saas-onboarding-user-activation",
     "utm-tracking-small-business-guide",
 }
-MAX_WORKERS = 4  # Bounded concurrency; no request retries or firewall bypass.
+MAX_WORKERS = 3  # Bounded concurrency; ease load on shared hosting.
+TRANSIENT_CURL_CODES = {6, 7, 28, 56}  # DNS, connection, timeout, receive errors only.
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 
 
@@ -101,21 +103,31 @@ def download(url, directory, name):
     body = directory / (name + ".body")
     headers = directory / (name + ".headers")
     # Normal HTTPS, environment proxy if configured, default certificate validation.
-    # No auth, custom user agent, challenge bypass, or insecure TLS.
-    proc = subprocess.run([
+    # One delayed retry for transient transport errors only; never retry a challenge,
+    # verification mismatch, certificate error or non-200 HTTP response.
+    command = [
         "curl", "--silent", "--show-error", "--location", "--max-redirs", "4",
         "--proto", "=https", "--proto-redir", "=https", "--connect-timeout", "10",
         "--max-time", "30", "--max-filesize", "8000000", "--output", str(body),
-        "--dump-header", str(headers), "--write-out", "%{http_code}\n%{url_effective}\n%{content_type}",
+        "--dump-header", str(headers), "--write-out", "%{http_code}\\n%{url_effective}\\n%{content_type}",
         url,
-    ], capture_output=True, text=True, timeout=35)
-    if proc.returncode:
-        raise ValueError(f"curl exit {proc.returncode}: {proc.stderr.strip()[:300]}")
-    status, final, content_type = proc.stdout.split("\n", 2)
+    ]
+    for attempt in range(2):
+        # Never reuse a partial response from a prior attempt.
+        body.unlink(missing_ok=True)
+        headers.unlink(missing_ok=True)
+        proc = subprocess.run(command, capture_output=True, text=True, timeout=35)
+        if not proc.returncode:
+            break
+        if attempt == 0 and proc.returncode in TRANSIENT_CURL_CODES:
+            print(f"Transient curl exit {proc.returncode} for {url}; retrying once", flush=True)
+            time.sleep(2)
+            continue
+        raise ValueError(f"curl exit {proc.returncode} after {attempt + 1} attempt(s): {proc.stderr.strip()[:300]}")
+    status, final, content_type = proc.stdout.split("\\n", 2)
     if status != "200" or final != url:
         raise ValueError(f"Expected HTTP 200 at exact URL; got {status}, final URL match={final == url}")
     return body, content_type.split(";")[0].strip().lower()
-
 
 def verify_row(row, root, directory):
     slug = row["slug"]
@@ -208,6 +220,12 @@ def main():
     report["completed_at"] = datetime.now(timezone.utc).isoformat()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    article_failures = [r["slug"] for r in report["articles"] if r["article"]["status"] != "passed"]
+    media_failures = [r["slug"] for r in report["articles"] if r["instagram"]["status"] == "failed" or
+                      (r["slug"] in BACKLOG and r["instagram"]["status"] != "passed")]
+    print(f"Article verification: {len(report['articles']) - len(article_failures)}/{len(report['articles'])} passed; "
+          f"failed: {', '.join(article_failures) or 'none'}", flush=True)
+    print(f"Media verification failures (separate gate): {', '.join(media_failures) or 'none'}", flush=True)
     failed = any(r["article"]["status"] != "passed" or
                  r["instagram"]["status"] == "failed" or
                  (r["slug"] in BACKLOG and r["instagram"]["status"] != "passed")
