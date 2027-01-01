@@ -20,12 +20,19 @@ const base = process.env.APP_URL || 'http://127.0.0.1:8000';
     assert.match(await hero.locator('h1').evaluate(el => getComputedStyle(el).fontFamily),/Bricolage Grotesque/);
     await page.evaluate(() => window.scrollTo(0,document.querySelector('.pml-hero-slider').offsetTop + 300));
     await page.waitForFunction(() => parseFloat(getComputedStyle(document.querySelector('.marketing-hero-box')).getPropertyValue('--pml-daylight')) > 0);
-    // Stop carousel rotation through its documented pagination control and check each slide.
-    await page.locator('[data-pml-dot="0"]').click();
+    // Respect consent: reject optional cookies before exercising the hero controls.
+    const reject=page.locator('[data-cookie-reject]');
+    if(await reject.isVisible()) {
+      await reject.click();
+      await reject.waitFor({state:'hidden'});
+    }
+    await page.mouse.move(0,0);
+    // Exercise keyboard activation; the focused control also pauses rotation.
+    await page.locator('[data-pml-dot="0"]').press('Enter');
     for (const width of [320,360,390,414,575,576,767,768,820,991,992,1024,1440]) {
       await page.setViewportSize({width,height:900});
       for (let index=0; index<3; index++) {
-        await page.locator('[data-pml-dot="'+index+'"]').click();
+        await page.locator('[data-pml-dot="'+index+'"]').press('Enter');
         const slide=hero.locator('.pml-slider-slide.is-active');
         const dimensions=await slide.evaluate(el => {
           const box=el.querySelector('.marketing-hero-box'), copy=el.querySelector('.marketing-hero-copy');
@@ -59,7 +66,7 @@ const base = process.env.APP_URL || 'http://127.0.0.1:8000';
         if(index===0) assert.equal(d.buttons[1].color,'rgb(255, 247, 232)','secondary CTA contrast '+msg);
       }
     }
-    await page.locator('[data-pml-dot="0"]').click();
+    await page.locator('[data-pml-dot="0"]').press('Enter');
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(() => !document.querySelector('.pml-hero-slider')?.dataset.pmlScroll);
     assert.equal(await page.locator('[data-pml-3d] canvas').evaluate(el => getComputedStyle(el).display),'none');
