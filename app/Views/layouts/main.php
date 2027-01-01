@@ -34,6 +34,7 @@ $clarityPages = ['/', '/web-hosting', '/paas', '/about', '/ai-development', '/we
 $clarityContentPage = in_array($path, $clarityPages, true)
     || (preg_match('#^/web-hosting/([^/]+)$#D', $path, $clarityMatch) && isset(\App\Services\HostingLandingPages::PAGES[$clarityMatch[1]]))
     || ($ogType === 'article' && preg_match('#^/insights/[a-z0-9-]+$#D', $path));
+$isPmlDesign = !$isPrivatePage && !$isSparkTrial && ($clarityContentPage || $isHostingLanding);
 $clarityId = (!$u && !$isPrivatePage && !$isSparkTrial && $clarityContentPage && http_response_code() < 400
     && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') ? 'zwfpr5d7j5' : '';
 $organizationId = url('/') . '#organization';
@@ -158,12 +159,13 @@ if ($ogType === 'article') {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<?php if ($isCustomerDashboard): ?><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet"><?php endif; ?>
+<?php if ($isCustomerDashboard || $isPmlDesign): ?><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet"><?php endif; ?>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="<?= e(asset('app.css')) ?>?v=20261210-skip-focus" rel="stylesheet">
 <?php if ($isHostingLanding): ?><link href="<?= e(asset('hosting-landing-v2.css')) ?>?v=5-christmas" rel="stylesheet"><?php endif; ?>
 <?php if ($isSparkTrial): ?><link href="<?= e(asset('spark-trial.css')) ?>?v=2" rel="stylesheet"><?php endif; ?>
-</head><body class="site-theme d-flex flex-column min-vh-100 <?= $path === '/' ? 'site-home' : '' ?> <?= $isCustomerDashboard ? 'customer-dashboard-theme' : '' ?>">
+<?php if ($isPmlDesign): ?><link href="<?= e(asset('pml-design-system.css')) ?>?v=1" rel="stylesheet"><?php endif; ?>
+</head><body class="<?= $isPmlDesign ? 'pml-design-system ' : '' ?>site-theme d-flex flex-column min-vh-100 <?= $path === '/' ? 'site-home' : '' ?> <?= $isCustomerDashboard ? 'customer-dashboard-theme' : '' ?>">
 <a class="pml-skip-link" href="#main-content">Skip to main content</a>
 <nav class="navbar navbar-expand-xxl site-navbar" aria-label="Primary navigation">
   <div class="container site-navbar-inner">
@@ -346,5 +348,10 @@ document.addEventListener('DOMContentLoaded', function () {
 }, {once:true});
 </script>
 
+<?php if ($isPmlDesign && $path === '/'): ?>
+<script defer src="<?= e(asset('vendor/gsap.min.js')) ?>"></script>
+<script defer src="<?= e(asset('vendor/ScrollTrigger.min.js')) ?>"></script>
+<script type="module" src="<?= e(asset('pml-motion.mjs')) ?>?v=1"></script>
+<?php endif; ?>
 </body></html>
 
