@@ -11,7 +11,9 @@
         <a class="store-text-link" href="#services">Explore solutions <span aria-hidden="true">&darr;</span></a>
       </div>
     </div>
-    <div class="pml-hero-art" aria-hidden="true">
+    <div class="pml-hero-art" aria-hidden="true" data-pml-3d>
+      <div class="pml-3d-stage">
+      <canvas aria-hidden="true"></canvas>
       <svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="210" cy="166" r="139" fill="#ffc36b"/>
         <circle cx="210" cy="166" r="154" stroke="#b89b70" stroke-dasharray="3 8"/>
@@ -28,6 +30,7 @@
         <g fill="#ffc36b"><circle cx="108" cy="128" r="3"/><circle cx="120" cy="134" r="3"/><circle cx="108" cy="178" r="3"/><circle cx="120" cy="184" r="3"/><circle cx="108" cy="228" r="3"/><circle cx="120" cy="234" r="3"/></g>
         <g stroke="#191b1f" stroke-width="2"><path d="M40 54v18m-9-9h18M371 265v18m-9-9h18"/></g>
       </svg>
+      </div>
       <div class="pml-hero-art-caption"><span>01 / HOST</span><span>02 / BUILD</span><span>03 / SCALE</span></div>
     </div>
   </div></div>

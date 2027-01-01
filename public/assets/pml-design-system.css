@@ -1,0 +1,135 @@
+/* Paper Mug Lab marketing design system — public pages only. */
+body.pml-design-system {
+  --pml-cream: #fff7e8;
+  --pml-graphite: #252a31;
+  --pml-orange: #ff8a32;
+  --pml-dusk: #303957;
+  --pml-violet: #242039;
+  --pml-space-1: 8px;
+  --pml-space-2: 16px;
+  --pml-space-3: 24px;
+  --pml-space-4: 32px;
+  --pml-space-6: 48px;
+  --pml-display: clamp(40px, 7.2vw, 124px);
+  --pml-body: clamp(18px, 2.1vw, 30px);
+  --pml-label: clamp(16px, 1.8vw, 26px);
+  --pml-heading-font: "Bricolage Grotesque", Manrope, sans-serif;
+  --pml-body-font: Manrope, sans-serif;
+  font-family: var(--pml-body-font);
+}
+.pml-design-system .site-main :is(h1,h2,h3,h4,h5,h6) {
+  font-family: var(--pml-heading-font);
+}
+.pml-design-system .site-main :is(.btn,button,input,select,textarea) {
+  font-family: var(--pml-body-font);
+}
+/* Display sizes apply to editorial hero content; preserve compact commerce controls. */
+.pml-design-system .pml-hero-slider .marketing-hero-box {
+  padding: var(--pml-space-6);
+  gap: var(--pml-space-4);
+  background: var(--pml-violet);
+  border-color: #4b4665;
+  isolation: isolate;
+  overflow: hidden;
+}
+.pml-design-system .pml-hero-slider .marketing-hero-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+  background: linear-gradient(112deg, var(--pml-violet) 0%, var(--pml-dusk) 68%, #525d7c 100%);
+  box-shadow: none;
+  z-index: -2;
+  pointer-events: none;
+}
+.pml-design-system .pml-hero-slider .marketing-hero-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+  background: linear-gradient(110deg, #252039 12%, #5a4356 57%, #eab077 100%);
+  opacity: var(--pml-daylight, 0);
+  box-shadow: none;
+  z-index: -1;
+  pointer-events: none;
+}
+.pml-design-system .pml-hero-slider :is(h1,h2) {
+  font-size: var(--pml-display);
+  line-height: .99;
+  letter-spacing: -.055em;
+  color: var(--pml-cream);
+  overflow-wrap: anywhere;
+}
+.pml-design-system .pml-hero-slider :is(h1,h2) em { color: #ffc36b; }
+.pml-design-system .pml-hero-slider .marketing-hero-description {
+  font-size: var(--pml-body);
+  line-height: 1.45;
+  margin-top: var(--pml-space-3);
+  color: #fff7e8;
+}
+.pml-design-system .pml-hero-slider .site-eyebrow {
+  font-size: var(--pml-label);
+  font-family: var(--pml-body-font);
+  gap: var(--pml-space-1);
+  color: #fff7e8;
+  letter-spacing: .015em;
+  margin-bottom: var(--pml-space-3);
+}
+.pml-design-system .pml-hero-slider .site-eyebrow :is(span,i) { background: var(--pml-orange); }
+.pml-design-system .pml-hero-slider .store-hero-actions { gap: var(--pml-space-2); }
+.pml-design-system .pml-hero-slider .store-text-link { color: var(--pml-cream); }
+.pml-design-system .pml-hero-slider .btn-primary {
+  background: var(--pml-orange); border-color: var(--pml-orange);
+  color: #252039;
+  font-weight: 800;
+}
+.pml-design-system .pml-hero-slider .pml-hero-art-caption {
+  color: var(--pml-cream); gap: var(--pml-space-1) var(--pml-space-2);
+}
+.pml-design-system [data-pml-3d] { position: relative; }
+.pml-design-system .pml-3d-stage { position: relative; }
+.pml-design-system .pml-3d-stage canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: none;
+  pointer-events: none;
+}
+.pml-design-system [data-pml-webgl="ready"] .pml-3d-stage canvas { display: block; }
+.pml-design-system [data-pml-webgl="ready"] .pml-3d-stage svg { visibility: hidden; }
+.pml-design-system :is(button,.btn,[role="button"],.store-text-link) {
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .pml-design-system :is(button,.btn,[role="button"],.store-text-link):not(:disabled):not([aria-disabled="true"]):hover {
+    transform: translateY(-2px);
+  }
+  .pml-design-system .btn-primary:not(:disabled):hover { box-shadow: 0 8px 24px #ff8a3245; }
+}
+.pml-design-system :is(button,.btn,[role="button"],.store-text-link):not(:disabled):not([aria-disabled="true"]):active { transform: translateY(1px) scale(.98); }
+.pml-design-system :is(button,.btn,[role="button"],.store-text-link):focus-visible { outline: 3px solid #ad570e; outline-offset: 3px; }
+.pml-design-system .pml-hero-slider :is(button,.btn,.store-text-link):focus-visible { outline-color: #ffc36b; }
+.pml-design-system .alert-success, .pml-design-system [data-pml-success="true"] { animation: pml-success-in 320ms ease-out both; }
+@keyframes pml-success-in { from { opacity: .75; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (max-width: 991px) {
+  .pml-design-system .pml-hero-slider .marketing-hero-box { padding: var(--pml-space-4); gap: var(--pml-space-3); }
+  .pml-design-system .pml-hero-slider :is(h1,h2) { font-size: clamp(40px, 8vw, 80px); }
+}
+@media (max-width: 575px) {
+  .pml-design-system .pml-hero-slider .marketing-hero-box { padding: var(--pml-space-3); gap: var(--pml-space-2); }
+  .pml-design-system .pml-hero-slider :is(h1,h2) { font-size: clamp(36px, 10vw, 48px); }
+  .pml-design-system .pml-hero-slider .marketing-hero-description { font-size: 18px; }
+  .pml-design-system .pml-hero-slider .site-eyebrow { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pml-design-system :is(button,.btn,[role="button"],.store-text-link) { transition: none; transform: none !important; }
+  .pml-design-system .alert-success, .pml-design-system [data-pml-success="true"] { animation: none; }
+  .pml-design-system [data-pml-webgl="ready"] .pml-3d-stage canvas { display: none; }
+  .pml-design-system [data-pml-webgl="ready"] .pml-3d-stage svg { visibility: visible; }
+  .pml-design-system .pml-hero-slider .marketing-hero-box { --pml-daylight: 0 !important; }
+}

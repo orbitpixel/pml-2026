@@ -20,6 +20,7 @@ on:
       - 'public/assets/**'
       - 'public/hosting/index.html'
       - 'tests/hosting-landings.cjs'
+      - 'tests/pml-design-system.cjs'
       - 'config/app.php'
       - 'tests/ga4-config.test.php'
       - 'tests/clarity-consent.test.js'
@@ -71,6 +72,8 @@ jobs:
           node --check tests/republic-day.cjs
           node --check public/assets/cookie-consent.js
           node --check tests/hosting-landings.cjs
+          node --check public/assets/pml-motion.mjs
+          node --check tests/pml-design-system.cjs
           php -l config/app.php
           php tests/ga4-config.test.php
           node tests/clarity-consent.test.js
@@ -93,6 +96,7 @@ jobs:
             sleep 1
           done
           node tests/hosting-landings.cjs
+          node tests/pml-design-system.cjs
           node tests/republic-day.cjs
           python3 tests/internal_links.py
 
