@@ -10,7 +10,7 @@ body.pml-design-system {
   --pml-space-3: 24px;
   --pml-space-4: 32px;
   --pml-space-6: 48px;
-  --pml-display: clamp(40px, 7.2vw, 124px);
+  --pml-display: 70px;
   --pml-body: clamp(18px, 2.1vw, 30px);
   --pml-label: clamp(16px, 1.8vw, 26px);
   --pml-heading-font: "Bricolage Grotesque", Manrope, sans-serif;
@@ -63,10 +63,11 @@ body.pml-design-system {
 }
 .pml-design-system .pml-hero-slider :is(h1,h2) {
   font-size: var(--pml-display);
-  line-height: .99;
-  letter-spacing: -.055em;
+  line-height: 1.06;
+  letter-spacing: -.045em;
   color: var(--pml-cream);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  max-width: 100%;
 }
 .pml-design-system .pml-hero-slider :is(h1,h2) em { color: #ffc36b; }
 .pml-design-system .pml-hero-slider .marketing-hero-description {
@@ -84,13 +85,27 @@ body.pml-design-system {
   margin-bottom: var(--pml-space-3);
 }
 .pml-design-system .pml-hero-slider .site-eyebrow :is(span,i) { background: var(--pml-orange); }
-.pml-design-system .pml-hero-slider .store-hero-actions { gap: var(--pml-space-2); }
-.pml-design-system .pml-hero-slider .store-text-link { color: var(--pml-cream); }
-.pml-design-system .pml-hero-slider .btn-primary {
+.pml-design-system .pml-hero-slider .store-hero-actions {
+  gap: var(--pml-space-2);
+  margin-top: var(--pml-space-3);
+}
+.pml-design-system.site-theme .pml-hero-slider .store-hero-actions .btn-primary {
   background: var(--pml-orange); border-color: var(--pml-orange);
   color: #252039;
   font-weight: 800;
+  min-height: 44px;
 }
+.pml-design-system.site-theme .pml-hero-slider .store-hero-actions .btn-primary:hover {
+  background: #ffc36b; border-color: #ffc36b; color: var(--pml-graphite);
+}
+.pml-design-system.site-theme .site-main .pml-hero-slider .store-hero-actions a.store-text-link:not(.btn):not(.nav-link):not(.navbar-brand) {
+  color: var(--pml-cream); border-color: #ffc36b; min-height: 44px;
+}
+.pml-design-system.site-theme .site-main .pml-hero-slider .store-hero-actions a.store-text-link span { color: #ffc36b; }
+.pml-design-system.site-theme .site-main .pml-hero-slider .store-hero-actions a.store-text-link:hover {
+  background: #ffc36b; color: var(--pml-graphite);
+}
+.pml-design-system.site-theme .site-main .pml-hero-slider .store-hero-actions a.store-text-link:hover span { color: var(--pml-graphite); }
 .pml-design-system .pml-hero-slider .pml-hero-art-caption {
   color: var(--pml-cream); gap: var(--pml-space-1) var(--pml-space-2);
 }
@@ -116,15 +131,54 @@ body.pml-design-system {
 .pml-design-system .pml-hero-slider :is(button,.btn,.store-text-link):focus-visible { outline-color: #ffc36b; }
 .pml-design-system .alert-success, .pml-design-system [data-pml-success="true"] { animation: pml-success-in 320ms ease-out both; }
 @keyframes pml-success-in { from { opacity: .75; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@media (max-width: 991px) {
-  .pml-design-system .pml-hero-slider .marketing-hero-box { padding: var(--pml-space-4); gap: var(--pml-space-3); }
-  .pml-design-system .pml-hero-slider :is(h1,h2) { font-size: clamp(40px, 8vw, 80px); }
+@media (min-width: 576px) and (max-width: 991px) {
+  .pml-design-system .pml-hero-slider .marketing-hero-box {
+    padding: var(--pml-space-4);
+    gap: var(--pml-space-3);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .pml-design-system .pml-hero-slider :is(h1,h2) { font-size: clamp(40px, 5.8vw, 56px); }
+  .pml-design-system .pml-hero-slider .marketing-hero-description { font-size: 18px; }
+  .pml-design-system .pml-hero-slider .site-eyebrow { font-size: 14px; }
+  .pml-design-system .pml-hero-slider .pml-hero-art { max-width: 248px; }
+}
+@media (min-width: 576px) and (max-width: 767px) {
+  .pml-design-system .pml-hero-slider .marketing-hero-box {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pml-design-system .pml-hero-slider .marketing-hero-box::after {
+    background: linear-gradient(170deg, #252039 65%, #5a4356 82%, #eab077 100%);
+  }
 }
 @media (max-width: 575px) {
-  .pml-design-system .pml-hero-slider .marketing-hero-box { padding: var(--pml-space-3); gap: var(--pml-space-2); }
-  .pml-design-system .pml-hero-slider :is(h1,h2) { font-size: clamp(36px, 10vw, 48px); }
-  .pml-design-system .pml-hero-slider .marketing-hero-description { font-size: 18px; }
-  .pml-design-system .pml-hero-slider .site-eyebrow { font-size: 16px; }
+  .pml-design-system .pml-hero-slider .marketing-hero-box {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding: var(--pml-space-3);
+    gap: var(--pml-space-2);
+  }
+  .pml-design-system .pml-hero-slider .marketing-hero-box::after {
+    background: linear-gradient(170deg, #252039 70%, #5a4356 86%, #eab077 100%);
+  }
+  .pml-design-system .pml-hero-slider :is(h1,h2) { font-size: clamp(32px, 9vw, 40px); }
+  .pml-design-system .pml-hero-slider .marketing-hero-description {
+    font-size: 16px; line-height: 1.55; margin-top: var(--pml-space-2);
+  }
+  .pml-design-system .pml-hero-slider .site-eyebrow {
+    font-size: 12px; line-height: 1.5; margin-bottom: var(--pml-space-2);
+  }
+  .pml-design-system .pml-hero-slider .store-hero-actions {
+    flex-direction: column; align-items: stretch;
+    margin-top: var(--pml-space-2); gap: var(--pml-space-1);
+  }
+  .pml-design-system .pml-hero-slider .store-hero-actions :is(.btn,.store-text-link) {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    width: 100%; min-height: 44px;
+  }
+  .pml-design-system .pml-hero-slider .pml-hero-art { max-width: 184px; }
+  .pml-design-system .pml-hero-slider .pml-hero-art-caption {
+    font-size: 10px; gap: var(--pml-space-1);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .pml-design-system :is(button,.btn,[role="button"],.store-text-link) { transition: none; transform: none !important; }
