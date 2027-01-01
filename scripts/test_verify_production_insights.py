@@ -2,9 +2,11 @@ import base64
 import hashlib
 import json
 import unittest
+import subprocess
+import tempfile
 from pathlib import Path
 from unittest.mock import patch
-from verify_production_insights import compare_article, evidence_log, verify_rows
+from verify_production_insights import compare_article, download, evidence_log, verify_rows
 
 URL = "https://papermuglab.com/insights/example"
 ROW = {"title": "Example Article", "content": "First & second.\n\nMore text."}
@@ -46,6 +48,38 @@ class CompareArticleTests(unittest.TestCase):
         html = fixture().replace("</head>", f'<link rel="canonical" href="{URL}"></head>')
         checks, _ = compare_article(html, ROW, URL)
         self.assertFalse(checks["canonical"])
+
+class DownloadTests(unittest.TestCase):
+    def test_retry_transient_only(self):
+        transient = subprocess.CompletedProcess([], 28, "", "Connection timed out")
+        good = subprocess.CompletedProcess([], 0, f"200\\n{URL}\\ntext/html", "")
+        with tempfile.TemporaryDirectory() as path, patch("verify_production_insights.subprocess.run", side_effect=[transient, good]) as run, patch("verify_production_insights.time.sleep") as sleep:
+            _, mime = download(URL, Path(path), "article")
+            self.assertEqual(mime, "text/html")
+            self.assertEqual(run.call_count, 2)
+            sleep.assert_called_once_with(2)
+
+    def test_exhausted_retry_fails(self):
+        transient = subprocess.CompletedProcess([], 28, "", "Connection timed out")
+        with tempfile.TemporaryDirectory() as path, patch("verify_production_insights.subprocess.run", return_value=transient) as run, patch("verify_production_insights.time.sleep"):
+            with self.assertRaisesRegex(ValueError, "after 2 attempt"):
+                download(URL, Path(path), "article")
+            self.assertEqual(run.call_count, 2)
+
+    def test_http_denial_not_retried(self):
+        denied = subprocess.CompletedProcess([], 0, f"403\\n{URL}\\ntext/html", "")
+        with tempfile.TemporaryDirectory() as path, patch("verify_production_insights.subprocess.run", return_value=denied) as run:
+            with self.assertRaisesRegex(ValueError, "got 403"):
+                download(URL, Path(path), "article")
+            run.assert_called_once()
+
+    def test_certificate_failure_not_retried(self):
+        denied = subprocess.CompletedProcess([], 60, "", "Certificate verification failed")
+        with tempfile.TemporaryDirectory() as path, patch("verify_production_insights.subprocess.run", return_value=denied) as run:
+            with self.assertRaisesRegex(ValueError, "curl exit 60"):
+                download(URL, Path(path), "article")
+            run.assert_called_once()
+
 
 class EvidenceTests(unittest.TestCase):
     def test_rows_use_distinct_paths_and_preserve_order(self):
