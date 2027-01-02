@@ -29,6 +29,7 @@ const assert = require('node:assert/strict');
       assert.ok(metrics.wraps.every(x=>x<=1024.1),'wrapper wider than 1024');
       if (width===1440) assert.ok(metrics.wraps.every(x=>Math.abs(x-1024)<1),'desktop campaign width must stay 1024');
       if (metrics.phase !== 'active') assert.equal(metrics.form,false);
+      assert.equal(await page.locator('[data-pml-republic-bar]').count(), metrics.form ? 1 : 0);
       if (metrics.form) {
         for (const field of ['name','email','phone','company','service','details','agreement']) assert.equal(await page.locator('form [name="'+field+'"]').count(),1);
         assert.equal(await page.locator('form [name="_csrf"]').count(),1);
@@ -39,6 +40,33 @@ const assert = require('node:assert/strict');
       assert.equal(await tag.getAttribute('data-gtm-id'),'');
       assert.equal(await tag.getAttribute('data-clarity-id'),'');
     }
+    // Site-wide announcement, keyboard dismissal, no repeat during this tab session.
+    const active = await page.locator('.rd-page').getAttribute('data-rd-phase') === 'active';
+    for (const width of [320, 1440]) {
+      await page.setViewportSize({width,height:900});
+      await page.goto('http://127.0.0.1:8000/web-hosting');
+      const bar = page.locator('[data-pml-republic-bar]');
+      assert.equal(await bar.count(), active ? 1 : 0);
+      if (active) {
+        assert.equal(await bar.locator('a').getAttribute('href'),'http://127.0.0.1:8000/republic-day-offer');
+        assert.ok(await bar.isVisible());
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth + 1),'banner overflow at '+width);
+        assert.ok((await bar.locator('button').boundingBox()).height >= 44);
+      }
+    }
+    if (active) {
+      await page.locator('[data-pml-republic-close]').focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await page.locator('[data-pml-republic-bar]').isVisible(),false);
+      await page.goto('http://127.0.0.1:8000/about');
+      assert.equal(await page.locator('[data-pml-republic-bar]').isVisible(),false);
+      await page.evaluate(()=>sessionStorage.removeItem('pml-republic-day-2027-dismissed'));
+      await page.reload();
+      assert.ok(await page.locator('[data-pml-republic-bar]').isVisible());
+    }
+    await page.goto('http://127.0.0.1:8000/login');
+    assert.equal(await page.locator('[data-pml-republic-bar]').count(),0);
+    await page.goto('http://127.0.0.1:8000/republic-day-offer');
     await page.locator('#faq details summary').first().click();
     assert.equal(await page.locator('#faq details').first().getAttribute('open'),'');
     console.log('Republic Day responsive layout, typography and privacy checks passed');

@@ -67,7 +67,7 @@ jobs:
       - name: Lint hosting PHP and analytics
         run: |
           for file in app/Controllers/HomeController.php app/Services/HostingLandingPages.php app/Services/InsightsRepository.php app/Views/store/insight.php app/Views/partials/service-insights.php app/Views/store/{web-hosting,hosting-landing,cloud,dedicated-server}.php app/Views/layouts/main.php app/Views/partials/cookie-consent.php; do php -l "$file" || exit 1; done
-          for file in app/Controllers/RepublicDayController.php app/Controllers/Admin/RepublicDayLeadController.php app/Views/store/republic-day.php app/Views/layouts/republic-day.php app/Views/admin/republic-day-leads.php app/routes.php; do php -l "$file" || exit 1; done
+          for file in app/Controllers/RepublicDayController.php app/Controllers/Admin/RepublicDayLeadController.php app/Views/store/republic-day.php app/Views/layouts/republic-day.php app/Views/partials/republic-day-offer-bar.php app/Views/admin/republic-day-leads.php app/routes.php; do php -l "$file" || exit 1; done
           node --check public/assets/republic-day.js
           node --check tests/republic-day.cjs
           node --check public/assets/cookie-consent.js

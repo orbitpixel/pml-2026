@@ -14,10 +14,15 @@ final class RepublicDayController extends Controller
     private const END = '2027-01-30T00:00:00+05:30';
     private const SERVICES = ['hosting'=>'₹500/year Spark web hosting', 'wordpress'=>'WordPress hosting', 'development'=>'Website design & development', 'ecommerce'=>'e-commerce website', 'cloud'=>'Cloud hosting', 'other'=>'Other services'];
 
+    public static function campaignPhase(?\DateTimeImmutable $now = null): string
+    {
+        $now ??= new \DateTimeImmutable();
+        return $now < new \DateTimeImmutable(self::START) ? 'upcoming' : ($now >= new \DateTimeImmutable(self::END) ? 'ended' : 'active');
+    }
+
     private function state(): array
     {
-        $now = new \DateTimeImmutable();
-        $phase = $now < new \DateTimeImmutable(self::START) ? 'upcoming' : ($now >= new \DateTimeImmutable(self::END) ? 'ended' : 'active');
+        $phase = self::campaignPhase();
         try {
             $offer = HostingLandingPages::starterOffer(Plan::active()) !== [];
             $tax = $offer && SettingsService::taxEnabled() ? (SettingsService::taxMode() === 'inclusive' ? 'Prices include GST.' : 'GST is calculated at checkout.') : '';
