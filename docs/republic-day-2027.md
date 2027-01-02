@@ -1,5 +1,5 @@
 # Republic Day campaign
-- Route: /republic-day-offer; campaign 6–29 January 2027 inclusive, India Standard Time. Before opening and after closing, the form is disabled server-side. No checkout, auto-activation or automatic charge.
+- Route: /republic-day-offer; campaign 2–29 January 2027 inclusive, India Standard Time. Before opening and after closing, the form is disabled server-side. No checkout, auto-activation or automatic charge.
 - Apply database/migrations/20270101_add_republic_day_leads.sql before deploying. The table contains personal enquiry data; restrict access to authorized admin staff, protect backups, and follow the site's privacy and retention policy.
 - In admin, open Republic Day leads. New enquiries are pending manual handling. The campaign also uses existing mail configuration to notify info@papermuglab.com and send a receipt; mail delivery must be tested in staging.
 - Confirm the active annual Spark price and features and applicable GST before launch. Only display the amount while the active ₹500 annual plan is verified. Other services do not inherit the trial or price.
