@@ -36,6 +36,9 @@ const paths = ['/web-hosting','/web-hosting/wordpress-hosting','/web-hosting/sta
       if (await reject.isVisible()) await reject.click();
       for (const width of [360,390,768,1024,1440]) {
         await page.setViewportSize({width,height:900});
+        const art=root.locator('.pml-hero-art,.cl-art,.ds-rack').first();
+        assert.equal(await art.count(),1,path+' decorative art exists');
+        assert.equal(await art.evaluate(el=>getComputedStyle(el).display)==='none',width<=767,path+' mobile-only art '+width);
         const dimensions = await root.evaluate(el => {
           const container = el.closest('.site-main.container');
           const style = getComputedStyle(container);

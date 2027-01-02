@@ -1,6 +1,9 @@
 /* Scoped campaign strip: normal document flow, no overlay or sticky offset. */
 .pml-republic-bar {
+  box-sizing: border-box;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   flex: 0 0 auto;
   background: #252A31;
   color: #FFF7E8;
@@ -19,6 +22,7 @@
   gap: 8px 16px;
 }
 .pml-republic-bar .pml-republic-copy { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 12px; margin: 0; min-width: 0; font-size: .875rem; line-height: 1.45; color: #FFF7E8; }
+.pml-republic-bar .pml-republic-copy span { min-width: 0; overflow-wrap: anywhere; }
 .pml-republic-bar .pml-republic-copy strong { color: #FFC928; font-weight: 800; }
 .pml-republic-bar .pml-republic-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; gap: 8px; padding: 8px 16px; border-radius: 8px; background: #FFC928; color: #252A31; font-weight: 800; font-size: .875rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background-color .15s ease; }
 .pml-republic-bar .pml-republic-link:hover { background: #FF8A32; color: #252A31; }

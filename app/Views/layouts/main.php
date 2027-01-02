@@ -175,7 +175,8 @@ if ($ogType === 'article') {
 <?php if ($isHostingLanding): ?><link href="<?= e(asset('hosting-landing-v2.css')) ?>?v=5-christmas" rel="stylesheet"><?php endif; ?>
 <?php if ($isSparkTrial): ?><link href="<?= e(asset('spark-trial.css')) ?>?v=2" rel="stylesheet"><?php endif; ?>
 <?php if ($isPmlDesign): ?><link href="<?= e(asset('pml-design-system.css')) ?>?v=2" rel="stylesheet"><?php endif; ?>
-<?php if ($showRepublicBar): ?><link href="<?= e(asset('republic-day-offer-bar.css')) ?>?v=1" rel="stylesheet"><?php endif; ?>
+<?php if ($showRepublicBar): ?><link href="<?= e(asset('republic-day-offer-bar.css')) ?>?v=2" rel="stylesheet"><?php endif; ?>
+<?php if (!$isPrivatePage): ?><link href="<?= e(asset('hero-mobile.css')) ?>?v=1" rel="stylesheet" media="(max-width: 767px)"><?php endif; ?>
 </head><body class="<?= $isPmlDesign ? 'pml-design-system ' : '' ?>site-theme d-flex flex-column min-vh-100 <?= $path === '/' ? 'site-home' : '' ?> <?= $isCustomerDashboard ? 'customer-dashboard-theme' : '' ?>">
 <a class="pml-skip-link" href="#main-content">Skip to main content</a>
 <?php if ($showRepublicBar): require BASE_PATH . '/app/Views/partials/republic-day-offer-bar.php'; endif; ?>
@@ -363,7 +364,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <?php if ($isPmlDesign && $path === '/'): ?>
 <script defer src="<?= e(asset('vendor/gsap.min.js')) ?>"></script>
 <script defer src="<?= e(asset('vendor/ScrollTrigger.min.js')) ?>"></script>
-<script type="module" src="<?= e(asset('pml-motion.mjs')) ?>?v=1"></script>
+<script type="module" src="<?= e(asset('pml-motion.mjs')) ?>?v=2"></script>
 <?php endif; ?>
 </body></html>
 

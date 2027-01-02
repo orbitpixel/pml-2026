@@ -42,7 +42,7 @@ const base = process.env.APP_URL || 'http://127.0.0.1:8000';
             font:parseFloat(getComputedStyle(heading).fontSize), columns:getComputedStyle(box).gridTemplateColumns.split(' ').length,
             copyScroll:copy.scrollWidth,copyClient:copy.clientWidth, headingScroll:heading.scrollWidth,headingClient:heading.clientWidth,
             boxLeft:r.left,boxRight:r.right,boxTop:r.top,boxBottom:r.bottom,copyLeft:c.left,copyRight:c.right,copyBottom:c.bottom,
-            artTop:a.top,artRight:a.right,artBottom:a.bottom,
+            artTop:a.top,artRight:a.right,artBottom:a.bottom,artDisplay:getComputedStyle(art).display,
             buttons:[...el.querySelectorAll('.store-hero-actions a')].map(btn=>{
               const b=btn.getBoundingClientRect(), s=getComputedStyle(btn);
               return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,height:b.height,color:s.color,background:s.backgroundColor};
@@ -52,12 +52,19 @@ const base = process.env.APP_URL || 'http://127.0.0.1:8000';
         const d=dimensions;
         assert.ok(d.pageScroll<=d.pageClient+2,'page overflow '+msg);
         assert.ok(d.copyScroll<=d.copyClient+2 && d.headingScroll<=d.headingClient+2,'text overflow '+msg);
-        assert.ok(d.copyLeft>=d.boxLeft-1 && d.copyRight<=d.boxRight+1 && d.artRight<=d.boxRight+1 && d.artBottom<=d.boxBottom+1,'hero content clipped '+msg);
+        assert.ok(d.copyLeft>=d.boxLeft-1 && d.copyRight<=d.boxRight+1,'hero copy clipped '+msg);
+        if(width<=767) {
+          assert.equal(d.artDisplay,'none','mobile decorative art hidden '+msg);
+          assert.equal(d.columns,1,'mobile uses full width '+msg);
+        } else {
+          assert.notEqual(d.artDisplay,'none','tablet/desktop art retained '+msg);
+          assert.ok(d.artRight<=d.boxRight+1 && d.artBottom<=d.boxBottom+1,'hero art clipped '+msg);
+        }
         if(width>=992) assert.equal(d.font,70,'desktop headline '+msg);
         else if(width<=575) {
           assert.ok(d.font>=32 && d.font<=40,'mobile headline '+msg);
           assert.equal(d.columns,1,'mobile stack '+msg);
-          assert.ok(d.artTop>=d.copyBottom-1,'art below copy '+msg);
+          assert.equal(d.artDisplay,'none','art removed on mobile '+msg);
         } else {
           assert.ok(d.font>=40 && d.font<=56,'tablet headline '+msg);
         }

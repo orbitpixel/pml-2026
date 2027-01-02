@@ -28,6 +28,10 @@ const assert = require('node:assert/strict');
       assert.ok(metrics.body <= metrics.viewport+1,'overflow at '+width);
       assert.ok(metrics.wraps.every(x=>x<=1024.1),'wrapper wider than 1024');
       if (width===1440) assert.ok(metrics.wraps.every(x=>Math.abs(x-1024)<1),'desktop campaign width must stay 1024');
+      if (width<=767) {
+        assert.equal(await page.locator('.rd-orbit').evaluate(el=>getComputedStyle(el).display),'none','mobile ornament removed');
+        assert.ok(await page.locator('.rd-price').isVisible(),'mobile pricing preserved');
+      } else assert.notEqual(await page.locator('.rd-orbit').evaluate(el=>getComputedStyle(el).display),'none','desktop ornament retained');
       if (metrics.phase !== 'active') assert.equal(metrics.form,false);
       assert.equal(await page.locator('[data-pml-republic-bar]').count(), metrics.form ? 1 : 0);
       if (metrics.form) {
@@ -41,6 +45,8 @@ const assert = require('node:assert/strict');
       assert.equal(await tag.getAttribute('data-clarity-id'),'');
     }
     // Site-wide announcement, keyboard dismissal, no repeat during this tab session.
+    // Measure the banner itself and compare document width against the same page without it:
+    // an unrelated pre-existing page overflow must not mask or be mistaken for a banner regression.
     const active = await page.locator('.rd-page').getAttribute('data-rd-phase') === 'active';
     for (const width of [320, 1440]) {
       await page.setViewportSize({width,height:900});
@@ -50,7 +56,19 @@ const assert = require('node:assert/strict');
       if (active) {
         assert.equal(await bar.locator('a').getAttribute('href'),'http://127.0.0.1:8000/republic-day-offer');
         assert.ok(await bar.isVisible());
-        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth + 1),'banner overflow at '+width);
+        const widths=await bar.evaluate(el=>{
+          const viewport=document.documentElement.clientWidth;
+          const rect=el.getBoundingClientRect();
+          const content=el.scrollWidth;
+          const visible=document.documentElement.scrollWidth;
+          el.hidden=true;
+          const baseline=document.documentElement.scrollWidth;
+          el.hidden=false;
+          return {viewport,left:rect.left,right:rect.right,content,client:el.clientWidth,visible,baseline};
+        });
+        assert.ok(widths.left>=-1 && widths.right<=widths.viewport+1 && widths.content<=widths.client+1,'banner itself overflows '+width+' '+JSON.stringify(widths));
+        assert.ok(widths.visible<=Math.max(widths.viewport,widths.baseline)+1,'banner adds page overflow '+width+' '+JSON.stringify(widths));
+        if(widths.baseline>widths.viewport+1) console.log('Existing page overflow with banner hidden at '+width+': '+JSON.stringify(widths));
         assert.ok((await bar.locator('button').boundingBox()).height >= 44);
       }
     }

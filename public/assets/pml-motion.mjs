@@ -1,5 +1,6 @@
 /* Homepage enhancement; no tracking, no form listeners, no continuous render loop. */
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
+const mobileArtwork = matchMedia('(max-width: 767px)');
 const hero = document.querySelector('.pml-hero-slider');
 const art = document.querySelector('[data-pml-3d]');
 const canvas = art?.querySelector('canvas');
@@ -21,9 +22,11 @@ async function enhance() {
     hero.dataset.pmlScroll = 'ready';
     cleanups.push(() => { tween.scrollTrigger?.kill(); tween.kill(); boxes.forEach(box => box.style.removeProperty('--pml-daylight')); delete hero.dataset.pmlScroll; });
   }
+  // The decorative canvas is not rendered or imported on mobile.
+  if (mobileArtwork.matches) return;
   try {
     const THREE = await import('./vendor/three.module.min.js');
-    if (version !== generation || preference.matches) return;
+    if (version !== generation || preference.matches || mobileArtwork.matches) return;
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
     renderer.setClearColor(0x000000, 0);
@@ -103,3 +106,5 @@ async function enhance() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhance, { once: true });
 else enhance();
 preference.addEventListener('change', enhance);
+
+mobileArtwork.addEventListener('change', enhance);
