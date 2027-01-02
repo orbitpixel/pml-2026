@@ -21,8 +21,10 @@ $gtmId = $clarityId = '';
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="<?= e(asset('app.css')) ?>">
 <link rel="stylesheet" href="<?= e(asset('republic-day.css')) ?>?v=2-fonts-motion">
+<?php if ($available): ?><link rel="stylesheet" href="<?= e(asset('republic-day-offer-bar.css')) ?>?v=1"><?php endif; ?>
 </head><body class="rd-body">
 <a class="rd-skip" href="#main-content">Skip to main content</a>
+<?php if ($available): $republicBarHref = '#claim'; require BASE_PATH . '/app/Views/partials/republic-day-offer-bar.php'; endif; ?>
 <header class="rd-header"><div class="rd-wrap rd-header-inner">
 <a href="<?= e(url('/')) ?>" class="rd-brand"><img src="<?= e(asset('pml-logo.svg')) ?>" alt="" width="38" height="38">Paper Mug Lab</a>
 <nav aria-label="Campaign navigation"><a href="#benefits">Benefits</a><a href="#faq">FAQs</a><a class="rd-button rd-nav-cta" href="#claim"><?= $available ? 'Claim offer' : 'Offer details' ?></a></nav>

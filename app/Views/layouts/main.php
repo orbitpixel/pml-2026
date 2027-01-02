@@ -25,6 +25,16 @@ $robots = $robots ?? ($isPrivatePage ? 'noindex, nofollow' : 'index, follow');
 $analyticsId = (string) \App\Core\Config::get('app.analytics_id', '');
 $analyticsId = preg_match('/^G-[A-Z0-9]+$/i', $analyticsId) ? $analyticsId : '';
 $isSparkTrial = $path === '/web-hosting/spark-trial';
+// Show only during the server-enforced campaign and while the actual annual Spark plan is available.
+$showRepublicBar = false;
+if (!$isPrivatePage && http_response_code() < 400 && \App\Controllers\RepublicDayController::campaignPhase() === 'active') {
+    try {
+        $showRepublicBar = \App\Services\HostingLandingPages::starterOffer(\App\Models\Plan::active()) !== [];
+    } catch (\Throwable $e) {
+        // An unavailable offer must not prevent normal public pages from rendering.
+        $showRepublicBar = false;
+    }
+}
 // Trial uses only the consent-managed direct GA4 tag; GTM and Clarity remain disabled there.
 $analyticsId = $isPrivatePage ? '' : $analyticsId;
 $gtmId = (string) \App\Core\Config::get('app.gtm_id', '');
@@ -165,8 +175,10 @@ if ($ogType === 'article') {
 <?php if ($isHostingLanding): ?><link href="<?= e(asset('hosting-landing-v2.css')) ?>?v=5-christmas" rel="stylesheet"><?php endif; ?>
 <?php if ($isSparkTrial): ?><link href="<?= e(asset('spark-trial.css')) ?>?v=2" rel="stylesheet"><?php endif; ?>
 <?php if ($isPmlDesign): ?><link href="<?= e(asset('pml-design-system.css')) ?>?v=2" rel="stylesheet"><?php endif; ?>
+<?php if ($showRepublicBar): ?><link href="<?= e(asset('republic-day-offer-bar.css')) ?>?v=1" rel="stylesheet"><?php endif; ?>
 </head><body class="<?= $isPmlDesign ? 'pml-design-system ' : '' ?>site-theme d-flex flex-column min-vh-100 <?= $path === '/' ? 'site-home' : '' ?> <?= $isCustomerDashboard ? 'customer-dashboard-theme' : '' ?>">
 <a class="pml-skip-link" href="#main-content">Skip to main content</a>
+<?php if ($showRepublicBar): require BASE_PATH . '/app/Views/partials/republic-day-offer-bar.php'; endif; ?>
 <nav class="navbar navbar-expand-xxl site-navbar" aria-label="Primary navigation">
   <div class="container site-navbar-inner">
     <a class="navbar-brand site-brand" href="<?= e(url('/')) ?>"><img class="site-brand-logo" src="<?= e(asset('pml-logo.svg')) ?>" alt=""><span class="site-brand-copy"><?= e($biz) ?><small>HOST. BUILD. SCALE.</small></span></a>
