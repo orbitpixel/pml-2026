@@ -1,0 +1,33 @@
+/* Mobile-only decorative hero artwork removal; keep pricing, forms, editorial imagery and logos. */
+@media (max-width: 767px) {
+  .pml-minimal-hero .pml-hero-art,
+  .pml-hosting-v2 .pml-hero-art,
+  .pml-hosting-v2 .cl-art,
+  .pml-hosting-v2 .ds-rack,
+  .paas-hero .paas-art,
+  .ai-stop-hero .ai-stop-system,
+  .go-live-hero .go-live-system,
+  .fix-support-hero .fix-support-terminal,
+  .saas-hero .saas-system,
+  .mobility-hero .mobility-system,
+  .communication-hero .communication-system,
+  .crm-hero .crm-system,
+  .ecommerce-hero .ecommerce-system,
+  .blogs-hero .blogs-system,
+  .insights-hero .insights-code-card,
+  .discuss-page-hero .discuss-talk-card,
+  .rd-hero .rd-orbit,
+  .rd-hero .rd-server { display: none !important; }
+  .site-theme .pml-minimal-hero .marketing-hero-box,
+  .site-theme .pml-hosting-v2 .marketing-hero-box,
+  .pml-hosting-v2.cl-page .cl-hero,
+  .pml-hosting-v2.ds-page .ds-hero,
+  .paas-hero,
+  .ai-stop-hero, .go-live-hero, .fix-support-hero,
+  .saas-hero, .mobility-hero, .communication-hero, .crm-hero,
+  .ecommerce-hero, .blogs-hero, .insights-hero,
+  .discuss-page-hero { grid-template-columns: minmax(0, 1fr) !important; min-height: 0; }
+  .pml-minimal-hero .marketing-hero-copy { min-width: 0; width: 100%; }
+  .rd-hero .rd-card-stage { min-height: 0; }
+  .rd-hero .rd-glass { min-height: 0; transform: none; }
+}

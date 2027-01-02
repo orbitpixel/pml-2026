@@ -21,7 +21,8 @@ $gtmId = $clarityId = '';
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="<?= e(asset('app.css')) ?>">
 <link rel="stylesheet" href="<?= e(asset('republic-day.css')) ?>?v=2-fonts-motion">
-<?php if ($available): ?><link rel="stylesheet" href="<?= e(asset('republic-day-offer-bar.css')) ?>?v=1"><?php endif; ?>
+<?php if ($available): ?><link rel="stylesheet" href="<?= e(asset('republic-day-offer-bar.css')) ?>?v=2"><?php endif; ?>
+<link rel="stylesheet" href="<?= e(asset('hero-mobile.css')) ?>?v=1" media="(max-width: 767px)">
 </head><body class="rd-body">
 <a class="rd-skip" href="#main-content">Skip to main content</a>
 <?php if ($available): $republicBarHref = '#claim'; require BASE_PATH . '/app/Views/partials/republic-day-offer-bar.php'; endif; ?>
