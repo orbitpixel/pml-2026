@@ -6,8 +6,8 @@
       <h1>Launch your dreams.<br><em>This Republic Day.</em></h1>
       <p class="rd-intro">Freedom to build, create and grow online. Start your digital journey with Paper Mug Lab.</p>
       <a class="rd-button" href="#claim"><?= $available ? 'Claim Republic Day offer' : 'Explore the offer' ?></a>
-      <p class="rd-small">Campaign: 6–29 January 2027 (IST). Eligible applicants in India.</p>
-      <?php if ($phase !== 'ended'): ?><div class="rd-countdown" aria-label="<?= $phase === 'upcoming' ? 'Campaign opens 6 January' : 'Offer ends 29 January' ?>"><span><?= $phase === 'upcoming' ? 'Campaign opens in' : 'Offer ends in' ?></span><div data-rd-countdown aria-hidden="true"></div><noscript><p>Campaign runs from 6 to 29 January.</p></noscript></div><?php endif; ?>
+      <p class="rd-small">Campaign: 2–29 January 2027 (IST). Eligible applicants in India.</p>
+      <?php if ($phase !== 'ended'): ?><div class="rd-countdown" aria-label="<?= $phase === 'upcoming' ? 'Campaign opens 2 January' : 'Offer ends 29 January' ?>"><span><?= $phase === 'upcoming' ? 'Campaign opens in' : 'Offer ends in' ?></span><div data-rd-countdown aria-hidden="true"></div><noscript><p>Campaign runs from 2 to 29 January.</p></noscript></div><?php endif; ?>
     </div>
     <div class="rd-card-stage" data-rd-stage>
       <div class="rd-orbit" aria-hidden="true"></div>
@@ -40,7 +40,7 @@
     <?php foreach (flashes() as $f): ?><p class="rd-alert" role="alert"><?= e($f['message']) ?></p><?php endforeach; ?>
     <?php if ($trialSaved): ?><div class="rd-success" role="status" tabindex="0"><strong>Request received!</strong><p>Our team will review your enquiry. No payment has been taken and hosting has not been activated.</p></div>
     <?php elseif (!$available): ?>
-      <p class="rd-alert" role="status"><?= $phase === 'upcoming' ? 'Applications open on 6 January 2027.' : ($phase === 'ended' ? 'The campaign is now closed.' : 'The annual Spark offer is currently unavailable.') ?></p>
+      <p class="rd-alert" role="status"><?= $phase === 'upcoming' ? 'Applications open on 2 January 2027.' : ($phase === 'ended' ? 'The campaign is now closed.' : 'The annual Spark offer is currently unavailable.') ?></p>
       <a href="<?= e(url('/web-hosting')) ?>" class="rd-button">View current hosting plans</a>
     <?php else: ?>
     <form method="post" action="<?= e(url($action)) ?>" data-pml-trial-form>

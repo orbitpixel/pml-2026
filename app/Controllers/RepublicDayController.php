@@ -10,7 +10,7 @@ final class RepublicDayController extends Controller
 {
     private const PATH = '/republic-day-offer';
     private const CAMPAIGN = 'spark_republic_day_2027';
-    private const START = '2027-01-06T00:00:00+05:30';
+    private const START = '2027-01-02T00:00:00+05:30';
     private const END = '2027-01-30T00:00:00+05:30';
     private const SERVICES = ['hosting'=>'₹500/year Spark web hosting', 'wordpress'=>'WordPress hosting', 'development'=>'Website design & development', 'ecommerce'=>'e-commerce website', 'cloud'=>'Cloud hosting', 'other'=>'Other services'];
 
